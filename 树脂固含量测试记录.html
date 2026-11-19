@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>树脂固含量测试记录</title>
+<style>
+  :root{
+    --bg:#f4f6fa;
+    --card:#ffffff;
+    --ink:#1b2434;
+    --muted:#6b7689;
+    --line:#e4e9f1;
+    --primary:#2563eb;
+    --primary-soft:#eaf1ff;
+    --ok:#0f766e;
+    --ok-soft:#e3f6f2;
+    --danger:#dc2626;
+    --danger-soft:#fdeaea;
+    --shadow:0 1px 2px rgba(20,35,65,.04),0 8px 24px rgba(20,35,65,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 60px}
+
+  header h1{margin:0;font-size:26px;letter-spacing:.5px;display:flex;align-items:center;gap:12px}
+  header .logo{
+    width:42px;height:42px;border-radius:12px;flex:none;
+    background:linear-gradient(135deg,#2563eb,#4f8bff);
+    display:flex;align-items:center;justify-content:center;color:#fff;
+    box-shadow:0 6px 14px rgba(37,99,235,.28);
+  }
+  header p{margin:10px 0 0;color:var(--muted);font-size:14px}
+
+  .formula{
+    margin-top:22px;background:var(--primary-soft);
+    border:1px solid #d3e0ff;border-radius:var(--radius);
+    padding:18px 20px;
+  }
+  .formula .tag{
+    display:inline-block;font-size:12px;font-weight:700;letter-spacing:1px;
+    color:var(--primary);background:#fff;border-radius:6px;
+    padding:3px 9px;margin-bottom:10px;
+  }
+  .formula .eq{font-size:18px;font-weight:700;color:#16357a;line-height:1.6}
+  .formula .eq small{font-weight:600;font-size:14px;color:#3f5a92}
+  .formula .steps{margin-top:10px;color:#4a5f8a;font-size:13px;line-height:1.8}
+  .formula .steps b{color:#16357a}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+  button{
+    font-family:inherit;font-size:14px;cursor:pointer;
+    border-radius:10px;border:1px solid transparent;
+    padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    transition:.15s;background:#fff;color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+  button:active{transform:translateY(1px)}
+  .btn-primary{background:var(--primary);color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.22)}
+  .btn-primary:hover{background:#1d4ed8}
+  .btn-ghost{border-color:var(--line);color:#41506a}
+  .btn-ghost:hover{background:#f7f9fc;border-color:#cfd8e6}
+  .btn-danger-ghost{border-color:var(--line);color:var(--danger)}
+  .btn-danger-ghost:hover{background:var(--danger-soft);border-color:#f3c9c9}
+  .spacer{flex:1}
+
+  .group{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);
+    margin-top:20px;overflow:hidden;
+    scroll-margin-top:12px;
+  }
+  .group-head{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    padding:16px 18px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#fcfdff,#f8faff);
+  }
+  .group-badge{
+    background:var(--primary);color:#fff;font-weight:700;font-size:13px;
+    border-radius:8px;padding:5px 10px;white-space:nowrap;
+  }
+  .group-name{
+    font-size:16px;font-weight:700;border:1px solid transparent;background:transparent;
+    border-radius:8px;padding:6px 8px;color:var(--ink);min-width:160px;flex:1;
+  }
+  .group-name:hover{border-color:var(--line);background:#fff}
+  .group-name:focus{outline:none;border-color:var(--primary);background:#fff}
+  .icon-btn{
+    border:none;background:transparent;color:var(--muted);
+    width:36px;height:36px;padding:0;justify-content:center;border-radius:8px;flex:none;
+  }
+  .icon-btn:hover{background:var(--danger-soft);color:var(--danger)}
+
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:760px}
+  th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.3px;background:#fbfcfe}
+  th .unit{font-weight:500;color:#9aa4b5}
+  td.idx{color:#9aa4b5;width:44px;text-align:center;font-variant-numeric:tabular-nums}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafcff}
+  input.cell{
+    width:104px;border:1px solid var(--line);border-radius:8px;
+    padding:9px 10px;font-size:14px;color:var(--ink);background:#fff;
+    font-variant-numeric:tabular-nums;transition:.15s;
+  }
+  input.cell:hover{border-color:#c7d1e0}
+  input.cell:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  td.solid{color:#475569;font-variant-numeric:tabular-nums;font-weight:600}
+  .result{
+    display:inline-block;min-width:86px;text-align:center;
+    padding:7px 10px;border-radius:8px;font-weight:800;font-size:15px;
+    font-variant-numeric:tabular-nums;
+  }
+  .r-empty{background:#f1f4f9;color:#9aa4b5;font-weight:600}
+  .r-ok{background:var(--ok-soft);color:var(--ok)}
+  .r-bad,.r-warn,.r-over{background:var(--danger-soft);color:var(--danger);font-size:13px}
+  .row-actions{display:flex;align-items:center;gap:4px}
+  .save-row,.del-row{border:none;background:transparent;width:34px;height:34px;padding:0;justify-content:center;border-radius:8px}
+  .save-row{color:var(--primary)}
+  .save-row:hover{background:var(--primary-soft);color:#1d4ed8}
+  .save-row.saved{background:var(--ok-soft);color:var(--ok)}
+  .del-row{color:#aab3c2}
+  .del-row:hover{background:var(--danger-soft);color:var(--danger)}
+
+  .group-foot{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:14px 18px;border-top:1px solid var(--line);background:#fbfcfe;
+  }
+  .btn-add-row{border:1px dashed #bfcbe0;color:var(--primary);background:#fff;padding:8px 13px}
+  .btn-add-row:hover{background:var(--primary-soft);border-color:var(--primary)}
+  .stats{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .stat{font-size:12px;color:var(--muted)}
+  .stat b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+  .stat.avg b{color:var(--ok)}
+
+  /* 底部：逐组最终汇总 */
+  .summary-panel{
+    margin-top:26px;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .summary-head{
+    padding:16px 20px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;
+  }
+  .summary-head h2{margin:0;font-size:16px}
+  .summary-head .hint{font-size:12px;color:var(--muted)}
+  .summary-list{padding:8px}
+  .sum-item{
+    width:100%;border:1px solid transparent;background:transparent;
+    display:flex;align-items:center;gap:14px;text-align:left;
+    padding:12px 14px;border-radius:10px;
+  }
+  .sum-item:hover{background:#f7faff;border-color:var(--line)}
+  .sum-item .sum-name{font-weight:700;display:flex;align-items:center;gap:10px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sum-item .sum-name em{
+    font-style:normal;background:var(--primary-soft);color:var(--primary);
+    font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px;flex:none;
+  }
+  .sum-item .sum-meta{font-size:12px;color:var(--muted);white-space:nowrap}
+  .sum-item .sum-avg{
+    font-size:20px;font-weight:800;color:var(--ok);
+    font-variant-numeric:tabular-nums;white-space:nowrap;min-width:82px;text-align:right;
+  }
+  .sum-empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
+
+  .foot-note{margin-top:16px;color:var(--muted);font-size:12px;text-align:center;line-height:1.8}
+
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);
+    background:#16233b;color:#fff;padding:11px 20px;border-radius:10px;
+    font-size:13px;font-weight:600;box-shadow:0 10px 30px rgba(12,22,42,.28);
+    opacity:0;pointer-events:none;transition:.22s;z-index:99;max-width:88vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ===== 手机端适配 ===== */
+  @media (max-width:680px){
+    .wrap{padding:20px 12px 48px}
+    header h1{font-size:20px;gap:10px}
+    header .logo{width:36px;height:36px;border-radius:10px}
+    header .logo svg{width:20px;height:20px}
+    header p{font-size:13px}
+    .formula{padding:14px 15px;margin-top:18px}
+    .formula .eq{font-size:15px;line-height:1.7}
+    .formula .eq small{font-size:12.5px}
+    .formula .steps{font-size:12px}
+    .toolbar{gap:8px;margin-top:18px}
+    .toolbar button{flex:1 1 calc(50% - 4px);padding:11px 10px;font-size:13px}
+    .toolbar .spacer{display:none}
+    .toolbar .btn-danger-ghost{flex:1 1 100%}
+
+    .group{margin-top:16px}
+    .group-head{padding:13px 14px;gap:9px}
+    .group-name{font-size:15px;min-width:120px}
+    .icon-btn{width:40px;height:40px}
+
+    /* 表格转卡片 */
+    .table-scroll{overflow:visible}
+    table,tbody,tr,td{display:block;width:100%;min-width:0}
+    thead{display:none}
+    tbody tr{
+      border:1px solid var(--line);border-radius:12px;
+      margin:12px;padding:8px 12px;background:#fff;
+    }
+    tbody tr:hover{background:#fff}
+    tbody td{
+      border:none;display:flex;align-items:center;justify-content:space-between;
+      gap:12px;padding:9px 2px;white-space:normal;
+    }
+    tbody td + td{border-top:1px dashed #eef1f6}
+    tbody td::before{
+      content:attr(data-label);color:var(--muted);
+      font-size:12px;font-weight:600;flex:none;max-width:46%;
+    }
+    tbody td.idx{display:none}
+    input.cell{width:58%;max-width:180px;text-align:right;font-size:15px;padding:10px}
+    td.solid{font-size:14px}
+    td.result-cell .result{font-size:16px}
+    .save-row,.del-row{width:40px;height:40px;flex:none}
+    .row-actions{gap:6px}
+
+    .group-foot{padding:12px 14px}
+    .btn-add-row{flex:1 1 100%;padding:11px}
+    .stats{margin-left:0;width:100%;justify-content:space-between;gap:8px}
+    .stat{font-size:11px;text-align:center;flex:1}
+    .stat b{font-size:15px}
+
+    .summary-panel{margin-top:20px}
+    .summary-head{padding:14px 16px;flex-wrap:wrap}
+    .summary-head h2{font-size:15px}
+    .summary-list{padding:6px}
+    .sum-item{flex-wrap:wrap;gap:8px 12px;padding:12px}
+    .sum-item .sum-name{flex:1 1 100%;font-size:14px}
+    .sum-item .sum-meta{font-size:12px}
+    .sum-item .sum-avg{margin-left:auto;font-size:19px}
+    .foot-note{font-size:11px;padding:0 6px}
+  }
+  @media (max-width:380px){
+    .toolbar button{font-size:12px;gap:5px}
+    .toolbar button svg{width:14px;height:14px}
+    .stat b{font-size:14px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>
+      <span class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v5l-5.5 9A2.5 2.5 0 0 0 6.7 20.5h10.6A2.5 2.5 0 0 0 19.5 17L14 8V3"/><path d="M7 15h10"/></svg>
+      </span>
+      树脂固含量测试记录
+    </h1>
+    <p>录入每次称量的三项数据，自动计算固含量；可添加多组表格，同时记录多批样品。</p>
+  </header>
+
+  <div class="formula">
+    <span class="tag">计算公式</span>
+    <div class="eq">固含量 = (烘烤后皮+固体质量 − 皮重) ÷ 树脂净重 × 100%</div>
+    <div class="eq"><small>即：固含量 = (m3 − m1) ÷ m2 × 100%</small></div>
+    <div class="steps">
+      <b>称量顺序：</b>① 空蛋挞皮称<b>皮重 m1</b> → ② 去皮归零 → ③ 加入树脂称<b>净重 m2</b> → ④ 高温烘烤 → ⑤ 称<b>烘烤后皮+固体 m3</b>。
+      其中 m3 − m1 即为烘烤后残留的固体树脂质量。
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn-primary" id="addGroup">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      添加表格
+    </button>
+    <button class="btn-ghost" id="exportCsv">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+      导出 CSV
+    </button>
+    <button class="btn-ghost" id="downloadData">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>
+      下载数据备份
+    </button>
+    <div class="spacer"></div>
+    <button class="btn-danger-ghost" id="clearData">清空全部数据</button>
+  </div>
+
+  <div id="groups"></div>
+
+  <div class="summary-panel">
+    <div class="summary-head">
+      <h2>各组最终汇总</h2>
+      <span class="hint">点击任一组可跳转到对应表格</span>
+    </div>
+    <div class="summary-list" id="groupSummary"></div>
+  </div>
+
+  <div class="foot-note">
+    每行右侧「保存」按钮可把当前数据写入本机（下次打开自动加载），「删除」会同步清除已保存的记录。<br>
+    「下载数据备份」可导出完整 JSON 文件保存；「清空全部数据」会同时清除本地存储与 Cookie。
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "resinSolidContent.v1";
+  var COOKIE_KEY = "resinSolidContentData";
+  var COOKIE_MAX = 3600; // Cookie 上限约 4KB，留余量（按编码后长度判断）
+  var groupsEl = document.getElementById("groups");
+
+  function uid() { return Math.random().toString(36).slice(2, 9); }
+  function newRow() { return { id: uid(), tare: "", net: "", baked: "" }; }
+  function newGroup() { return { id: uid(), name: "第 " + (state.groups.length + 1) + " 组", rows: [newRow(), newRow(), newRow()] }; }
+
+  // ---------- 存储：localStorage 主存 + Cookie 镜像 ----------
+  function readCookie(name) {
+    try {
+      var parts = document.cookie.split(";");
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i].trim();
+        var eq = p.indexOf("=");
+        if (p.substring(0, eq) === name) return decodeURIComponent(p.substring(eq + 1));
+      }
+    } catch (e) {}
+    return null;
+  }
+  function writeCookie(value) {
+    try {
+      document.cookie = COOKIE_KEY + "=" + encodeURIComponent(value) + ";path=/;max-age=31536000;SameSite=Lax";
+    } catch (e) {}
+  }
+  function eraseCookie() {
+    try { document.cookie = COOKIE_KEY + "=;path=/;max-age=0;SameSite=Lax"; } catch (e) {}
+  }
+
+  function load() {
+    var raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) {}
+    if (!raw) raw = readCookie(COOKIE_KEY);
+    if (raw) {
+      try {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.groups) && d.groups.length) {
+          d.groups.forEach(function (g) {
+            g.id = g.id || uid();
+            g.rows = Array.isArray(g.rows) ? g.rows : [];
+            g.rows.forEach(function (r) { r.id = r.id || uid(); });
+          });
+          return d;
+        }
+      } catch (e) {}
+    }
+    return { groups: [{ id: uid(), name: "第 1 组", rows: [newRow(), newRow(), newRow()] }] };
+  }
+
+  var state = load();
+
+  function save() {
+    var json = JSON.stringify(state);
+    try { localStorage.setItem(KEY, json); } catch (e) {}
+    var encoded = "";
+    try { encoded = encodeURIComponent(json); } catch (e) {}
+    if (encoded && encoded.length < COOKIE_MAX) writeCookie(json);
+    else eraseCookie(); // 数据超出 Cookie 容量时清掉旧镜像，以本地存储为准
+  }
+
+  function parse(v) {
+    if (v === "" || v === null || v === undefined) return null;
+    var n = parseFloat(v);
+    return isFinite(n) ? n : null;
+  }
+  function fmt(n) { return n.toFixed(2); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+  function calc(row) {
+    var m1 = parse(row.tare), m2 = parse(row.net), m3 = parse(row.baked);
+    if (m1 === null || m2 === null || m3 === null) return { cls: "r-empty", text: "—", val: null };
+    if (m2 <= 0) return { cls: "r-bad", text: "净重需>0", val: null };
+    var solid = m3 - m1;
+    if (solid < -0.0001) return { cls: "r-warn", text: "m3<m1 异常", val: null };
+    var pct = solid / m2 * 100;
+    if (pct > 100.0001) return { cls: "r-over", text: fmt(pct) + "%!", val: pct };
+    return { cls: "r-ok", text: fmt(pct) + "%", val: pct };
+  }
+  function groupVals(g) {
+    var vals = [];
+    g.rows.forEach(function (r) { var c = calc(r); if (c.val !== null && isFinite(c.val)) vals.push(c.val); });
+    return vals;
+  }
+  function avgText(vals) {
+    return vals.length ? fmt(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) + "%" : "—";
+  }
+
+  var LABEL = { tare: "皮重 m1 (g)", net: "树脂净重 m2 (g)", baked: "烘烤后皮+固体 (g)" };
+
+  function rowHtml(row, i, gid) {
+    return '<tr data-row="' + row.id + '">' +
+      '<td class="idx" data-label="样品">' + (i + 1) + '</td>' +
+      '<td data-label="' + LABEL.tare + '"><input class="cell" type="number" step="any" min="0" inputmode="decimal" data-f="tare" data-g="' + gid + '" data-r="' + row.id + '" value="' + esc(row.tare) + '" placeholder="0.000"></td>' +
+      '<td data-label="' + LABEL.net + '"><input class="cell" type="number" step="any" min="0" inputmode="decimal" data-f="net" data-g="' + gid + '" data-r="' + row.id + '" value="' + esc(row.net) + '" placeholder="0.000"></td>' +
+      '<td data-label="' + LABEL.baked + '"><input class="cell" type="number" step="any" min="0" inputmode="decimal" data-f="baked" data-g="' + gid + '" data-r="' + row.id + '" value="' + esc(row.baked) + '" placeholder="0.000"></td>' +
+      '<td class="solid" data-label="固体质量 (g)" data-solid="' + row.id + '">—</td>' +
+      '<td class="result-cell" data-label="固含量"><span class="result r-empty" data-result="' + row.id + '">—</span></td>' +
+      '<td data-label="操作"><div class="row-actions">' +
+        '<button class="save-row" title="保存数据到本地（刷新后自动加载）" data-act="saveRow" data-g="' + gid + '" data-r="' + row.id + '">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>' +
+        '</button>' +
+        '<button class="del-row" title="删除此行并同步清除本地数据" data-act="delRow" data-g="' + gid + '" data-r="' + row.id + '">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>' +
+        '</button>' +
+      '</div></td>' +
+    '</tr>';
+  }
+
+  function groupHtml(g, gi) {
+    return '<section class="group" data-group="' + g.id + '">' +
+      '<div class="group-head">' +
+        '<span class="group-badge">表格 ' + (gi + 1) + '</span>' +
+        '<input class="group-name" data-gname="' + g.id + '" value="' + esc(g.name) + '" placeholder="输入组名称">' +
+        '<button class="icon-btn" title="删除该表格" data-act="delGroup" data-g="' + g.id + '">' +
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></svg>' +
+        '</button>' +
+      '</div>' +
+      '<div class="table-scroll">' +
+        '<table><thead><tr>' +
+          '<th>#</th>' +
+          '<th>皮重 m1 <span class="unit">(g)</span></th>' +
+          '<th>树脂净重 m2 <span class="unit">(g)</span></th>' +
+          '<th>烘烤后皮+固体 m3 <span class="unit">(g)</span></th>' +
+          '<th>固体质量 m3−m1 <span class="unit">(g)</span></th>' +
+          '<th>固含量</th>' +
+          '<th></th>' +
+        '</tr></thead><tbody>' +
+          g.rows.map(function (r, i) { return rowHtml(r, i, g.id); }).join("") +
+        '</tbody></table>' +
+      '</div>' +
+      '<div class="group-foot">' +
+        '<button class="btn-add-row" data-act="addRow" data-g="' + g.id + '">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> 添加样品行' +
+        '</button>' +
+        '<div class="stats">' +
+          '<div class="stat">有效样品 <b data-st="count" data-g="' + g.id + '">0</b></div>' +
+          '<div class="stat">最高 <b data-st="max" data-g="' + g.id + '">—</b></div>' +
+          '<div class="stat">最低 <b data-st="min" data-g="' + g.id + '">—</b></div>' +
+          '<div class="stat avg">平均固含量 <b data-st="avg" data-g="' + g.id + '">—</b></div>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+  }
+
+  function render() {
+    groupsEl.innerHTML = state.groups.map(groupHtml).join("");
+    recalc();
+  }
+
+  function setStat(gid, key, text) {
+    var el = groupsEl.querySelector('[data-st="' + key + '"][data-g="' + gid + '"]');
+    if (el) el.textContent = text;
+  }
+
+  function renderGroupSummary() {
+    var box = document.getElementById("groupSummary");
+    if (!state.groups.length) { box.innerHTML = '<div class="sum-empty">暂无数据，请添加表格</div>'; return; }
+    box.innerHTML = state.groups.map(function (g, gi) {
+      var vals = groupVals(g);
+      return '<button class="sum-item" data-jump="' + g.id + '">' +
+        '<span class="sum-name"><em>' + (gi + 1) + '</em>' + esc(g.name || "未命名组") + '</span>' +
+        '<span class="sum-meta">' + vals.length + ' 个有效样品</span>' +
+        '<span class="sum-avg">' + avgText(vals) + '</span>' +
+      '</button>';
+    }).join("");
+  }
+
+  // 局部刷新结果与统计，不重建输入框，避免输入时失焦
+  function recalc() {
+    state.groups.forEach(function (g) {
+      g.rows.forEach(function (r) {
+        var c = calc(r);
+        var resEl = groupsEl.querySelector('[data-result="' + r.id + '"]');
+        var solEl = groupsEl.querySelector('[data-solid="' + r.id + '"]');
+        if (resEl) { resEl.className = "result " + c.cls; resEl.textContent = c.text; }
+        if (solEl) {
+          var m1 = parse(r.tare), m3 = parse(r.baked);
+          solEl.textContent = (m1 !== null && m3 !== null) ? fmt(m3 - m1) : "—";
+        }
+      });
+      var vals = groupVals(g);
+      setStat(g.id, "count", vals.length);
+      setStat(g.id, "max", vals.length ? fmt(Math.max.apply(null, vals)) + "%" : "—");
+      setStat(g.id, "min", vals.length ? fmt(Math.min.apply(null, vals)) + "%" : "—");
+      setStat(g.id, "avg", avgText(vals));
+    });
+    renderGroupSummary();
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1900);
+  }
+
+  function findRow(gid, rid) {
+    var g = state.groups.find(function (x) { return x.id === gid; });
+    if (!g) return null;
+    return g.rows.find(function (x) { return x.id === rid; }) || null;
+  }
+
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.classList.contains("cell")) {
+      var r = findRow(t.getAttribute("data-g"), t.getAttribute("data-r"));
+      if (r) { r[t.getAttribute("data-f")] = t.value; save(); recalc(); }
+    } else if (t.classList.contains("group-name")) {
+      var g = state.groups.find(function (x) { return x.id === t.getAttribute("data-gname"); });
+      if (g) { g.name = t.value; save(); renderGroupSummary(); }
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    var jump = e.target.closest("[data-jump]");
+    if (jump) {
+      var target = groupsEl.querySelector('[data-group="' + jump.getAttribute("data-jump") + '"]');
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    var btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    var act = btn.getAttribute("data-act");
+    var gid = btn.getAttribute("data-g");
+    var g = state.groups.find(function (x) { return x.id === gid; });
+    if (act === "saveRow") {
+      save();
+      var oldIcon = btn.innerHTML;
+      btn.classList.add("saved");
+      btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>';
+      toast("已保存到本机，下次打开会自动加载");
+      setTimeout(function () { btn.classList.remove("saved"); btn.innerHTML = oldIcon; }, 1500);
+    }
+    else if (act === "addRow" && g) { g.rows.push(newRow()); save(); render(); }
+    else if (act === "delRow" && g) {
+      g.rows = g.rows.filter(function (r) { return r.id !== btn.getAttribute("data-r"); });
+      save(); render();
+      toast("该行已删除，本地保存记录已同步更新");
+    }
+    else if (act === "delGroup") {
+      if (!confirm("确定删除这个表格及其所有样品数据吗？本地保存的记录也会一并清除。")) return;
+      state.groups = state.groups.filter(function (x) { return x.id !== gid; });
+      if (!state.groups.length) state.groups = [newGroup()];
+      save(); render();
+      toast("表格已删除，本地保存记录已同步更新");
+    }
+  });
+
+  document.getElementById("addGroup").addEventListener("click", function () {
+    state.groups.push(newGroup());
+    save(); render();
+    window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+  });
+
+  document.getElementById("clearData").addEventListener("click", function () {
+    if (!confirm("确定清空全部表格与数据吗？本地存储和 Cookie 都会被清除，此操作不可恢复。")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    eraseCookie();
+    state = { groups: [{ id: uid(), name: "第 1 组", rows: [newRow(), newRow(), newRow()] }] };
+    render();
+  });
+
+  document.getElementById("downloadData").addEventListener("click", function () {
+    var blob = new Blob(["\uFEFF" + JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "树脂固含量数据备份_" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  document.getElementById("exportCsv").addEventListener("click", function () {
+    var q = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
+    var lines = [["表格", "组名称", "序号", "皮重m1(g)", "树脂净重m2(g)", "烘烤后皮+固体m3(g)", "固体质量(g)", "固含量(%)"].map(q).join(",")];
+    state.groups.forEach(function (g, gi) {
+      g.rows.forEach(function (r, i) {
+        var c = calc(r);
+        var m1 = parse(r.tare), m3 = parse(r.baked);
+        var solid = (m1 !== null && m3 !== null) ? fmt(m3 - m1) : "";
+        lines.push([
+          q("表格 " + (gi + 1)), q(g.name), i + 1,
+          r.tare, r.net, r.baked, solid,
+          (c.val !== null && isFinite(c.val)) ? fmt(c.val) : ""
+        ].join(","));
+      });
+    });
+    var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "树脂固含量测试记录_" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
