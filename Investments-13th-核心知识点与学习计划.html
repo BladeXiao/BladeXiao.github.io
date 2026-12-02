@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>《投资学》(第13版) 核心知识点精译与投资技能学习计划</title>
+<style>
+:root{
+  --ink:#24201a; --sub:#665e53; --bg:#f7f4ee; --card:#fffdf9;
+  --gold:#96671c; --gold-l:#c9a45c; --navy:#1b2634; --line:#e6ded0;
+  --accent-bg:#f3ead8; --red:#9e3a2b; --green:#266347; --green-bg:#eaf4ef;
+  --blue:#234f7d; --blue-bg:#ebf2f9;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.75;font-size:15px;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif}
+a{color:var(--gold);text-decoration:none}
+code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.9em}
+
+/* ---------- Navigation ---------- */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(27,38,52,.95);backdrop-filter:blur(8px);
+  display:flex;align-items:center;gap:4px;padding:0 20px;height:48px;
+  overflow-x:auto;white-space:nowrap;border-bottom:1px solid rgba(201,164,92,.25);
+}
+nav .brand{color:var(--gold-l);font-weight:700;margin-right:16px;font-size:14px;letter-spacing:.5px}
+nav a{color:#d8cfc2;font-size:13px;padding:6px 12px;border-radius:4px;transition:.15s}
+nav a:hover,nav a.on{color:#fff;background:rgba(255,255,255,.12)}
+nav .progress-pill{
+  margin-left:auto;font-size:12px;color:#e9dcbf;
+  background:rgba(201,164,92,.18);border:1px solid rgba(201,164,92,.35);
+  padding:3px 10px;border-radius:14px;
+}
+
+/* ---------- Hero ---------- */
+header.hero{
+  background:linear-gradient(135deg,#1b2634 0%,#293649 55%,#3b3122 100%);
+  color:#efe8da;padding:58px 20px 50px;text-align:center;position:relative;overflow:hidden;
+}
+header.hero::after{
+  content:"α  β  σ  Σ";position:absolute;font-family:Georgia,serif;font-size:160px;
+  color:rgba(201,164,92,.05);letter-spacing:26px;top:50%;left:50%;
+  transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
+}
+.hero .badge-top{
+  display:inline-block;font-size:12px;letter-spacing:2px;color:var(--gold-l);
+  border:1px solid rgba(201,164,92,.4);padding:3px 14px;border-radius:20px;margin-bottom:14px;
+}
+.hero h1{font-size:34px;letter-spacing:2px;color:#f7eed9;margin-bottom:8px}
+.hero .en-title{font-family:Georgia,serif;font-style:italic;color:#c9beaa;font-size:16px;margin-bottom:8px}
+.hero .sub{color:#b8ac97;font-size:14px;margin-bottom:24px}
+.hero .stats{display:inline-flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hero .stats span{
+  background:rgba(255,255,255,.07);border:1px solid rgba(201,164,92,.35);
+  color:#e6d9bf;padding:5px 15px;border-radius:20px;font-size:13px;
+}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:48px 0 8px}
+.sec-title{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-title h2{font-size:25px;color:var(--navy)}
+.sec-title .en{color:var(--gold);font-size:12px;letter-spacing:2.5px;text-transform:uppercase}
+.sec-desc{color:var(--sub);font-size:14.5px;margin-bottom:24px;max-width:880px}
+
+/* ---------- Cards & Grids ---------- */
+.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:16px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;
+}
+.card h3{font-size:16.5px;color:var(--navy);margin-bottom:8px}
+.card p,.card li{font-size:13.8px;color:#423a2f}
+.pillar-no{
+  display:inline-block;font-family:Georgia,serif;font-weight:700;font-size:12px;
+  color:var(--gold);background:var(--accent-bg);padding:2px 9px;border-radius:4px;margin-bottom:8px;
+}
+
+/* ---------- Architecture Flow ---------- */
+.arch-flow{
+  margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+  padding:20px 22px;overflow-x:auto;
+}
+.arch-row{display:flex;align-items:stretch;gap:10px;min-width:860px}
+.arch-box{
+  flex:1;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--gold);
+  border-radius:8px;padding:12px;font-size:12.5px;
+}
+.arch-box b{display:block;color:var(--navy);font-size:13.5px;margin-bottom:4px}
+.arch-box span{color:var(--sub);display:block;line-height:1.5}
+.arch-arrow{display:flex;align-items:center;color:var(--gold);font-weight:700;font-size:18px}
+
+/* ---------- Learning Plan Timeline ---------- */
+.tl{position:relative;margin-left:10px;padding-left:28px;border-left:2px solid var(--gold-l)}
+.tl-item{
+  position:relative;margin-bottom:20px;background:var(--card);
+  border:1px solid var(--line);border-radius:10px;padding:18px 22px;
+}
+.tl-item::before{
+  content:"";position:absolute;left:-37px;top:22px;width:14px;height:14px;border-radius:50%;
+  background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--gold-l);
+}
+.tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:10px}
+.tl-item .range{
+  display:inline-block;background:var(--navy);color:#e9dcbf;font-size:12px;
+  padding:2px 10px;border-radius:4px;font-family:ui-monospace,monospace;
+}
+.tl-item h3{font-size:17px;color:var(--navy)}
+.tl-goal{
+  background:var(--accent-bg);border-left:3px solid var(--gold);
+  padding:8px 12px;border-radius:0 6px 6px 0;font-size:13.5px;margin-bottom:12px;color:#3d3324;
+}
+.tl-cols{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.tl-cols h4{font-size:13px;color:var(--gold);margin-bottom:6px;letter-spacing:.5px}
+.tl-cols ul{list-style:none}
+.tl-cols li{font-size:13.5px;padding-left:16px;position:relative;margin-bottom:5px;color:#3f372d}
+.tl-cols li::before{content:"▸";position:absolute;left:0;color:var(--gold)}
+.practice-box{
+  background:var(--green-bg);border:1px solid #c5dfd0;border-radius:8px;padding:12px 14px;
+}
+.practice-box h4{color:var(--green)!important}
+
+.track-cards{margin-top:20px}
+.track-tag{
+  display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:4px;margin-bottom:8px;font-weight:600;
+}
+.t-fast{background:var(--blue-bg);color:var(--blue)}
+.t-stock{background:var(--green-bg);color:var(--green)}
+.t-full{background:var(--accent-bg);color:var(--gold)}
+
+/* ---------- Formula Reference ---------- */
+.formula-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.formula-card h3{font-size:16px;color:var(--navy);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.f-item{margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.f-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.f-name{font-weight:600;font-size:13.5px;color:var(--gold);margin-bottom:4px}
+.f-eq{
+  background:#f4efe4;border:1px solid #e5dac4;border-radius:6px;
+  padding:8px 12px;font-family:Georgia,"Times New Roman",serif;font-size:15px;
+  color:var(--navy);overflow-x:auto;margin:4px 0 6px;
+}
+.f-note{font-size:12.8px;color:var(--sub);line-height:1.55}
+
+/* ---------- Filter Bar & Chapter Cards ---------- */
+.filter-bar{
+  position:sticky;top:48px;z-index:90;background:rgba(247,244,238,.97);
+  backdrop-filter:blur(6px);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px;
+}
+.filter-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#search{
+  width:100%;max-width:420px;padding:8px 14px;border:1px solid var(--line);
+  border-radius:20px;background:var(--card);font-size:14px;outline:none;color:var(--ink);
+}
+#search:focus{border-color:var(--gold)}
+.prio-group{display:flex;gap:6px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{
+  font-size:12.5px;padding:4px 12px;border:1px solid var(--line);border-radius:14px;
+  background:var(--card);color:var(--sub);cursor:pointer;transition:.15s;user-select:none;
+}
+.chip:hover{border-color:var(--gold);color:var(--gold)}
+.chip.on{background:var(--navy);color:#e9dcbf;border-color:var(--navy)}
+#count{font-size:12.5px;color:var(--sub);margin:8px 0 0 2px}
+
+.ch-list{display:grid;grid-template-columns:1fr;gap:16px;padding-bottom:30px}
+.ch{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:20px 24px;transition:.15s;
+}
+.ch:hover{box-shadow:0 4px 16px rgba(90,70,30,.08);border-color:var(--gold-l)}
+.ch-head{
+  display:flex;flex-wrap:wrap;align-items:center;gap:10px;
+  border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px;
+}
+.ch-no{
+  font-family:ui-monospace,monospace;background:var(--navy);color:#f3e6c8;
+  border-radius:6px;font-size:12.5px;padding:3px 9px;font-weight:700;flex-shrink:0;
+}
+.ch-title-wrap{flex:1;min-width:240px}
+.ch-title-wrap h3{font-size:18px;color:var(--navy);line-height:1.35}
+.ch-title-wrap .en-sub{font-size:12.5px;color:var(--sub);font-family:Georgia,serif;font-style:italic}
+.ch-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.badge{font-size:11.5px;padding:2px 9px;border-radius:12px;font-weight:600}
+.p-core{background:#fbeae6;color:var(--red);border:1px solid #efc6bd}
+.p-adv{background:var(--accent-bg);color:var(--gold);border:1px solid #e2cfa6}
+.p-opt{background:var(--blue-bg);color:var(--blue);border:1px solid #c3d8ee}
+.wk-tag{background:#eee9df;color:#524a3e;font-size:11.5px;padding:2px 8px;border-radius:10px}
+.pg-tag{font-family:ui-monospace,monospace;font-size:11.5px;color:var(--sub)}
+.done-label{
+  display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--green);
+  cursor:pointer;background:var(--green-bg);padding:2px 9px;border-radius:12px;border:1px solid #c5dfd0;
+}
+.done-label input{accent-color:var(--green);cursor:pointer}
+.ch.completed{border-left:4px solid var(--green);background:#fcfefd}
+
+.ch-q{
+  background:var(--bg);border-left:3px solid var(--gold);padding:7px 12px;
+  border-radius:0 6px 6px 0;font-size:13.5px;color:#3d3324;margin-bottom:12px;
+}
+.ch-points{list-style:none;margin-bottom:12px}
+.ch-points li{
+  font-size:13.8px;color:#383127;padding-left:18px;position:relative;margin-bottom:6px;
+}
+.ch-points li::before{
+  content:"◆";position:absolute;left:0;top:1px;color:var(--gold-l);font-size:9px;line-height:2.3;
+}
+.ch-points li b{color:var(--navy)}
+.ch-footer{
+  display:grid;grid-template-columns:1.2fr 1fr;gap:12px;
+  border-top:1px dashed var(--line);padding-top:10px;margin-top:8px;font-size:12.8px;
+}
+.terms-box{color:var(--sub)}
+.terms-box b{color:var(--gold)}
+.skill-box{background:var(--green-bg);color:#204f39;padding:8px 12px;border-radius:6px}
+.skill-box b{color:var(--green)}
+
+/* ---------- Checklist ---------- */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.check-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.check-card h3{font-size:15.5px;color:var(--navy);margin-bottom:10px}
+.chk-item{
+  display:flex;align-items:flex-start;gap:9px;font-size:13.5px;margin-bottom:8px;cursor:pointer;color:#3f372d;
+}
+.chk-item input{margin-top:4px;accent-color:var(--gold);flex-shrink:0;cursor:pointer}
+.chk-item.checked span{text-decoration:line-through;color:var(--sub)}
+
+/* ---------- Footer & Top Button ---------- */
+footer{
+  background:var(--navy);color:#a99f8c;padding:34px 20px;margin-top:42px;
+  font-size:12.5px;text-align:center;
+}
+footer .note{max-width:860px;margin:0 auto;line-height:1.9}
+footer b{color:#e6d5b2}
+#top-btn{
+  position:fixed;right:22px;bottom:26px;width:40px;height:40px;border-radius:50%;
+  background:var(--navy);color:#e9dcbf;border:1px solid rgba(201,164,92,.4);
+  font-size:17px;cursor:pointer;opacity:0;pointer-events:none;transition:.25s;z-index:98;
+  box-shadow:0 3px 10px rgba(0,0,0,.25);
+}
+#top-btn.show{opacity:.92;pointer-events:auto}
+
+@media (max-width:780px){
+  .hero h1{font-size:25px}
+  .tl-cols,.ch-footer,.grid-2{grid-template-columns:1fr}
+  .ch{padding:16px}
+}
+@media print{
+  nav,#top-btn,.filter-bar,.done-label{display:none}
+  .ch{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <span class="brand">《投资学》13th · 学习指南</span>
+  <a href="#overview">全书框架</a>
+  <a href="#plan">16周学习计划</a>
+  <a href="#formulas">核心公式速查</a>
+  <a href="#chapters">28章精译索引</a>
+  <a href="#checklist">实战能力自检</a>
+  <span class="progress-pill" id="nav-progress">已完成 0 / 28 章</span>
+</nav>
+
+<header class="hero">
+  <div class="badge-top">经典金融教材精读与实战转化系统</div>
+  <h1>《投资学》（第13版）核心知识点精译与学习计划</h1>
+  <div class="en-title">Investments (13th Edition) — Zvi Bodie · Alex Kane · Alan J. Marcus</div>
+  <div class="sub">以提升真实投资决策能力为导向：去繁就简、双语锚定、学练闭环</div>
+  <div class="stats">
+    <span>7 大知识篇章</span>
+    <span>28 章全覆盖精译</span>
+    <span>30+ 核心公式与直觉</span>
+    <span>16 周阶梯式学习计划</span>
+    <span>可勾选本地进度追踪</span>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ==================== 1. 全书框架与投资思维 ==================== -->
+<section id="overview">
+  <div class="sec-title"><h2>全书框架与四大核心投资思维</h2><span class="en">Overview &amp; Mindset</span></div>
+  <p class="sec-desc">博迪（Bodie）、凯恩（Kane）与马库斯（Marcus）合著的《投资学》是全球商学院与CFA体系的经典基石教材（第13版全书1073页，新增金融科技、加密资产、SPAC上市、SOFR替代LIBOR等内容）。第1章明确指出：全书七大篇相对独立，最核心的目标是帮你建立一套<strong>自上而下、以风险调整后收益为核心</strong>的现代投资决策系统，而不是盲目猜涨跌。</p>
+
+  <div class="grid-4">
+    <div class="card">
+      <span class="pillar-no">思维跃迁 01</span>
+      <h3>资产配置决定长期命运</h3>
+      <p>投资不是一上来就“买哪只股票”，而是三步自上而下决策：<b>① 资本配置</b>（风险组合 vs 无风险资产，决定总体风险敞口）→ <b>② 资产配置</b>（股、债、商品、海外资产比例）→ <b>③ 证券选择</b>（具体个股/个券）。</p>
+    </div>
+    <div class="card">
+      <span class="pillar-no">思维跃迁 02</span>
+      <h3>只为“系统性风险”买单</h3>
+      <p>现代组合理论的核心洞察：个股特有的<b>非系统性风险（公司风险）</b>可以通过分散化低成本消除，市场不会为此支付溢价；你只能通过承担无法分散的<b>系统性风险（β或宏观因子暴露）</b>获得长期风险溢价。</p>
+    </div>
+    <div class="card">
+      <span class="pillar-no">思维跃迁 03</span>
+      <h3>敬畏市场效率，修正行为偏差</h3>
+      <p>信息竞争使市场接近有效（EMH），但<b>套利限制</b>（基本面风险、做空成本、模型风险）与<b>人类心理偏差</b>（过度自信、处置效应、损失厌恶、狭隘框架）导致价格仍会偏离内在价值。认清这两点，才知道何时该被动指数化、何时该谨慎主动出击。</p>
+    </div>
+    <div class="card">
+      <span class="pillar-no">思维跃迁 04</span>
+      <h3>一切估值皆为现金流与风险的折现</h3>
+      <p>无论是债券（YTM、久期与凸性）、股票（DDM、PVGO、FCFF/FCFE与杜邦分析）还是期权期货（无套利平价与风险中性定价），底层逻辑都是：<b>未来现金流的现值</b>，并用<b>对冲工具</b>精准剥离不需要的风险。</p>
+    </div>
+  </div>
+
+  <div class="arch-flow">
+    <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:10px">全书七大篇章逻辑链路（由浅入深 · 理论到实操）</div>
+    <div class="arch-row">
+      <div class="arch-box">
+        <b>Part I 导论 (Ch 1–4)</b>
+        <span>金融市场、货币/债/股/衍生品工具、交易机制（保证金/做空/IPO/SPAC）、共同基金与ETF成本</span>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <b>Part II 组合理论 (Ch 5–8)</b>
+        <span>历史收益与尾端风险、效用与资本配置线(CAL)、马科维茨有效前沿、单指数模型</span>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <b>Part III 均衡与心理 (Ch 9–13)</b>
+        <span>CAPM、APT与Fama-French多因子、有效市场假说(EMH)、行为金融与技术分析、实证异象</span>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <b>Part IV 固定收益 (Ch 14–16)</b>
+        <span>债券定价与YTM、违约风险与CDS、利率期限结构与远期利率、久期/凸性与免疫策略</span>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <b>Part V 证券分析 (Ch 17–19)</b>
+        <span>宏观周期与五力分析、股利贴现(DDM)/P/E/自由现金流估值、财报拆解与杜邦模型</span>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <b>Part VI 衍生工具 (Ch 20–23)</b>
+        <span>期权策略与平价定理、二叉树与Black-Scholes定价、期货套保、外汇利率商品互换</span>
+      </div>
+      <div class="arch-arrow">→</div>
+      <div class="arch-box">
+        <b>Part VII 组合实战 (Ch 24–28)</b>
+        <span>业绩评估与归因、国际分散化、对冲基金/PE/VC、主动管理TB/BL模型、个人IPS框架</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. 分阶段学习计划 ==================== -->
+<section id="plan">
+  <div class="sec-title"><h2>16周投资技能进阶学习计划</h2><span class="en">Structured Learning Plan</span></div>
+  <p class="sec-desc">《投资学》长达千余页，若按传统课本顺序硬啃数学推导极易中途放弃。本计划按<strong>“先建立全局直觉与交易常识 → 再学组合配置与避坑心理 → 深入股债基本面估值 → 最后掌握衍生品对冲与IPS落地”</strong>重构节奏，每周安排约 5–7 小时（阅读精译+核对英文原书图表+完成实战作业）。</p>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="range">第 1 阶段 · Weeks 1–3</span>
+        <h3>筑基与市场规则：看懂金融工具、交易成本与基金陷阱</h3>
+      </div>
+      <div class="tl-goal"><b>阶段目标：</b>彻底搞懂市场怎么运转、各类资产的风险收益特征、交易订单与杠杆规则，学会挑选低费率指数工具作为个人投资底座。</div>
+      <div class="tl-cols">
+        <div>
+          <h4>阅读范围与节奏</h4>
+          <ul>
+            <li><b>第1周（Ch 1–2）：</b>实物资产 vs 金融资产、五大经济职能、货币市场/债券/股票/指数（价格加权 vs 市值加权）及税后等价收益率。</li>
+            <li><b>第2周（Ch 3）：</b>一级发行（IPO/直接上市/SPAC利弊）、二级市场订单（市价单 vs 限价单）、高频与暗池、<b>保证金买空（Margin）与融券做空（Short Sale）</b>维持保证金计算。</li>
+            <li><b>第3周（Ch 4）：</b>开放式基金/封闭式基金/ETF对比、前端后端申购费与 12b-1 费用复利侵蚀、基金周转率与税收成本。</li>
+          </ul>
+        </div>
+        <div class="practice-box">
+          <h4>实战转化作业（务必动手）</h4>
+          <ul>
+            <li>盘点个人与家庭资产负债表，区分“生息金融资产”与“实物消费品”，检查紧急备用金（货币基金/国债逆回购）占比。</li>
+            <li>挑3只你买过或关注的基金/ETF，查清其管理费、托管费、销售服务费与换手率，用复利计算10年费用损耗。</li>
+            <li>熟悉券商账户中的限价单（Limit Order）用法，杜绝在流动性差的时段下市价单。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="range">第 2 阶段 · Weeks 4–7</span>
+        <h3>组合骨架与认知防坑：量化风险、资产分散化与行为心理</h3>
+      </div>
+      <div class="tl-goal"><b>阶段目标：</b>掌握收益与风险的科学度量，理解为何“长期持有股票并不自动消除风险”，学会构建高夏普比率组合，并用行为金融学识别自身交易心魔。</div>
+      <div class="tl-cols">
+        <div>
+          <h4>阅读范围与节奏</h4>
+          <ul>
+            <li><b>第4周（Ch 5–6）：</b>算术平均 vs 几何平均收益、费雪实际利率公式、VaR与期望尾部损失(ES)、风险厌恶系数 <i>A</i> 与资本配置线(CAL)最优仓位公式 <i>y</i>*。</li>
+            <li><b>第5周（Ch 7–8）：</b>双资产相关性与马科维茨有效前沿、分离定理；单指数模型将总风险拆解为系统性(<i>β</i>²<i>σ</i><sub>M</sub>²)与公司特有风险(<i>σ</i>²(<i>e</i>))。</li>
+            <li><b>第6周（Ch 9–10）：</b>CAPM核心直觉（SML证券市场线）、为什么只补偿 <i>β</i>；APT套利定价与Fama-French三因子/五因子（规模、价值）概念。</li>
+            <li><b>第7周（Ch 11–13）：</b>EMH三形态与事件研究、常见市场异象；<b>重点精读 Ch 12 行为偏差</b>（处置效应、过度自信、确认偏差、心理账户、套利限制）与实证结论。</li>
+          </ul>
+        </div>
+        <div class="practice-box">
+          <h4>实战转化作业（务必动手）</h4>
+          <ul>
+            <li>用 Excel / Python 计算你过去2年投资账户的<b>几何年化收益率</b>、标准差与夏普比率（对比同期沪深300或标普500）。</li>
+            <li>检查持仓相关性：你买的多只股票/基金是否都暴露在同一宏观风险（如科技成长或地产链）下，导致“伪分散”？</li>
+            <li>写一份《个人行为偏差检讨表》：复盘过去亏损最惨的一笔交易，标注当时触发了Ch 12的哪几种偏差（如不愿止损的处置效应、锚定买入价等）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="range">第 3 阶段 · Weeks 8–12</span>
+        <h3>安全边际与估值定价：债市利率规律与股市基本面拆解</h3>
+      </div>
+      <div class="tl-goal"><b>阶段目标：</b>具备独立评估债券利率风险与信用风险的能力，掌握自上而下（宏观→行业→财报→估值）的公司研究框架，避免被“好公司但高估值”套牢。</div>
+      <div class="tl-cols">
+        <div>
+          <h4>阅读范围与节奏</h4>
+          <ul>
+            <li><b>第8周（Ch 14–15）：</b>债券净价与全价（应计利息）、YTM vs 实际复利收益率、可赎回/可转债内嵌期权、违约利差与CDS；收益率曲线与远期利率推导。</li>
+            <li><b>第9周（Ch 16）：</b><b>久期（Macaulay &amp; Modified Duration）五大法则</b>、凸性（Convexity）修正、利率免疫策略与主动债券互换。</li>
+            <li><b>第10周（Ch 17）：</b>宏观财政与货币政策传导、商业周期与领先指标、行业生命周期四阶段、<b>波特五力模型</b>与经营杠杆(DOL)。</li>
+            <li><b>第11周（Ch 18）：</b>股利贴现模型(DDM)与多阶段增长、<b>PVGO（增长机会现值）对P/E倍数的决定机制</b>、FCFF与FCFE自由现金流估值。</li>
+            <li><b>第12周（Ch 19）：</b>三大报表联动、经济收益 vs 会计利润、<b>杜邦五因素分解</b>与杠杆对ROE的双刃剑效应、盈利质量排查与格雷厄姆净流动资产法。</li>
+          </ul>
+        </div>
+        <div class="practice-box">
+          <h4>实战转化作业（务必动手）</h4>
+          <ul>
+            <li>选一只长久期国债ETF或可转债，估算当市场利率上升/下降100个基点(1%)时，其价格大致波动幅度（−修正久期 × Δ<i>y</i>）。</li>
+            <li>挑选1家你熟悉的上市公司，完成一张一页纸研报：① 所处行业周期与波特五力打分；② 拆解近3年杜邦五因子（看ROE提升靠净利率、周转率还是加杠杆）；③ 用简单两阶段FCFF/DDM估算合理市值区间并对比当前股价。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-head">
+        <span class="range">第 4 阶段 · Weeks 13–16</span>
+        <h3>衍生品风控、绩效归因与个人IPS体系收官</h3>
+      </div>
+      <div class="tl-goal"><b>阶段目标：</b>学会用期权期货做风险对冲与收益增强（而非纯赌博），用专业指标审计自己的投资业绩，最终形成一份可长期执行的《个人投资政策说明书（IPS）》。</div>
+      <div class="tl-cols">
+        <div>
+          <h4>阅读范围与节奏</h4>
+          <ul>
+            <li><b>第13周（Ch 20–21）：</b>看涨/看跌期权到期收益、<b>保护性看跌(Protective Put)与备兑看涨(Covered Call)</b>、看涨-看跌平价关系；B-S公式直觉、隐含波动率微笑与Delta对冲。</li>
+            <li><b>第14周（Ch 22–23）：</b>期货逐日盯市与基差风险、现货-期货平价（持有成本模型）、利率平价(IRP)、股指/利率期货对冲比率及互换(Swaps)原理。</li>
+            <li><b>第15周（Ch 24–26）：</b>时间加权 vs 资金加权收益、夏普/特雷诺/信息比率/詹森 <i>α</i> 与归因分析；国际分散化（汇率风险与本国偏见）；另类资产（对冲基金/PE/VC的“2+20”期权本质与幸存者偏差）。</li>
+            <li><b>第16周（Ch 27–28）：</b>Treynor-Black与Black-Litterman模型（<b>为何必须收缩主观 <i>α</i> 预测</b>）；CFA个人投资管理框架：目标、约束与生命周期税收配置。</li>
+          </ul>
+        </div>
+        <div class="practice-box">
+          <h4>终极毕业交付（IPS）</h4>
+          <ul>
+            <li>用<b>时间加权收益（TWR）</b>重新核算自己的选股水平，用<b>资金加权收益（IRR）</b>核算择时加减仓是否拖累了收益。</li>
+            <li>撰写属于你的《个人投资政策说明书（IPS）》：写明预期收益目标、最大可容忍回撤、流动性需求、税收/免税账户（如个人养老金）资产摆放顺序（税负最重资产放免税账户）、战略配置权重及触发再平衡阈值（如偏离±5%）。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 三条定制路线 -->
+  <div class="grid-3 track-cards">
+    <div class="card">
+      <span class="track-tag t-fast">路线 A · 6~8周速成精华版</span>
+      <h3>目标：快速建立完整现代投资观</h3>
+      <p><b>必读核心12章：</b>Ch 1, 2, 3, 4, 5, 6, 7, 11, 12, 14, 18, 28。</p>
+      <p style="margin-top:6px">跳过繁重计量实证与衍生品定价推导（Ch 10, 13, 21, 23, 27），直接打通“工具常识→资产配置→市场有效与心理防坑→债股估值→个人IPS”闭环，最适合忙碌的职场个人投资者。</p>
+    </div>
+    <div class="card">
+      <span class="track-tag t-stock">路线 B · 10周权益基本面主攻版</span>
+      <h3>目标：提升个股研判与估值排雷能力</h3>
+      <p><b>精读链路：</b>Ch 1–4（打底）→ Ch 5, 7, 11, 12（防坑）→ <b>重点深耕 Ch 17, 18, 19</b>（宏观周期、DDM/PVGO/DCF、杜邦与财报质量）→ Ch 20（备兑与保护性期权）→ Ch 24, 28（归因与仓位）。</p>
+      <p style="margin-top:6px">重点练熟 Chapter 18 与 19 的书后习题，把“好公司≠好投资”刻进骨子里。</p>
+    </div>
+    <div class="card">
+      <span class="track-tag t-full">路线 C · 16周全书通透/CFA体系版</span>
+      <h3>目标：系统掌握机构级资产管理语言</h3>
+      <p><b>全书覆盖：</b>按上方 16 周时间表通读全部 28 章，配合每章末尾 <b>Concept Checks</b> 与 <b>CFA® Problems</b> 刷题巩固。</p>
+      <p style="margin-top:6px">重点攻克 Part II/III 因子模型、Part IV 利率曲线与久期免疫、Part VI 二叉树/B-S/套保计算及 Part VII Black-Litterman 视角融合。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 3. 核心公式速查 ==================== -->
+<section id="formulas">
+  <div class="sec-title"><h2>核心公式与直觉速查宝典</h2><span class="en">Key Formulas &amp; Notation</span></div>
+  <p class="sec-desc">整理自全书附录 <i>NOTATION, FORMULAS</i>（PDF pp. 1070–1072）及各章 <i>Key Equations</i>。学投资不必死记推导，但必须读懂每个公式背后的<strong>经济含义与决策边界</strong>。</p>
+
+  <div class="grid-2">
+    <div class="formula-card">
+      <h3>1. 收益、通胀与风险度量 (Ch 5)</h3>
+      <div class="f-item">
+        <div class="f-name">几何平均收益率 Geometric Average Return</div>
+        <div class="f-eq">r<sub>G</sub> = [ (1 + r<sub>1</sub>)(1 + r<sub>2</sub>) ··· (1 + r<sub>T</sub>) ]<sup>1/T</sup> − 1</div>
+        <div class="f-note">衡量过去多期复利真实回报；预测未来单期期望收益用算术平均，评估历史真实复利增长用几何平均（波动越大，几何平均越低于算术平均，约差 ½σ²）。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">实际利率（费雪精确式）Real Interest Rate</div>
+        <div class="f-eq">r<sub>real</sub> = (1 + r<sub>nom</sub>) / (1 + i) − 1 ≈ r<sub>nom</sub> − i</div>
+        <div class="f-note">r<sub>nom</sub> 为名义利率，i 为通胀率。固定名义利率资产在面对未预期通胀时仍具有实际购买力风险。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">夏普比率 Sharpe Ratio</div>
+        <div class="f-eq">S<sub>p</sub> = [ E(r<sub>p</sub>) − r<sub>f</sub> ] / σ<sub>p</sub></div>
+        <div class="f-note">每承担 1 单位总波动率（σ<sub>p</sub>）所获得的超额风险溢价。评估<b>整体投资组合</b>优劣的第一黄金指标。</div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <h3>2. 资本配置、单指数与 CAPM (Ch 6–10)</h3>
+      <div class="f-item">
+        <div class="f-name">效用函数与最优风险资产配置比例 (Ch 6)</div>
+        <div class="f-eq">U = E(r) − ½ A σ² &nbsp;&nbsp;|&nbsp;&nbsp; y* = [ E(r<sub>p</sub>) − r<sub>f</sub> ] / ( A σ<sub>p</sub>² )</div>
+        <div class="f-note">A 为风险厌恶系数（通常在 2~4 之间）。仓位 y* 与风险溢价成正比，与风险厌恶度 A 及方差 σ² 成反比（即“波动率翻倍，合理仓位应降至四分之一”）。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">单指数模型与风险拆解 (Ch 8)</div>
+        <div class="f-eq">R<sub>i</sub>(t) = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub>(t) + e<sub>i</sub>(t) &nbsp;&nbsp;|&nbsp;&nbsp; σ<sub>i</sub>² = β<sub>i</sub>² σ<sub>M</sub>² + σ²(e<sub>i</sub>)</div>
+        <div class="f-note">总方差 = 系统性风险（不可分散）+ 公司特有风险（可通过充分分散化趋近于 0）。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">CAPM 证券市场线 (SML) 与 Fama-French 三因子 (Ch 9, 13)</div>
+        <div class="f-eq">E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> [ E(r<sub>M</sub>) − r<sub>f</sub> ] &nbsp;&nbsp;|&nbsp;&nbsp; β<sub>i</sub> = Cov(R<sub>i</sub>, R<sub>M</sub>) / Var(R<sub>M</sub>)</div>
+        <div class="f-eq">E(r<sub>i</sub>) − r<sub>f</sub> = a<sub>i</sub> + b<sub>i</sub>[E(r<sub>M</sub>) − r<sub>f</sub>] + s<sub>i</sub>E[R<sub>SMB</sub>] + h<sub>i</sub>E[R<sub>HML</sub>]</div>
+        <div class="f-note">CAPM 指出只有市场 β 获得风险补偿；FF 三因子进一步引入小盘溢价(SMB)与高账面市值比/价值溢价(HML)。</div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <h3>3. 固定收益、远期利率与久期凸性 (Ch 14–16)</h3>
+      <div class="f-item">
+        <div class="f-name">债券定价与免税等价收益率 (Ch 2, 14)</div>
+        <div class="f-eq">Value = Coupon × AnnuityFactor(r, T) + Par / (1 + r)<sup>T</sup> &nbsp;&nbsp;|&nbsp;&nbsp; r<sub>eq</sub> = r<sub>muni</sub> / (1 − t)</div>
+        <div class="f-note">到期收益率(YTM)是使未来现金流现值等于当前市价的内部折现率。债券价格与收益率呈反比且具有凸性（涨多跌少）。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">远期利率 Forward Rate (Ch 15)</div>
+        <div class="f-eq">1 + f<sub>n</sub> = (1 + y<sub>n</sub>)<sup>n</sup> / (1 + y<sub>n−1</sub>)<sup>n−1</sup></div>
+        <div class="f-note">无套利条件下，第 n 年远期利率等于锁定 n 年期零息债与先买 (n-1) 年期再滚存 1 年的盈亏平衡利率。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">麦考利久期、修正久期与凸性近似 (Ch 16)</div>
+        <div class="f-eq">D = Σ<sub>t=1..T</sub> t × [ CF<sub>t</sub>/(1+y)<sup>t</sup> / Price ] &nbsp;&nbsp;|&nbsp;&nbsp; D* = D / (1 + y)</div>
+        <div class="f-eq">ΔP / P ≈ − D* Δy + ½ × Convexity × (Δy)²</div>
+        <div class="f-note">修正久期 D* 直接衡量利率变动 1% 时债券价格反向变动百分比；加入凸性二阶项可修正大额利率波动下的定价误差。含权债用有效久期 −(ΔP/P)/Δr。</div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <h3>4. 股票估值与财报杜邦分析 (Ch 18–19)</h3>
+      <div class="f-item">
+        <div class="f-name">固定增长 DDM、可持续增长与 P/E 拆解 (Ch 18)</div>
+        <div class="f-eq">V<sub>0</sub> = D<sub>1</sub> / (k − g) &nbsp;&nbsp;|&nbsp;&nbsp; g = ROE × b &nbsp;&nbsp;|&nbsp;&nbsp; P<sub>0</sub> = E<sub>1</sub>/k + PVGO</div>
+        <div class="f-eq">P<sub>0</sub> / E<sub>1</sub> = (1 − b) / (k − ROE × b) = (1/k) [ 1 + PVGO / (E<sub>1</sub>/k) ]</div>
+        <div class="f-note">b 为留存收益率。仅当再投资 ROE &gt; 股权要求回报率 k 时，高留存才创造正的增长机会现值(PVGO)并推高合理 P/E；否则盲目扩张反而毁灭价值！</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">自由现金流估值 (FCFF / FCFE) (Ch 18)</div>
+        <div class="f-eq">FCFF = EBIT(1 − t<sub>c</sub>) + 折旧 − 资本开支 − 净营运资本增加</div>
+        <div class="f-eq">FCFE = FCFF − 利息费用×(1 − t<sub>c</sub>) + 净债务增加</div>
+        <div class="f-note">不派息公司适用 FCF 模型。企业价值 V<sub>firm</sub> 用 WACC 折现 FCFF 得到（减债务得股权价值）；股权价值可直接用 k<sub>e</sub> 折现 FCFE。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">杜邦五因子分解与杠杆公式 (Ch 19)</div>
+        <div class="f-eq">ROE = (净利润/税前利润) × (税前利润/EBIT) × (EBIT/营收) × (营收/总资产) × (总资产/净资产)</div>
+        <div class="f-eq">ROE = (1 − Tax) [ ROA + (ROA − 利率) × (Debt / Equity) ]</div>
+        <div class="f-note">只有当 ROA 高于借债利率时，加财务杠杆才增厚 ROE，但同时放大下行风险。</div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <h3>5. 期权、期货与跨境平价 (Ch 20–23, 25)</h3>
+      <div class="f-item">
+        <div class="f-name">看涨-看跌平价关系 Put-Call Parity (Ch 20)</div>
+        <div class="f-eq">P<sub>0</sub> = C<sub>0</sub> − S<sub>0</sub> + PV(X) + PV(dividends)</div>
+        <div class="f-note">欧式无套利铁律：买入看跌期权+标的股票（保护性看跌）的到期收益，等价于买入看涨期权+存入行权价与股息的现值。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">Black-Scholes 期权定价模型 (Ch 21)</div>
+        <div class="f-eq">C = S e<sup>−δT</sup> N(d<sub>1</sub>) − X e<sup>−rT</sup> N(d<sub>2</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; d<sub>1</sub> = [ln(S/X) + (r − δ + σ²/2)T] / (σ√T) , &nbsp; d<sub>2</sub> = d<sub>1</sub> − σ√T</div>
+        <div class="f-note">其中 N(d<sub>1</sub>)≈看涨期权 Delta（对冲比率），σ 为标的波动率。市场反推的 σ 称为“隐含波动率”，低行权价往往对应更高隐含波动率（波动率偏斜/微笑，反映崩盘恐惧）。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">现货-期货平价 &amp; 外汇利率平价 (Ch 22, 23, 25)</div>
+        <div class="f-eq">F<sub>0</sub> = S<sub>0</sub> (1 + r<sub>f</sub> − d)<sup>T</sup> &nbsp;&nbsp;|&nbsp;&nbsp; F<sub>0</sub> = E<sub>0</sub> [ (1 + r<sub>US</sub>) / (1 + r<sub>foreign</sub>) ]<sup>T</sup>（直接标价 $/外币）</div>
+        <div class="f-note">无套利原则：期货价格由现货价格与净持有成本（无风险利率减去分红/便利收益，或加上仓储费 c）决定；高利率货币远期贴水。</div>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <h3>6. 组合绩效评估四大标尺 (Ch 24)</h3>
+      <div class="f-item">
+        <div class="f-name">M² 测度与特雷诺比率 Treynor Ratio</div>
+        <div class="f-eq">M² = σ<sub>M</sub> (S<sub>p</sub> − S<sub>M</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; T<sub>p</sub> = (r̄<sub>p</sub> − r̄<sub>f</sub>) / β<sub>p</sub></div>
+        <div class="f-note">M² 把组合波动率调整到与市场基准一致后直接比较超额百分点（直觉极强）；Treynor 适用于评估<b>大组合中的一个子组合</b>。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">詹森阿尔法 Jensen's Alpha</div>
+        <div class="f-eq">α<sub>p</sub> = r̄<sub>p</sub> − [ r̄<sub>f</sub> + β<sub>p</sub> ( r̄<sub>M</sub> − r̄<sub>f</sub> ) ]</div>
+        <div class="f-note">剥离市场 β 暴露后，经理人真正创造的绝对超额收益截距。</div>
+      </div>
+      <div class="f-item">
+        <div class="f-name">信息比率 Information Ratio (Ch 8, 24, 27)</div>
+        <div class="f-eq">IR = α<sub>p</sub> / σ(e<sub>p</sub>) &nbsp;&nbsp;|&nbsp;&nbsp; S<sub>p</sub>² = S<sub>M</sub>² + [ α<sub>A</sub> / σ(e<sub>A</sub>) ]²</div>
+        <div class="f-note">衡量主动管理组合每偏离市场承担 1 单位非系统性跟踪误差所能换取的 α。将优质主动组合与被动指数混搭时，IR² 直接决定组合夏普比率的提升上限。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 4. 28章核心知识点精译 ==================== -->
+<section id="chapters">
+  <div class="sec-title"><h2>全书 7 大篇 28 章核心知识点精译</h2><span class="en">28 Chapters Knowledge Base</span></div>
+  <p class="sec-desc">严格对照《Investments (13th ed.)》原文各章导读、章节体系与章末 <i>Summary / Key Terms / Key Equations</i> 提炼翻译。点击下方筛选条件或输入关键词（如 <code>久期</code>、<code>行为</code>、<code>杜邦</code>、<code>期权</code>、<code>SPAC</code>）即可秒级定位；勾选右侧“已掌握”可同步保存个人学习进度。</p>
+
+  <div class="filter-bar">
+    <div class="filter-top">
+      <input id="search" type="search" placeholder="搜索章节、概念、公式或英文术语（如：CAPM、久期、处置效应、FCFF）...">
+      <div class="prio-group" id="prio-chips">
+        <span class="chip on" data-prio="all">全部优先级</span>
+        <span class="chip" data-prio="core">★★★ 核心必读</span>
+        <span class="chip" data-prio="adv">★★☆ 进阶必学</span>
+        <span class="chip" data-prio="opt">★☆☆ 专题拓展</span>
+      </div>
+    </div>
+    <div class="chips" id="part-chips">
+      <span class="chip on" data-part="all">全部 (28章)</span>
+      <span class="chip" data-part="1">Part I 导论 (Ch1–4)</span>
+      <span class="chip" data-part="2">Part II 组合理论 (Ch5–8)</span>
+      <span class="chip" data-part="3">Part III 市场均衡与行为 (Ch9–13)</span>
+      <span class="chip" data-part="4">Part IV 固定收益 (Ch14–16)</span>
+      <span class="chip" data-part="5">Part V 证券分析 (Ch17–19)</span>
+      <span class="chip" data-part="6">Part VI 衍生品 (Ch20–23)</span>
+      <span class="chip" data-part="7">Part VII 组合管理实战 (Ch24–28)</span>
+    </div>
+    <div id="count">显示 28 / 28 章</div>
+  </div>
+
+  <div class="ch-list" id="ch-list"></div>
+</section>
+
+<!-- ==================== 5. 实战能力自检清单 ==================== -->
+<section id="checklist">
+  <div class="sec-title"><h2>投资技能落地自检清单</h2><span class="en">Actionable Mastery Checklist</span></div>
+  <p class="sec-desc">学完理论不落地等于零。以下12项检验标准对应全书最重要的实战能力（进度同样自动保存在本地浏览器）：</p>
+  <div class="check-grid" id="skill-checklist"></div>
+</section>
+
+</div>
+
+<footer>
+  <div class="note">
+    <b>资料来源：</b>严格依据工作区教材原文 <i>Investments (13th Edition)</i> — Zvi Bodie, Alex Kane, Alan J. Marcus (McGraw Hill, 2022/2023) 全书目录、28章摘要（Summary）、关键术语（Key Terms）、核心方程（Key Equations）与附录公式表（Notation, Formulas, PDF pp. 1070–1072）提炼翻译。<br>
+    <b>学习建议：</b>切忌只背名词不练习，每读完一个阶段，请务必用真实账户数据或模拟数据做一次计算复盘。祝你早日构建稳健、理性、可复利的投资体系！
+  </div>
+</footer>
+
+<button id="top-btn" title="回到顶部">↑</button>
+
+<script>
+const CHAPTERS = [
+  // PART I
+  {
+    no: 1, part: 1, partName: "Part I 导论", prio: "core", prioText: "★★★ 核心必读", week: "第1周", pages: "PDF pp.30–59",
+    zh: "投资环境", en: "The Investment Environment",
+    q: "投资的本质是什么？金融市场如何配置风险，现代金融科技（DeFi/加密资产/智能投顾）又改变了什么？",
+    points: [
+      "<b>实物资产 vs 金融资产：</b>实物资产（土地、厂房、机器、知识）直接创造社会财富；金融资产（股票、债券、衍生品）则是对实物资产收益的索取权，决定了财富如何在投资者间分配。",
+      "<b>金融资产三大类别：</b>固定收益证券（承诺固定或公式化现金流）、权益证券（公司剩余索取权，风险高于债券）、衍生证券（价值取决于标的资产价格，用于对冲风险或放大敞口）。",
+      "<b>金融市场的五大功能：</b>信息传导（股价凝聚全市场信息并引导资本流向）、跨期消费平滑、风险再分配、所有权与经营权分离（带来“代理问题”与公司治理需求）。",
+      "<b>自上而下的投资流程：</b>先做<b>资产配置</b>（决定大类资产比例，决定长期收益方差的绝大部分），再做<b>证券选择</b>（在各类资产中挑具体标的）。",
+      "<b>竞争市场铁律：</b>风险与预期收益之间存在权衡（高预期回报必伴随高不确定性，但实际回报常偏离预期）；分析师竞争使市场接近信息有效，因此被动投资极具价值。",
+      "<b>市场参与者与2008危机教训：</b>金融中介（银行/基金）汇集小额资金解决信息与分散化难题；投行协助一级市场融资。2008年危机揭示了<b>系统性风险</b>的破坏力，防范需依靠交易对手透明度、资本充足率、逐日盯市结算、合理激励与独立评级。",
+      "<b>第13版新增·金融科技与去中心化金融(DeFi)：</b>涵盖P2P直连、<b>智能投顾（Robo Advice）</b>低成本算法配置、<b>区块链</b>分布式账本与智能合约、NFT，以及比特币/以太坊的剧烈波动与能耗局限、<b>稳定币（Stablecoins）</b>储备不足时的挤兑风险。"
+    ],
+    terms: "real assets (实物资产), financial assets (金融资产), asset allocation (资产配置), security selection (证券选择), agency problem (代理问题), risk-return trade-off (风险收益权衡), systemic risk (系统性风险)",
+    skill: "梳理自己全部资产，分清哪些是消耗性/实物资产，哪些是能持续产生现金流的金融资产；拒绝“只承诺高收益不谈风险”的任何理财产品。"
+  },
+  {
+    no: 2, part: 1, partName: "Part I 导论", prio: "core", prioText: "★★★ 核心必读", week: "第1周", pages: "PDF pp.60–89",
+    zh: "资产类别与金融工具", en: "Asset Classes and Financial Instruments",
+    q: "从短久期现金等价物到股债指数与衍生品，主流投资工具各自如何定价、计税并发挥作用？",
+    points: [
+      "<b>货币市场工具（现金等价物）：</b>极短期、高流动性、极低信用风险的债务工具，包括国库券(T-bills)、大额存单(CDs)、商业票据(CP)、银行承兑汇票、欧洲美元、回购协议(Repos)、联邦基金利率与经纪人拆借。<b>第13版更新：</b>LIBOR（伦敦同业拆借利率）因操纵丑闻退出历史舞台，由担保隔夜融资利率（<b>SOFR</b>）等替代。",
+      "<b>货币市场基金（MMFs）：</b>散户间接投资大额货币工具的渠道；2008年“跌破1美元面值”引发挤兑后，监管区分了政府型货币基金与更风险较高的优质（Prime）货币基金，并改革净值浮动机制。",
+      "<b>资本市场债券工具：</b>涵盖中长期国债(T-notes/T-bonds)、通胀保值国债(<b>TIPS</b>)、机构债、国际债（欧洲债券/扬基/武士债）、公司债与住房抵押支持证券(MBS/ABS)。",
+      "<b>市政债与免税等价收益率：</b>利息免联邦所得税，跨品种比价须用等价应税收益率公式 r<sub>muni</sub> / (1 − t)，高税率人群更具优势。",
+      "<b>普通股与优先股：</b>普通股代表剩余索取权（破产清偿排最后）与有限责任；优先股类似永续固定股息债券，停发股息不触发破产但通常累计（还有可转换与浮息变体）；存托凭证（ADR）方便跨境持股。",
+      "<b>股票与债券指数编制陷阱：</b>道琼斯工业平均指数(DJIA)是<b>价格加权</b>（高价股权重莫名更大且拆股影响大）；标普500、纳斯达克等主流指数是<b>市值加权</b>（更能代表市场真实资本流向）；另有等权重指数。",
+      "<b>衍生品基础概念：</b>看涨期权(Call)赋予到期按行权价买入的权利，看跌期权(Put)赋予卖出权利；期货合约(Futures)则是双方必须履约的义务（多头看涨、空头看跌）。"
+    ],
+    terms: "money markets (货币市场), repurchase agreements (回购协议), SOFR, TIPS (通胀保值债券), equivalent taxable yield (等价应税收益率), residual claim (剩余索取权), price-weighted vs market-value-weighted index (价格加权 vs 市值加权指数)",
+    skill: "学会区分不同货币基金底层资产（国债 vs 信用商业票据）；看懂指数涨跌时，先分辨它是市值加权（如标普500/沪深300）还是价格加权（如道琼斯/日经225）。"
+  },
+  {
+    no: 3, part: 1, partName: "Part I 导论", prio: "core", prioText: "★★★ 核心必读", week: "第2周", pages: "PDF pp.90–127",
+    zh: "证券是如何交易的", en: "How Securities Are Traded",
+    q: "一级市场发行（含IPO与SPAC）和二级市场搓合、订单类型、融资融券及监管规则如何直接影响你的交易损益？",
+    points: [
+      "<b>一级市场发行方式：</b>企业通过投行承销进行IPO向公众募资，须披露招股说明书(Prospectus)。历史实证（Jay Ritter数据）表明，美国IPO虽首日平均大涨，但<b>首日收盘买入并持有3年平均显著跑输大盘</b>。另两种路径：直接上市(Direct Listing)省承销费但缺做市护盘；<b>第13版新增 SPAC（特殊目的收购公司）</b>“空白支票公司”上市快、预测宽松，但发起人常获高达20%低价股权激励，后期普通投资者收益往往逊于传统IPO。",
+      "<b>四类市场结构与订单：</b>直接搜寻市场 → 经纪商市场 → <b>做市商市场</b>（挂出买一价 Bid 与卖一价 Ask 赚买卖价差）→ 拍卖/电子撮合市场（按限价订单簿自动成交）。",
+      "<b>关键订单选择：</b><b>市价单（Market Order）</b>保证立即成交但价格不确定（小盘股易遭遇滑点）；<b>限价单/止损单（Price-Contingent Orders）</b>限定成交底线但面临无法成交的时间风险。",
+      "<b>电子化与高频暗池：</b>算法拆单交易、微秒级延迟竞争的高频交易(HFT)、机构大宗交易避开市场冲击的<b>暗池（Dark Pools）</b>以及券商订单内部化（Internalization）。",
+      "<b>保证金买空（Buying on Margin）：</b>向券商借钱加杠杆买股，同时放大盈利与亏损；当账户净值比例跌破<b>维持保证金率</b>时触发追保通知（Margin Call），否则被强平。",
+      "<b>融券做空（Short Sales）：</b>借入证券卖出，期望低价买回平仓；卖出所得现金被券商冻结并须额外缴纳保证金，且若标的派息须由空头自掏腰包补给原股东，理论上亏损无上限。",
+      "<b>市场监管与内幕交易：</b>《萨班斯-奥克斯利法案》(SOX)强化CEO/CFO财报签字问责与独立董事监管；内幕交易被严禁，但法律禁止前的“信息泄露”仍常导致公告前股价异动。"
+    ],
+    terms: "primary/secondary market (一/二级市场), SPAC, bid-ask spread (买卖价差), market order vs limit order (市价单 vs 限价单), algorithmic trading (算法交易), dark pools (暗池), margin call (追保通知), short sale (做空)",
+    skill: "算清杠杆账户的“强平价格”底线后再开仓；买入冷门标的务必用限价单避免吃掉厚重的买卖价差；警惕盲目追高IPO新股与SPAC概念股。"
+  },
+  {
+    no: 4, part: 1, partName: "Part I 导论", prio: "core", prioText: "★★★ 核心必读", week: "第3周", pages: "PDF pp.128–153",
+    zh: "共同基金与其他投资公司", en: "Mutual Funds and Other Investment Companies",
+    q: "共同基金、封闭式基金、ETF和对冲基金有何本质区别？看似不起眼的1%年费如何吞噬长期复利？",
+    points: [
+      "<b>三大类受监管投资公司：</b>① <b>单位投资信托（UIT）</b>：资产池固定不主动调仓；② <b>封闭式基金（Closed-End）</b>：份额固定、二级市场交易，市价常相对净值(NAV)出现折价或溢价；③ <b>开放式共同基金（Open-End）</b>：每天按收盘净值向投资者申购赎回（须留部分现金应付赎回）。",
+      "<b>净值（NAV）计算：</b>NAV = (基金持有资产总市值 − 负债) / 发行在外总份额。",
+      "<b>交易所交易基金（ETF）：</b>像股票一样盘中实时买卖、做空或加杠杆，通过一级市场大机构实物申赎套利机制使市价紧贴 NAV，通常费率更低、税务效率更高（不像主动基金频繁换手触发资本利得税）。",
+      "<b>基金费用四大杀手：</b>前端申购费（Front-End Load）、后端赎回费（Back-End Load）、年度运营管理费（Operating Expenses）以及每年从净资产扣除的营销费（<b>12b-1 Fees</b>）和软美元交易佣金。",
+      "<b>税收穿透原则（Pass-Through）：</b>基金层面通常不交所得税，但基金每年分配的股息与已实现资本利得（即使你选择红利再投资）仍需由持有人当年纳税。",
+      "<b>主动基金的残酷实证：</b>过去50年，美国普通股票型主动共同基金扣除研究成本、高换手冲击成本与管理费后，<b>平均长期回报显著低于标普500/Wilshire 5000等被动宽基指数基金</b>。"
+    ],
+    terms: "net asset value (NAV, 净值), open-end vs closed-end fund (开放式 vs 封闭式基金), ETF, front-end/back-end load (前后端申购赎回费), 12b-1 fees (营销年费), turnover (换手率)",
+    skill: "把“总费率（Expense Ratio）+ 申购费 + 年化换手率”作为选基金的第一道滤网；普通人权益底仓优先选择低费率宽基ETF。"
+  },
+
+  // PART II
+  {
+    no: 5, part: 2, partName: "Part II 组合理论", prio: "core", prioText: "★★★ 核心必读", week: "第4周", pages: "PDF pp.154–195",
+    zh: "风险、收益与历史记录", en: "Risk, Return, and the Historical Record",
+    q: "如何科学计算真实复利回报与尾部风险？为什么“股票拿得越久风险越小”是一个危险的误解？",
+    points: [
+      "<b>不同持有期的利率换算：</b>区分名义年利率（APR，简单乘以期数）与实际年化利率（EAR，含复利效应）及连续复利 r<sub>cc</sub> = ln(1 + EAR)。",
+      "<b>实际利率与通胀（费雪效应）：</b>均衡实际利率由家庭储蓄意愿与企业资本回报预期及财政货币政策决定；名义利率 ≈ 实际利率 + 预期通胀，因此未预期通胀会侵蚀固定票息债券的实际购买力。",
+      "<b>算术平均 vs 几何平均：</b>预测未来单期预期收益率应用<b>算术平均</b>；衡量过去多期复利真实财富增长必须用<b>几何平均</b>（当波动率为 σ 时，几何平均大约比算术平均低 ½σ²）。",
+      "<b>风险溢价与夏普比率：</b>超额收益 = 资产收益 − 无风险利率；<b>夏普比率（Sharpe Ratio）</b> = 风险溢价 / 标准差，衡量每单位总风险换取的超额收益。",
+      "<b>偏离正态分布与尾部风险（Tail Risk）：</b>真实股市存在左偏（Skew &lt; 0）与肥尾（高Kurtosis，极端暴跌远多于正态分布预测）。衡量指标包括：<b>VaR</b>（特定置信度如1%/5%下的最大亏损阈值）、<b>期望损失 ES/CTE</b>（跌破VaR后尾部最惨情景的平均亏损）以及只惩罚下行波动的<b>Sortino比率</b>。",
+      "<b>全球百年历史警示：</b>美国股市过去百年约8%+的超额年化收益在全球范围内属于“超级幸运儿（正异常值）”，切勿把美国百年牛市直接当作未来全球股市的理所当然回报。",
+      "<b>破除“时间分散化迷思”：</b>长期持有股票只是让最终亏钱的<em>概率</em>变小，但<b>总金额亏损的绝对幅度随持有期延长而放大</b>（时间跨度越长，累积方差与σ按√T放大），不能单靠拉长投资期限就认为高仓位股票“无风险”。"
+    ],
+    terms: "EAR vs APR, real vs nominal rate (实际/名义利率), arithmetic vs geometric average (算术/几何平均), Sharpe ratio (夏普比率), tail risk (尾部风险), VaR, Expected Shortfall (ES), Sortino ratio",
+    skill: "永远用“几何年化收益”和“扣通胀后的实际收益”复盘账户；用极端回撤测试（ES思维）检验极端暴跌时自己能否扛住不割肉。"
+  },
+  {
+    no: 6, part: 2, partName: "Part II 组合理论", prio: "core", prioText: "★★★ 核心必读", week: "第4周", pages: "PDF pp.196–229",
+    zh: "风险资产的资本配置", en: "Capital Allocation to Risky Assets",
+    q: "在确定自己的风险偏好后，究竟应该把多少比例的资金投向股票等风险组合、多少留作安全现金？",
+    points: [
+      "<b>投机 vs 公平赌局：</b>为追求正风险溢价而承担风险叫“投机”；风险溢价为零的赌局叫“公平游戏（Fair Game）”，任何风险厌恶者都不会参与。",
+      "<b>效用函数与风险厌恶度 A：</b>均值-方差效用评分 U = E(r) − ½Aσ²。A 越大表示越厌恶风险（普通成熟投资者 A 通常在 2.0~4.0 之间）；无差异曲线越陡峭，要求承担额外波动的溢价补偿越高。",
+      "<b>无风险资产代理：</b>短期国库券（T-bills）仅在名义上无风险，但因极低期限其真实通胀波动极小，实务中常以短期国债或货币基金近似无风险资产。",
+      "<b>资本配置线（CAL）：</b>将无风险资产与选定风险组合 P 按不同比例 y 混合，所有可能组合构成一条直线，其<b>斜率就是组合 P 的夏普比率</b>。若借款利率高于无风险存款利率，CAL 会在 y=100% 处向下折断（Kinked CAL）。",
+      "<b>最优风险资产权重公式：</b>最匹配个人效用的风险资产比例 y* = [E(r<sub>P</sub>) − r<sub>f</sub>] / (Aσ<sub>P</sub>²)。当无差异曲线与 CAL 相切时达到最优（总组合预期收益 E(r<sub>C</sub>) = r<sub>f</sub> + y*[E(r<sub>P</sub>)−r<sub>f</sub>]，标准差 σ<sub>C</sub> = y*σ<sub>P</sub>）。",
+      "<b>被动策略与资本市场线（CML）：</b>若直接把标普500等宽基市场指数作为风险组合 P，与无风险资产搭配形成的线称为<b>资本市场线（CML）</b>，省去昂贵的主动选股费用。"
+    ],
+    terms: "risk aversion (风险厌恶), utility score (效用值), certainty equivalent rate (确定性等价收益率), indifference curve (无差异曲线), capital allocation line (CAL, 资本配置线), capital market line (CML, 资本市场线)",
+    skill: "先用资产配置大比例（如股债 60/40 或 80/20）通过 CAL 控制整体组合波动率，而不是满仓高波动个股后再整天焦虑。"
+  },
+  {
+    no: 7, part: 2, partName: "Part II 组合理论", prio: "core", prioText: "★★★ 核心必读", week: "第5周", pages: "PDF pp.230–279",
+    zh: "最优风险组合与有效分散化", en: "Efficient Diversification",
+    q: "多个风险资产如何组合才能实现“1+1 < 2”的降风险效果？马科维茨优化模型的真正力量与局限是什么？",
+    points: [
+      "<b>协方差与分散化本质：</b>组合期望收益是各资产权重加权平均，但组合方差不仅取决于各资产自身方差（权重平方加权），更取决于两两之间的<b>协方差</b>。只要相关系数 ρ &lt; 1（哪怕仍为正相关），组合标准差就严格小于各资产标准差的加权平均。",
+      "<b>完美对冲：</b>若能找到与原组合相关系数 ρ = −1 的资产，理论上可将组合方差降为零（无风险）。",
+      "<b>马科维茨有效前沿（Efficient Frontier）：</b>对给定输入清单（预期收益、方差、协方差矩阵），在每个风险水平下最大化收益（或在给定收益下最小化方差）的集合构成左凸双曲线的上半支。理性投资者只应选择位于有效前沿上的组合。",
+      "<b>托宾分离定理（Separation Property）：</b>若存在无风险资产且所有人对预期与协方差判断一致，则<b>所有投资者都将持有完全相同的最优切点风险组合</b>（与 CAL 相切、夏普比率最高），差异仅在于各自在 CAL 上配多少现金或杠杆。",
+      "<b>实践中的“输入垃圾，输出垃圾”隐患：</b>不同基金经理因输入清单预测精度不同而得到截然不同的“有效组合”，高度依赖历史数据的优化极易因微小的预期误差给出极端权重。",
+      "<b>风险池化（Risk Pooling）vs 风险分担（Risk Sharing）：</b>增加投资总额并多买独立项目（扩大池子）虽然降低了百分比波动，却让总美元风险变大（保险公司不能靠多接保单却不增加资本金来降低破产风险）；真正的分散是把固定资金分散到多个低相关资产中（风险分担）。"
+    ],
+    terms: "diversifiable / firm-specific risk (可分散/公司特有风险), systematic / market risk (系统性/市场风险), minimum-variance portfolio (最小方差组合), efficient frontier (有效前沿), separation property (分离定理), risk sharing vs risk pooling",
+    skill: "真正的分散化不是“买30只同行业股票”（只做到了同涨同跌），而是跨资产类别（股票+长久期国债+黄金/商品+海外市场）寻找低相关或负相关配置。"
+  },
+  {
+    no: 8, part: 2, partName: "Part II 组合理论", prio: "adv", prioText: "★★☆ 进阶必学", week: "第5周", pages: "PDF pp.280–311",
+    zh: "指数模型", en: "Index Models",
+    q: "如何解决马科维茨模型上千个协方差估算的噩梦，并把主动选股能力（α）量化融入被动底仓？",
+    points: [
+      "<b>简化估算的突破：</b>全协方差矩阵对 n 只股票需要 n(n−1)/2 个协方差估计（如 500 只股票需 124,750 个参数），误差极大；<b>单指数模型（Single-Index Model）</b>假定所有资产共同受单一宏观指数驱动，参数锐减至 3n + 2 个，且通常在实操中比全矩阵更稳健。",
+      "<b>证券特征线（SCL）回归：</b>将个股超额收益 R<sub>i</sub> 对市场指数超额收益 R<sub>M</sub> 回归：R<sub>i</sub>(t) = α<sub>i</sub> + β<sub>i</sub> R<sub>M</sub>(t) + e<sub>i</sub>(t)。斜率 β<sub>i</sub> 为系统性敏感度，截距 α<sub>i</sub> 为非市场超额收益，残差波动 σ(e<sub>i</sub>) 为公司特有风险。",
+      "<b>风险分解与协方差简化：</b>个股总方差 σ<sub>i</sub>² = β<sub>i</sub>² σ<sub>M</sub>² + σ²(e<sub>i</sub>)；两只股票协方差简化为 Cov(r<sub>i</sub>, r<sub>j</sub>) = β<sub>i</sub> β<sub>j</sub> σ<sub>M</sub>²。",
+      "<b>β 的均值回归特性：</b>实证表明公司 β 随时间倾向于向市场均值 1.0 漂移，业界常结合历史回归 β 与基本面指标做调整预测（如 Blume 调整法：2/3 历史 β + 1/3×1.0）。",
+      "<b>Treynor-Black 主动/被动混搭框架：</b>先将看好的低估个股按 <b>α<sub>i</sub> / σ²(e<sub>i</sub>)</b>（即预期超额收益除以残差方差）构造主动组合 A，再将其与被动市场指数 M 结合，整体最优组合的夏普比率平方满足 <b>S<sub>P</sub>² = S<sub>M</sub>² + [α<sub>A</sub>/σ(e<sub>A</sub>)]²</b>（信息比率平方）。"
+    ],
+    terms: "single-factor / single-index model (单因子/单指数模型), Security Characteristic Line (SCL, 证券特征线), residuals (残差), Treynor-Black model, information ratio (信息比率)",
+    skill: "看懂个股暴涨暴跌的归因：高 β 股（如高弹性科技/券商）涨跌主要跟着大盘走，低 R² 股（高残差风险）则更多由公司自身事件决定；主动重仓某股的前提是确认其有正 α 而非仅仅高 β。"
+  },
+
+  // PART III
+  {
+    no: 9, part: 3, partName: "Part III 市场均衡与行为", prio: "adv", prioText: "★★☆ 进阶必学", week: "第6周", pages: "PDF pp.312–343",
+    zh: "资本资产定价模型 (CAPM)", en: "The Capital Asset Pricing Model",
+    q: "在一个充满理性竞争的市场均衡中，为什么决定资产合理预期回报的是 β 而不是自身总波动率 σ？",
+    points: [
+      "<b>CAPM 核心假设：</b>所有投资者为单期均值-方差规划者、拥有一致预期清单、无税无交易成本、资产全部公开交易、可按统一无风险利率无限借贷。",
+      "<b>核心均衡结论：</b>在均衡状态下，所有投资者都持有的切点组合必然就是<b>市值加权的市场组合 M</b>（被动持有全市场指数即均值-方差有效）。市场整体风险溢价为 E(r<sub>M</sub>) − r<sub>f</sub> = Ā σ<sub>M</sub>²。",
+      "<b>证券市场线（SML）定价公式：</b>任意资产的公平期望收益只与其对市场组合方差的边际贡献（即 <b>β<sub>i</sub> = Cov(R<sub>i</sub>, R<sub>M</sub>)/σ<sub>M</sub>²</b>）成正比：E(r<sub>i</sub>) = r<sub>f</sub> + β<sub>i</sub> [E(r<sub>M</sub>) − r<sub>f</sub>]。",
+      "<b>寻找 α 的标尺：</b>若你通过基本面研究认为某资产预期收益位于 SML 上方，则该差值就是正 α（被低估）；处于 SML 下方则为负 α（被高估）。",
+      "<b>模型的现实扩展：</b>① 若限制无风险借入，SML 变为<b>零贝塔 CAPM</b>（用零贝塔组合收益代替 r<sub>f</sub>）；② 考虑人力资本（劳动收入）等非交易资产及跨期消费对冲时，单因子 CAPM 演变为<b>跨期多因子 ICAPM</b> 或 <b>消费 CAPM（CCAPM）</b>；③ <b>流动性风险</b>也会被定价，低流动性资产要求额外流动性溢价。"
+    ],
+    terms: "market portfolio (市场组合), beta (贝塔系数), Security Market Line (SML, 证券市场线), alpha (阿尔法), zero-beta portfolio, consumption-based CAPM (CCAPM), illiquidity premium (流动性溢价)",
+    skill: "评估一项高波动资产（如高波动冷门小盘股）是否划算时，别拿高波动本身当“高收益理由”——非系统性波动不给补偿，只有经 β 与流动性调整后的回报才算数。"
+  },
+  {
+    no: 10, part: 3, partName: "Part III 市场均衡与行为", prio: "opt", prioText: "★☆☆ 专题拓展", week: "第6周", pages: "PDF pp.344–369",
+    zh: "套利定价理论与多因子风险收益模型", en: "Arbitrage Pricing Theory and Multifactor Models",
+    q: "如果不依赖苛刻的 CAPM 假设与不可观测的“全市场组合”，仅靠“无套利原则”能推导出什么定价规律？",
+    points: [
+      "<b>无套利条件与一价定律：</b>一旦出现零净投资即可赚取无风险利润的机会（套利），海量套利盘会迅速买低卖高直到价差消失。现实中许多“风险套利（Risk Arbitrage）”并非无风险。",
+      "<b>充分分散组合（Well-Diversified Portfolio）：</b>当组合包含大量证券且单只权重极小时，公司特有风险 e<sub>i</sub> 几乎完全抵消，组合收益率完全由共同因子决定。",
+      "<b>单因子 APT 的结论：</b>不需要 CAPM 的正态分布或全体均值-方差假设，仅凭无套利，所有充分分散组合就必须严格满足线性期望收益-β 关系；绝大多数个股也近似满足（允许极少数个股短期偏离）。",
+      "<b>多因子 APT 与宏观因子：</b>真实经济不止一个“大盘因子”，还包括通胀冲击、工业产出、利差变动等。多维 SML 预测个股总风险溢价等于其在各系统性因子上的暴露（因子 β<sub>ik</sub>）乘以对应因子组合的风险溢价之和。",
+      "<b>Fama-French 三因子与 Smart Beta：</b>实证最著名的三因子模型加入了<b>规模因子（SMB，小市值减大市值）</b>与<b>账面市值比因子（HML，高B/M价值股减低B/M成长股）</b>，催生了现代基于因子的智能贝塔（Smart Beta）指数产品。"
+    ],
+    terms: "arbitrage pricing theory (APT), Law of One Price (一价定律), factor loading / factor beta (因子载荷), well-diversified portfolio (充分分散组合), Fama-French three-factor model, Smart Beta",
+    skill: "在挑选“因子基金/Smart Beta ETF”（如红利、价值、小盘、质量因子）时，明白自己赚的是哪一种宏观或结构性因子的长期风险溢价，并准备好承受该因子阶段性跑输大盘数年的耐心。"
+  },
+  {
+    no: 11, part: 3, partName: "Part III 市场均衡与行为", prio: "core", prioText: "★★★ 核心必读", week: "第7周", pages: "PDF pp.370–409",
+    zh: "有效市场假说 (EMH)", en: "The Efficient Market Hypothesis",
+    q: "如果股价已经反映了全部已知信息，技术分析和基本面分析还有用吗？为什么专业基金经理大多跑不赢指数？",
+    points: [
+      "<b>随机游走与有效市场：</b>1953年 Kendall 发现股价变动近似随机游走——这恰恰证明市场极度有效：当前价格已消化全部已知信息，只有无法预测的“新消息”才能推动明天股价（好坏概率对半）。",
+      "<b>EMH 三种形态：</b>① <b>弱式有效</b>（历史价量图表信息已反映 → 纯技术面图形预测无效）；② <b>半强式有效</b>（所有公开财报/宏观新闻已反映 → 公开基本面分析难取超额收益）；③ <b>强式有效</b>（连未公开内幕信息也已反映 → 实证已被证伪，内幕知情者确实能获利）。",
+      "<b>悖论中的角色分工：</b>市场之所以“有效”，正是因为无数专业分析师拼命挖掘微小定价偏差并套利。即便市场有效，投资组合管理依然不可或缺——为了匹配个人<b>税收、风险偏好、分散化与流动性需求</b>。",
+      "<b>实证检验的三大统计陷阱：</b>幅度问题（微弱优势会被手续费吃掉）、选择偏差（只汇报有效策略而隐藏失败策略）、幸运事件（成千上万人扔硬币总有几人连赢十次）。",
+      "<b>著名市场异象（Anomalies）：</b>实证发现过中期<b>动量效应（Momentum）</b>、长期<b>反转效应</b>、<b>小盘股效应</b>、低市盈率/高账面市值比（<b>价值效应</b>）、及<b>财报超预期后的价格漂移（PEAD）</b>。争论焦点在于：这些究竟是定价失效，还是未识别的隐藏风险溢价或数据挖掘假象？（许多异象在被论文发表后因资金拥挤而显著衰减）。",
+      "<b>基金经理业绩实证：</b>扣除费用后，绝大多数主动公募基金长期无法持续战胜被动指数，且前期冠军基金在下一期并无显著持续性。"
+    ],
+    terms: "random walk (随机游走), weak / semistrong / strong-form EMH (弱/半强/强式有效), event study (事件研究), cumulative abnormal return (CAR, 累计异常收益), momentum / reversal effect (动量/反转效应), PEAD (盈余公告后漂移)",
+    skill: "放弃“靠看新闻联播或K线形态轻松暴富”的幻想：当你看到一条公开利好时，大概率机构已在一秒内反应完毕；没有扎实独特的信息优势或深度研究壁垒时，被动指数就是最理性的选择。"
+  },
+  {
+    no: 12, part: 3, partName: "Part III 市场均衡与行为", prio: "core", prioText: "★★★ 核心必读", week: "第7周", pages: "PDF pp.410–437",
+    zh: "行为金融学与技术分析", en: "Behavioral Finance and Technical Analysis",
+    q: "人类投资者有哪些系统性的认知缺陷？为什么明明看到市场出现“明显泡沫”，理性套利者却不敢重仓做空？",
+    points: [
+      "<b>四大信息处理错误：</b>① <b>过度自信（Overconfidence）</b>：高估自己选股能力导致过度交易（男性通常比女性交易更频繁、扣除摩擦成本后收益更低）；② <b>保守偏差（Conservatism）</b>：对基本面新证据更新太慢（解释盈余公告后漂移）；③ <b>确认偏差（Confirmation Bias）</b>：只爱听支持自己持仓的利好；④ <b>代表性偏差与小数定律</b>：根据近两三年业绩就外推未来十几年趋势。",
+      "<b>五大行为决策偏差：</b>① <b>框架效应（Framing）</b>：同一事实换种说法决定截然不同；② <b>心理账户（Mental Accounting）</b>：把养老账户的钱和炒股短线资金分开看，甚至“盈利的钱不算本金”而乱赌；③ <b>后悔厌恶（Regret Avoidance）</b>：跟风买大盘蓝筹亏了比买冷门股亏了心理好受；④ <b>处置效应（Disposition Effect）</b>：过早卖掉盈利股落袋为安，死扛亏损股等“回本”；⑤ <b>前景理论（Prospect Theory）</b>：人们对亏损的痛苦感大约是同等收益快乐感的两倍（损失厌恶），且在面临已确认亏损时反而变身赌徒（风险偏好）。",
+      "<b>套利限制（Limits to Arbitrage）：</b>即便专业机构发现泡沫或错误定价，也难以轻易纠正，因为存在<b>基本面风险</b>（在价格回归前公司真的变坏或变得更离谱——“市场保持非理性的时间可能长于你保持偿付能力的时间”）、<b>实施与做空成本</b>及<b>模型风险</b>。例如“连体双胞胎公司”（如壳牌荷兰/英国双股长期偏离一价定律）与封闭式基金折价之谜。",
+      "<b>技术分析的行为逻辑与陷阱：</b>趋势、均线、相对强弱、市场广度及情绪指标（Trin指数、看跌/看涨期权比、空头持仓）在行为视角下反映了认知渐进扩散与羊群效应。但 Harry Roberts 的经典实验（图 12.6）证明：<b>纯随机数生成的波动图也会走出逼真的“头肩顶”图形</b>——谨防人类天生的模式识别错觉与事后数据挖掘（Data Mining）。"
+    ],
+    terms: "overconfidence (过度自信), conservatism (保守偏差), mental accounting (心理账户), disposition effect (处置效应), prospect theory (前景理论), limits to arbitrage (套利限制), Siamese twin companies, data mining",
+    skill: "建立硬性交易纪律对抗天性：每次买入前预先写下卖出条件（基本面恶化逻辑或止损线），绝不用“等回本就卖”欺骗自己；屏蔽噪声群聊，避免确认偏差。"
+  },
+  {
+    no: 13, part: 3, partName: "Part III 市场均衡与行为", prio: "opt", prioText: "★☆☆ 专题拓展", week: "第7周", pages: "PDF pp.438–467",
+    zh: "证券收益的实证证据", en: "Empirical Evidence on Security Returns",
+    q: "学术界用真实历史数据检验 CAPM 和多因子模型时发现了什么？为什么美国股票历史溢价高达8%（股权溢价之谜）？",
+    points: [
+      "<b>两阶段回归检验与 CAPM 困境：</b>早期（1930–1960s）检验尚支持 β 与回报正相关，但过去几十年数据表明<b>单因子静态 β 与平均收益的斜率平坦甚至倒挂</b>（低 β 股表现往往好于高 β 股）。",
+      "<b>Roll 的批判（Benchmark Error）：</b>CAPM 理论中的“全市场组合”应包含房地产、人力资本、私募资产等所有财富，现实中根本无法观测，因此用标普500检验 CAPM 实质上只是检验标普500自身是否均值-方差有效。",
+      "<b>改进条件模型的挽救：</b>一旦在检验中引入<b>劳动收入（人力资本）</b>和随经济周期动态变化的时变 β，CAPM 与 APT 的解释力显著改善，规模效应与价值效应也部分被解释。",
+      "<b>因子动物园（The Factor Zoo）的警示：</b>以 Fama-French 五因子和动量因子为主导，近十余年学术界挖掘出数百个所谓“有效因子”，引发严重的数据挖掘担忧，学界呼吁大幅提高因子统计显著性门槛（如 t 值须超 3.0）。",
+      "<b>股权溢价之谜（Equity Premium Puzzle）：</b>股票历史回报远超国债，若按经典消费模型解释需要高达几十的荒谬风险厌恶系数。学者提出五大解释：美国战后繁荣属意外超预期资本利得、<b>幸存者偏差</b>（只看美国忽略曾崩盘关闭的交易所）、罕见大灾难（Rare Disaster）风险溢价、习惯形成（Habit Formation），以及<b>狭隘框架+损失厌恶</b>导致普通人不敢入市。"
+    ],
+    terms: "first-pass / second-pass regression (两阶段回归), Roll's critique / benchmark error (基准误差), factor zoo (因子动物园), equity premium puzzle (股权溢价之谜), survivorship bias (幸存者偏差)",
+    skill: "不要轻信任何回测年化30%的“量化多因子神策略”——大概率是过拟合“因子动物园”的产物；同时理解股票长期丰厚溢价是对罕见极端灾难风险和人类损失厌恶心理的补偿。"
+  },
+
+  // PART IV
+  {
+    no: 14, part: 4, partName: "Part IV 固定收益", prio: "core", prioText: "★★★ 核心必读", week: "第8周", pages: "PDF pp.468–509",
+    zh: "债券价格与收益率", en: "Bond Prices and Yields",
+    q: "如何精准计算债券的真实回报与定价？含权债（可转债/可赎回债）和信用违约风险是如何嵌入债券价格中的？",
+    points: [
+      "<b>债券报价与净价全价：</b>中长期国债和公司债按面值百分比报价，但交易结算价（全价/脏价）= 报价（净价）+ 卖方应计利息（Accrued Interest）。",
+      "<b>四类特殊条款债券：</b>① <b>可赎回债券（Callable）</b>：发行人有权在利率下跌时提前赎回，限制了债权人上涨空间，故需提供更高票息/YTM；② <b>可回售债券（Puttable）</b>：持有人有权提前退回本金；③ <b>可转换债券（Convertible）</b>：持有人有权按约定转股价换股，作为交换接受较低票息；④ <b>浮动利率债券</b>：票息盯住短期参考利率，几乎无利率久期风险。",
+      "<b>票息率、当期收益率与 YTM 大小关系：</b>债券价格与收益率反向变动。<b>溢价债</b>：票息率 &gt; 当期收益率 &gt; 到期收益率(YTM)；<b>折价债</b>：顺序完全相反。",
+      "<b>YTM 的局限与真实复利收益率：</b>只有当你持有到期且所有期间票息都能按 YTM 原利率再投资时，实际复合收益率才等于购入时的 YTM（存在<b>再投资利率风险</b>）。零息债因无期间票息而无再投资风险，但美国税务按隐含价格增值逐年征税。",
+      "<b>违约风险与信用利差：</b>有违约风险的公司债/高收益债（垃圾债），其票面 YTM 只是“最乐观承诺上限”，而非期望收益；债券契约（Indentures）通过偿债基金、次级债务限制、股利限制和资产抵押保护债权人。<b>信用违约互换（CDS）</b>本质是为债券违约买一份保险，<b>CDO</b> 则通过分层切片（Tranches）将违约风险重分配给不同偏好投资者。"
+    ],
+    terms: "accrued interest (应计利息), callable / convertible / puttable bond, yield to maturity (YTM, 到期收益率), realized compound return (实际复合收益率), reinvestment rate risk (再投资风险), investment-grade vs junk bond, credit default swap (CDS)",
+    skill: "买高票息公司债或高收益债时，别被“高YTM”迷惑——那是假设零违约的最高理论值；买可转债时要明白自己同时持有一张纯债和一份公司股票看涨期权。"
+  },
+  {
+    no: 15, part: 4, partName: "Part IV 固定收益", prio: "adv", prioText: "★★☆ 进阶必学", week: "第8周", pages: "PDF pp.510–537",
+    zh: "利率的期限结构", en: "The Term Structure of Interest Rates",
+    q: "不同期限国债的收益率曲线是如何形成的？如何从今天的收益率曲线中反推出市场对未来利率走势的预期？",
+    points: [
+      "<b>即期利率与纯收益率曲线：</b>利率期限结构刻画不同期限无违约零息国债的即期收益率（Spot Rate）。实务中通过国债本息剥离（STRIPS）获得各期限零息利率，而非仅看平价在市附息债曲线。",
+      "<b>确定性下的无套利等价与远期利率：</b>在利率确定条件下，买一张 2 年期零息债与买 1 年期再滚存 1 年期必须获同等地回报，由此定义隐含远期利率：(1+y<sub>n</sub>)<sup>n</sup> = (1+y<sub>n−1</sub>)<sup>n−1</sup>(1+f<sub>n</sub>)。",
+      "<b>三大期限结构理论：</b>① <b>纯预期假说（Expectations Hypothesis）</b>：远期利率就是市场对未来短期利率的无偏预期（曲线向上代表预期加息，倒挂代表预期降息）；② <b>流动性偏好理论（Liquidity Preference）</b>：长期债利率风险更高，投资者要求正的<b>流动性溢价</b>（远期利率 = 预期未来短率 + 流动性溢价），故平时曲线常呈向上倾斜；③ <b>市场分割理论</b>：长短端机构资金各守一摊互不替代。",
+      "<b>如何解读收益率曲线信号：</b>正斜率（正常陡峭）通常预示经济扩张或存在正常期限溢价；<b>收益率曲线倒挂（长端低于短端）</b>极可能是市场强烈预期未来央行将大幅降息应对经济衰退的领先警示信号。",
+      "<b>远期利率的现实合约化：</b>利用长短期限国债多空组合（借短买长或卖长买短），可直接锁定未来某一时段的借贷利率（远期利率协议 FRA）。"
+    ],
+    terms: "term structure of interest rates (利率期限结构), yield curve (收益率曲线), spot rate (即期利率), forward interest rate (远期利率), liquidity premium (流动性溢价), expectations hypothesis (预期假说)",
+    skill: "养成定期看10年期与2年期美债/中债收益率利差（10Y-2Y Spread）的习惯：当长短端大幅倒挂后重新转正时，往往对应宏观周期与资产大类切换的关键窗口。"
+  },
+  {
+    no: 16, part: 4, partName: "Part IV 固定收益", prio: "core", prioText: "★★★ 核心必读", week: "第9周", pages: "PDF pp.538–579",
+    zh: "债券组合管理", en: "Managing Bond Portfolios",
+    q: "怎样用“久期”和“凸性”精确度量并控制债券价格对利率的敏感度？机构如何对冲负债风险或做主动债市交易？",
+    points: [
+      "<b>麦考利久期（Macaulay's Duration）：</b>债券未来各期现金流的加权平均收回时间（权重为每笔现金流现值占总价比例）。它是直接衡量利率敏感度的核心杠杆。",
+      "<b>久期五大黄金法则：</b>① 零息债久期等于到期期限；② 期限与收益率相同时，<b>票息越低久期越长</b>；③ 票息与收益率相同时，一般期限越长久期越长；④ 票息与期限相同时，<b>到期收益率(YTM)越低久期越长</b>；⑤ 永续债久期为 (1+y)/y。",
+      "<b>修正久期与价格波动近似：</b>D* = D / (1+y)，价格变动百分比 ΔP/P ≈ −D* × Δy。例如修正久期为 7 年的债券，若利率上升 1%，价格约下跌 7%。",
+      "<b>凸性（Convexity）：</b>债券价格-收益率曲线呈向原点凸出的弧线，久期只是切线斜率。加上二阶项 ½ × Convexity × (Δy)² 后大幅提高近似精度。<b>正凸性是美德</b>：利率下跌时涨得比切线预测更多，利率上升时跌得更少（但可赎回债与MBS因提前还款权在高价区可能呈现“负凸性”）。",
+      "<b>被动债券免疫策略（Immunization）：</b>机构（如养老金/保险）为确保未来应付负债不受利率波动影响，令<b>资产净值久期 = 负债久期</b>（平衡价格风险与票息再投资风险），并随时间流逝定期再平衡；更严格的策略是<b>现金流匹配（Dedication）</b>。",
+      "<b>主动债券管理与情景分析：</b>包括替代互换、跨市场利差互换、利率预期互换（赌降息就拉长久期）、纯收益拾取互换与税收互换，以及核心定量工具——<b>持有期情景分析（Horizon Analysis）</b>。"
+    ],
+    terms: "Macaulay's duration (麦考利久期), modified duration (修正久期), convexity (凸性), effective duration (有效久期), immunization (利率免疫), cash flow matching / dedication (现金流匹配), horizon analysis (期限情景分析)",
+    skill: "配置债券基金时别只看去年收益率！去年大赚的往往是长久期国债（碰上降息潮），一旦遇到通胀反弹与加息周期，高久期债同样可能发生两位数的回撤。"
+  },
+
+  // PART V
+  {
+    no: 17, part: 5, partName: "Part V 证券分析", prio: "core", prioText: "★★★ 核心必读", week: "第10周", pages: "PDF pp.580–611",
+    zh: "宏观经济与行业分析", en: "Macroeconomic and Industry Analysis",
+    q: "在看具体公司之前，如何自上而下判断全球宏观水温、财政货币政策转向、商业周期阶段以及行业竞争格局？",
+    points: [
+      "<b>宏观环境决定基本面底色：</b>公司盈利高度受全球贸易汇率、国内GDP、就业率、通胀、利率水平与政府预算赤字牵引。供给冲击（如油价暴涨）引发滞胀，需求冲击则通常导致产出与通胀同向变动。",
+      "<b>财政政策 vs 货币政策：</b>扩张性财政政策（减税增支）直接刺激总需求但会推高政府赤字与利率（产生挤出效应）；货币政策（公开市场操作、调整准备金与基准利率）则通过压低利率与推高资产价格传导，见效路径更间接但调整灵活。",
+      "<b>商业周期与领先经济指标：</b>经济在扩张峰顶（Peak）与衰退谷底（Trough）间循环。股价本身就是敏感的领先指标（往往在经济仍显疲弱时见底，在数据最火热前见顶），另需跟踪新订单、申领失业金人数、收益率利差等领先指标。",
+      "<b>周期性行业 vs 防御性行业：</b>耐用品与资本开支设备（汽车、机械、高端消费）对周期高度敏感，而医药、公用事业、必选消费更具防御性。决定行业敏感度三大因素：销售收入周期性、<b>经营杠杆（DOL，固定成本占比越高盈利弹性越剧烈）</b>与财务杠杆。",
+      "<b>行业轮动与生命周期四阶段：</b>① <b>初创期</b>（增速极快但赢家难测）；② <b>整合期</b>（行业格局初定、龙头胜出，往往是最佳稳健成长买点）；③ <b>成熟期</b>（市场饱和、增速同步GDP）；④ <b>相对衰退期</b>。",
+      "<b>波特五力模型评估行业护城河：</b>新进入者威胁、现有竞争者对抗激烈度、替代品压力、买方议价能力与供方议价能力共同决定了该行业能否长期留存超额资本回报。"
+    ],
+    terms: "fundamental analysis (基本面分析), fiscal / monetary policy (财政/货币政策), demand / supply shock (需求/供给冲击), business cycle (商业周期), cyclical vs defensive industries (周期/防御行业), degree of operating leverage (DOL, 经营杠杆), industry life cycle, Porter's five forces",
+    skill: "买股票前先问两个行业问题：① 该行业处于生命周期哪个阶段（别把成熟期夕阳股按初创期估值）？② 它的固定成本（经营杠杆）有多高？高经营杠杆行业在复苏期利润暴增，衰退期亏损同样惨烈。"
+  },
+  {
+    no: 18, part: 5, partName: "Part V 证券分析", prio: "core", prioText: "★★★ 核心必读", week: "第11周", pages: "PDF pp.612–657",
+    zh: "权益估值模型", en: "Equity Valuation Models",
+    q: "一家公司到底值多少钱？DDM、P/E倍数、PVGO增长价值以及自由现金流折现（FCFF/FCFE）如何打通串联？",
+    points: [
+      "<b>资产账面价值 vs 清算价值 vs 托宾 q：</b>资产负债表账面净值（Book Value）反映历史会计成本，往往与持续经营下的市场价值大相径庭；清算价值构成股价下限，重置成本与市值比（Tobin's q）反映资本开支吸引力。",
+      "<b>股利贴现模型（DDM）及稳态公式：</b>股票内在价值是未来每股股利的现值之和。固定增长模型 V<sub>0</sub> = D<sub>1</sub>/(k − g)，前提是折现率 k &gt; 永续增长率 g；反解得隐含股权要求回报率 k = D<sub>1</sub>/P<sub>0</sub> + g（股息率 + 增长率）。",
+      "<b>增长率来源与多阶段模型：</b>可持续增长率 <b>g = ROE × b</b>（新投资回报率 × 利润留存率）。现实企业需采用两阶段或三阶段模型（高成长期 → 过渡期 → 永续稳态期）。",
+      "<b>深刻理解 P/E 与增长机会现值（PVGO）：</b>股票价格可拆为两块：<b>P<sub>0</sub> = E<sub>1</sub>/k + PVGO</b>（无增长“现金牛”价值 + 未来超额回报投资机会现值）。P/E = (1−b)/(k − ROE×b)。<b>关键洞察：只有当公司再投资 ROE &gt; k 时，留存利润不派息才能提升 PVGO 与 P/E；若 ROE &lt; k，高成长扩产反而是在毁灭股东价值！</b>",
+      "<b>相对估值指标与陷阱：</b>市盈率（P/E）易受周期性盈余波动（建议配合经周期调整的 CAPE）、盈余管理与高风险（高 k 压低 P/E）误导，实务需结合市净率（P/B）、市现率（P/CF）和市销率（P/S）交叉印证。",
+      "<b>自由现金流估值（FCFF / FCFE）：</b>对不分红的成长股，先用 <b>FCFF = EBIT(1−t) + 折旧 − 资本开支 − ΔNWC</b> 算出企业自由现金流（用 WACC 折现得到企业总价值后扣净债务得股权价值），或直接用股权要求回报率 k 折现 FCFE。DCF 模型极度依赖终值假设与折现率微小变动，须做敏感性区间分析。"
+    ],
+    terms: "intrinsic value (内在价值), market capitalization rate (k, 股权要求回报率), dividend discount model (DDM), plowback ratio (b, 留存率), PVGO (增长机会现值), CAPEX, FCFF / FCFE (企业/股权自由现金流)",
+    skill: "彻底告别“低P/E就是便宜、高P/E就是贵”的肤浅判断：用 PVGO 视角审视公司——低 P/E 若伴随 ROE &lt; 资本成本则是价值陷阱；高 P/E 若无真实高 ROE 再投资空间则是纯泡沫。"
+  },
+  {
+    no: 19, part: 5, partName: "Part V 证券分析", prio: "core", prioText: "★★★ 核心必读", week: "第12周", pages: "PDF pp.658–701",
+    zh: "财务报表分析", en: "Financial Statement Analysis",
+    q: "如何透视三大报表找出“真盈利”与“假繁荣”？杜邦分解、会计口径陷阱以及格雷厄姆价值法则有何精髓？",
+    points: [
+      "<b>三大报表与经济收益本质：</b>损益表（权责发生制盈利流）、资产负债表（某时点存量家底）与现金流量表（真实真金白银流动）。分析师核心追求是估算真实可持续的<b>经济收益（Economic Earnings）</b>，而非容易被平滑操纵的会计账面数字。",
+      "<b>杠杆与 ROE 的放大/反噬机制：</b>ROE = (1−税率)[ROA + (ROA − 借债利率)×(负债/权益)]。只有当经营资产回报率 ROA 超过融资成本时，加杠杆才提升股东回报，反之则加速亏损。",
+      "<b>杜邦五因子拆解系统（DuPont System）：</b>将 ROE 拆为 <b>税负效应 × 利息负担 × 经营利润率（盈利能力）× 总资产周转率（运营效率）× 财务杠杆倍数</b>，精准定位一家公司究竟靠“高毛利茅台模式”、“薄利多销周转模式”还是“高负债银行地产模式”赚钱。",
+      "<b>核心流动性、效率与偿债比率：</b>固定资产/存货周转率、应收账款回收期（警惕提前确认收入导致的应收暴增）、流动/速动比率与利息保障倍数（EBIT/利息）。",
+      "<b>好公司 ≠ 好股票（Good Firms vs Good Investments）：</b>卓越公司的股价往往已被市场竞价推升至透支未来，缺乏安全边际的完美企业同样可能带来糟糕投资回报。",
+      "<b>财务可比性与盈利质量排雷：</b>不同企业或不同国家准则（原则导向 IFRS vs 规则导向 US GAAP）在存货计价（LIFO vs FIFO）、折旧方法、公允价值计量（Mark-to-Market）上存在巨大差异，尤其在高通胀期极易扭曲利润。",
+      "<b>格雷厄姆（Benjamin Graham）价值投资经典法则：</b>《证券分析》奠基了安全边际原则；他晚年虽承认普通详细选股因机构研究拥挤而边际效用下降，但仍推崇极简的“烟蒂股/净流动资产法”（以低于流动资产减去全部负债的价格一揽子分散买入股票）。"
+    ],
+    terms: "economic vs accounting earnings (经济/会计收益), DuPont system (杜邦分析), ROA / ROC / ROE, EVA (经济增加值), interest coverage (利息保障倍数), quality of earnings (盈余质量), IFRS vs GAAP",
+    skill: "形成三步排雷习惯：① 看现金流是否长期匹配净利润（经营现金流净额/净利润）；② 用杜邦拆解区分“真赚钱”还是“加杠杆”；③ 对比同行检查存货、应收账款与资本化开支异常。"
+  },
+
+  // PART VI
+  {
+    no: 20, part: 6, partName: "Part VI 衍生品", prio: "adv", prioText: "★★☆ 进阶必学", week: "第13周", pages: "PDF pp.702–743",
+    zh: "期权市场导论", en: "Options Markets: Introduction",
+    q: "期权的非对称收益结构如何创造“买保险”与“增强收益”策略？为什么说公司股票、可转债本质上也是期权？",
+    points: [
+      "<b>权利与到期收益不对称性：</b>看涨期权买方到期收益 max(0, S<sub>T</sub>−X)，看跌期权买方到期收益 max(0, X−S<sub>T</sub>)；买方最大损失仅限于期初权利金，卖方则承担巨大非线性尾部风险（需向OCC缴纳保证金）。",
+      "<b>美式 vs 欧式期权：</b>美式期权可在到期日及之前任意一天行权（实务中个股期权多为美式），欧式期权仅限到期日行权（多数指数期权为欧式）。",
+      "<b>五大实战经典期权策略：</b>① <b>保护性看跌（Protective Put）</b>：持股+买Put，相当于给股票买“下跌保险”锁死底线；② <b>备兑看涨（Covered Call）</b>：持股+卖出虚值Call，放弃暴涨上方空间换取权利金增强现金流（震荡市极佳）；③ <b>跨式组合（Straddle）</b>：同时买相同行权价Call和Put，赌大波动（不赌方向）；④ <b>价差组合（Spreads）</b>与<b>领口策略（Collar）</b>（卖Call补贴买Put成本，以极低代价锁住上下波动区间）。",
+      "<b>看涨-看跌平价定理（Put-Call Parity）：</b>对同一标的、同到期日与同执行价的欧式期权，必满足 <b>P<sub>0</sub> = C<sub>0</sub> − S<sub>0</sub> + PV(X) + PV(dividends)</b>，否则存在无风险套利空间。",
+      "<b>金融资产中的“隐含期权”思维：</b>可赎回债（发行人拥有看涨期权）、可转债（债权+看涨期权）、认股权证，甚至<b>有限责任公司的股权本身就是以公司资产为标的、以债务面值为行权价的看涨期权</b>（股东亏完股本即可违约拍拍屁股走人）。另介绍亚式、障碍、回望、二元等奇异期权。"
+    ],
+    terms: "in/at/out of the money (实/平/虚值), American vs European option, protective put (保护性看跌), covered call (备兑看涨), straddle (跨式), collar (领口策略), put-call parity (平价定理)",
+    skill: "即便不投机裸买期权，也要学会“备兑看涨（持股卖出高估目标价Call）”和“保护性看跌”两种最实用的风险塑形工具；同时用期权思维识破高杠杆负债公司股东赌一把的道德风险。"
+  },
+  {
+    no: 21, part: 6, partName: "Part VI 衍生品", prio: "opt", prioText: "★☆☆ 专题拓展", week: "第13周", pages: "PDF pp.744–791",
+    zh: "期权定价", en: "Option Valuation",
+    q: "决定期权贵贱的六大变量是什么？二叉树与著名的 Black-Scholes 定价公式如何工作，什么是“波动率微笑/偏斜”？",
+    points: [
+      "<b>期权价值 = 内在价值 + 时间（波动率）价值：</b>不对称保护使得“等待不确定性展开的权利”本身值钱；平值期权时间价值最大。",
+      "<b>看涨期权价格六大驱动因素：</b>标的价格越高(+)、行权价越低(+)、无风险利率越高(+)、到期时间越长(+)、<b>标的波动率越大(+)</b>、股息越低(+)。对于不派息美式看涨期权，提前行权等于白白丢弃时间价值，因此永远不应提前行权（与欧式同价）；但美式看跌期权在深度实值时可能值得提前行权。",
+      "<b>二项式（二叉树）定价模型：</b>通过将单期股价简化为上涨/下跌两状态，可用股与无风险借贷完美复制期权收益（无套利风险中性概率 p），由此证明<b>期权定价完全不需要知道标的股票的真实预期收益率</b>！步数无限加密即收敛于 Black-Scholes 模型。",
+      "<b>Black-Scholes 公式与隐含波动率：</b>C = SN(d<sub>1</sub>) − Xe<sup>−rT</sup>N(d<sub>2</sub>)。将市场成交的期权价格代回 B-S 公式反解出来的 σ 叫<b>隐含波动率（Implied Volatility，如VIX恐慌指数）</b>，代表市场用真金白银对未来波动的定价。",
+      "<b>希腊字母与动态对冲：</b><b>Delta (H)</b> 衡量标的价格变动1元时 期权价格的变动（看涨在0~1间），<b>期权弹性</b>（杠杆倍数）远大于1；Gamma 衡量 Delta 的变化曲率；Vega 衡量对波动率变动的敏感度。通过不断动态调整持股比例（复制看跌期权）可构建“组合保险”（但1987年股灾揭示了流动性枯竭时动态对冲踩踏失效的巨大隐患）。",
+      "<b>实证异象“波动率偏斜（Option Smirk）”：</b>1987年股灾后，低行权价虚值看跌期权的隐含波动率持续高于平值/高行权价期权，反映市场对突发暴跌崩盘（跳跃风险）的长期恐惧，突破了B-S正态平稳扩散假设。"
+    ],
+    terms: "intrinsic vs time value (内在/时间价值), binomial model (二叉树模型), Black-Scholes formula, implied volatility (隐含波动率), Delta / Gamma / Vega, dynamic hedging (动态对冲), option smirk (波动率偏斜)",
+    skill: "关注市场的 VIX（隐含波动率）而非只看涨跌：当大跌伴随隐含波动率飙升时，直接买期权做保护已经极贵（时间成本高），此时更适合用价差或领口策略降低保费。"
+  },
+  {
+    no: 22, part: 6, partName: "Part VI 衍生品", prio: "adv", prioText: "★★☆ 进阶必学", week: "第14周", pages: "PDF pp.792–819",
+    zh: "期货市场", en: "Futures Markets",
+    q: "期货与远期合约有何机制差异？决定期货价格（升水或贴水）的底层无套利逻辑是什么？",
+    points: [
+      "<b>远期 vs 期货核心差异：</b>远期为场外非标合约，到期才交割，存在对方违约风险；<b>期货</b>在交易所高度标准化，由<b>清算所（Clearinghouse）</b>充当所有买方的卖方与所有卖方的买方彻底消除违约担忧，并实施每日<b>逐日盯市（Marking to Market）</b>结算盈亏。",
+      "<b>保证金与收敛特性：</b>期货保证金远低于股票，杠杆极高；随着到期日临近，期货价格 F<sub>T</sub> 必收敛于现货价格 S<sub>T</sub>。大多数金融期货采用现金交割，无需实物搬运。",
+      "<b>套保与基差风险：</b>生产商/持仓者做空套保（Short Hedge）锁定卖出价，下游买方做多套保（Long Hedge）锁定采购成本。由于提前平仓或替代品交割，期货与现货之差（<b>基差 Basis = Spot − Futures</b>）变动会带来“基差风险”。",
+      "<b>现货-期货平价定理（持有成本模型）：</b>若资产不产生现金流，无套利要求 F<sub>0</sub> = S<sub>0</sub>(1+r<sub>f</sub>)<sup>T</sup>；若提供分红率 d，则 <b>F<sub>0</sub> = S<sub>0</sub>(1 + r<sub>f</sub> − d)<sup>T</sup></b>（期货价格高于现货仅反映占用资金的无风险利息减去持有期间收到的红利，与你主观猜涨跌无关！）。",
+      "<b>期货价 vs 未来预期现货价：</b>按凯恩斯正常现货溢价理论（Normal Backwardation），当套保空头占主导时，期货价 F<sub>0</sub> 往往略低于未来预期现货价 E(P<sub>T</sub>)，作为给予投机多头承担系统性价格风险的补偿；实证上等价于 F<sub>0</sub> = E(P<sub>T</sub>)[(1+r<sub>f</sub>)/(1+k)]<sup>T</sup>。"
+    ],
+    terms: "clearinghouse (清算所), open interest (未平仓合约), marking to market (逐日盯市), convergence property (收敛性), basis risk (基差风险), spot-futures parity (期现平价), normal backwardation / contango (期货贴水/升水)",
+    skill: "做股指期货跨期/展期时，别误把“远月贴水或升水”简单当成市场看空或看涨情绪——很大程度上它只是无风险利率减去成分股分红率后的正常持有成本（或融券对冲供需折价）。"
+  },
+  {
+    no: 23, part: 6, partName: "Part VI 衍生品", prio: "opt", prioText: "★☆☆ 专题拓展", week: "第14周", pages: "PDF pp.820–855",
+    zh: "期货、互换与风险管理", en: "Futures, Swaps, and Risk Management",
+    q: "机构如何利用外汇期货、股指期货、利率期货与互换协议（Swaps）精准剥离不想要的宏观风险？",
+    points: [
+      "<b>外汇期货与利率平价（IRP）：</b>无套利（抵补利率套利）决定远期/期货汇率：直接标价下 F<sub>0</sub> = E<sub>0</sub> [(1 + r<sub>US</sub>)/(1 + r<sub>foreign</sub>)]<sup>T</sup>——<b>高利率国家的货币远期必然贴水（贬值）</b>，正好抵消套息利润。",
+      "<b>股指期货套利与合成资产：</b>“买入国债 + 股指期货多头”即可在极低交易成本下瞬间合成全仓股票头寸（方便快速调仓择时）；通过做空股指期货，可剥离个股组合的系统性 β，实现纯看选股 α 的<b>市场中性（Market-Neutral）策略</b>。",
+      "<b>期货对冲比率计算：</b>对冲股票组合系统风险所需合约数与组合市值及 β 成正比；对冲债券组合利率风险则取决于基点价值（PVBP，与修正久期和市值成正比），常存在非完全匹配的交叉对冲（Cross-Hedging）误差。",
+      "<b>利率期货与 SOFR：</b>利率合约既可挂钩国债价格（长期端），也可直接挂钩短期利率（如替代旧版欧洲美元的 SOFR 期货）。",
+      "<b>互换（Swaps）的本质：</b>互换（利率互换、外汇互换、CDS）本质上是一连串按单一平均“远期价格”打包签定的远期合约组合，让企业与银行低成本重塑资产负债表的固定/浮动利率或币种结构（同时需防范交易对手信用风险）。",
+      "<b>商品期货定价：</b>对于可投资仓储的商品（黄金/原油等），需在期现平价中加入净仓储成本 c（扣除便利收益 Convenience Yield）：F<sub>0</sub> = P<sub>0</sub>(1 + r<sub>f</sub> + c)<sup>T</sup>；不可长期仓储商品则直接按风险折现率定价。"
+    ],
+    terms: "interest rate parity (利率平价), hedge ratio (对冲比率), index arbitrage (指数套利), market-neutral bet (市场中性策略), interest rate swap (利率互换), notional principal (名义本金), convenience yield (便利收益)",
+    skill: "理解“市场中性”和“外汇对冲”不是免费午餐：把高息货币资产兑换并对冲回低息本币时，远期汇率的贴水成本往往几乎吃光两国的利差收益。"
+  },
+
+  // PART VII
+  {
+    no: 24, part: 7, partName: "Part VII 组合管理实战", prio: "core", prioText: "★★★ 核心必读", week: "第15周", pages: "PDF pp.856–895",
+    zh: "投资组合业绩评估", en: "Portfolio Performance Evaluation",
+    q: "如何区分自己或基金经理是“真有本事”还是“仅仅运气好/加了高β”？如何把超额收益拆解归因到具体决策？",
+    points: [
+      "<b>时间加权收益（TWR）vs 资金加权收益（DWR/IRR）：</b>资金加权受投资者中途加减仓时间点影响大（常出现“追涨杀跌导致基金净值涨了、基民却亏钱”的窘境）；评估基金经理本身纯粹的选股操盘能力必须用不受现金流干扰的几何<b>时间加权收益率</b>。",
+      "<b>四大风险调整后绩效指标的适用场景：</b>① <b>夏普比率 / M² 测度</b>（总风险 σ 调整）：当该组合代表你的<b>全部资产</b>时使用；② <b>信息比率 IR</b>（α / 残差波动率）：当把该主动组合与被动指数混搭时使用；③ <b>特雷诺比率</b>（超额收益 / β）：当评估多个子组合之一时使用；④ <b>詹森 α</b>：回归检验是否真正产生统计显著的超越 SML 回报。",
+      "<b>噪音与幸运儿难题：</b>由于市场波动极大，要从统计上（95%置信度）区分一位年均 α=2% 的优秀经理人与普通运气，往往需要长达数十年的业绩序列！同时警惕基金榜单淘汰差基金造成的<b>幸存者偏差</b>。",
+      "<b>风格分析（Style Analysis）：</b>William Sharpe 提出用大盘/小盘/价值/成长/债券等多类风格指数对基金收益做约束回归，瞬间揭穿基金经理是否“挂羊头卖狗肉”（风格漂移），并在同类风格基准上评估真实选股 α。",
+      "<b>择时能力评估陷阱与期权视角：</b>若基金经理频繁择时调整 β，常规线性回归 α 会被严重扭曲。可用二次项回归或 Henriksson-Merton 分段回归检测是否“牛市β大、熊市β小”。成功的择时等价于免费持有一份市场看涨期权，但实践证明持续准确择时极难。",
+      "<b>Brinson 业绩归因拆解：</b>将总超额收益清晰分解为三大贡献：① <b>大类资产配置</b>（是否超配了表现更好的资产大类）；② <b>行业配置</b>；③ <b>行业内个股选择</b>。"
+    ],
+    terms: "time-weighted vs dollar-weighted return (时间/资金加权收益), M² measure, Treynor measure, Jensen's alpha, style analysis (风格分析), market timing (择时), performance attribution (业绩归因)",
+    skill: "每年底做一次个人账户“Brinson归因”：你跑赢或跑输基准，到底是因为仓位（资产配置）、压对赛道（行业选择）还是选对个股（个股α）？如果是因为低谷赎回、高点追入（资金加权远低于时间加权），下次就把定投自动化。"
+  },
+  {
+    no: 25, part: 7, partName: "Part VII 组合管理实战", prio: "adv", prioText: "★★☆ 进阶必学", week: "第15周", pages: "PDF pp.896–923",
+    zh: "国际分散化投资", en: "International Diversification",
+    q: "为什么不能把全部资产压在单一本国市场？跨国配置时面临哪些额外风险（汇率、政治风险与熊市相关性飙升）？",
+    points: [
+      "<b>克服“本国偏见”（Home-Country Bias）：</b>即使美国股市也仅占全球股市总市值约40%，其余单一国家占比更小。普通投资者习惯把90%以上资金压在本国股市（甚至自己任职行业），导致高度集中风险。",
+      "<b>国际分散化的效率红利：</b>各国宏观周期与产业结构不同、相关性远低于1，将发达市场（如MSCI EAFE）与新兴市场纳入资产池后，全球最小方差组合的波动率低于几乎任何单一国家，有效前沿显著向左上角跃迁。",
+      "<b>双重风险：资产回报 + 汇率波动：</b>未对冲外汇的美元回报 = (1 + 当地股票回报)(1 + 汇率升贬) − 1 ≈ 当地回报 + 汇率变动。虽然可用远期外汇对冲本金部分，但因未知的海外股票涨跌部分无法提前锁定，故<b>无法做到 100% 完美汇率对冲</b>。",
+      "<b>政治风险与熊市相关性陷阱：</b>跨国投资须额外评估政局稳定、资本管制与法治透明度；更需注意——全球金融危机暴跌期间，各国股市相关性会急剧飙升（分散化在最需要保护的极端暴跌周期间往往会暂时打折扣，但长期与全周期仍显著有效）。",
+      "<b>国际组合绩效归因四维度：</b>分解为汇率选择、国家配置、本土证券选择以及现金/债券配置贡献。"
+    ],
+    terms: "home-country bias (本国偏见), exchange rate risk (汇率风险), political risk (政治风险), EAFE index, currency / country / stock selection (货币/国家/选股归因)",
+    skill: "由于个人工资收入与房产几乎全部锚定在本地经济与本币，金融投资组合中更应主动配置一定比例（如20%~40%）的跨市场/跨币种宽基资产（如美股/全球股票ETF），对冲单一国别衰退风险。"
+  },
+  {
+    no: 26, part: 7, partName: "Part VII 组合管理实战", prio: "opt", prioText: "★☆☆ 专题拓展", week: "第15周", pages: "PDF pp.924–963",
+    zh: "另类资产", en: "Alternative Assets",
+    q: "对冲基金、风险投资(VC)、杠杆收购(LBO)与实物资产如何运作？为什么高昂的“2+20”收费模式暗藏巨大道德风险？",
+    points: [
+      "<b>四大另类资产版图：</b>对冲基金（Hedge Funds）、私募股权与私募债（VC/LBO）、实物资产（房地产/REITs/大宗商品）及结构化产品。其共同特点：低透明度、高门槛合格投资者、长锁定期/低流动性、弱监管与高收费。",
+      "<b>对冲基金策略光谱：</b>方向性宏观多空策略 vs 非方向性市场中性/统计套利（如配对交易 Pairs Trading，靠大量小额价差统计收敛，但仍承担残差与极端事件风险）、高频策略与<b>可转移阿尔法（Portable Alpha）</b>——做多有α的组合并期货对冲其β，再通过股指期货自由叠加任意想要的β敞口。",
+      "<b>风投（VC）与杠杆收购（LBO）：</b>天使与VC通过分阶段融资（Staged Financing）和深度投后治理陪伴初创企业至IPO/并购；LBO则靠高比例举债收购成熟上市公司私有化、改善治理后再高价退出。两者均实质性促进技术创新与治理提升。",
+      "<b>另类资产绩效评估四大陷阱：</b>① 非每日连续报价带来的<b>“虚假低波动”平滑效应</b>；② 只报喜不报忧的<b>幸存者偏差与回填偏差（Backfill Bias）</b>；③ 流动性折价溢价；④ 高频卖出看跌期权策略平时稳赚微利、一遇<b>黑天鹅尾部事件</b>全盘爆仓。",
+      "<b>“2+20”激励费的期权本质：</b>典型私募按管理规模收2%固定费+超过门槛收益率（Hurdle Rate）和历史高水位线（High Water Mark）部分抽成20%业绩提成。这种<b>只分红不担损</b>的非对称分成相当于送给基金经理一份组合看涨期权，诱使其在业绩落后高水位线时孤注一掷加杠杆赌波动率。"
+    ],
+    terms: "hedge funds (对冲基金), statistical arbitrage (统计套利), portable alpha (可转移阿尔法), venture capital (VC), leveraged buyout (LBO), survivorship & backfill bias (幸存者/回填偏差), high water mark (高水位线), hurdle rate (门槛收益率)",
+    skill: "面对“近3年夏普比率高达3.0、几乎无回撤”的私募或另类理财产品，先查三件事：① 是否因为没有每日盯市才显得净值平滑？② 策略是不是在暗中“捡压路机前的硬币”（卖尾端风险）？③ 扣除高昂管理费、业绩报酬及FOF双重收费后，净收益还剩多少？"
+  },
+  {
+    no: 27, part: 7, partName: "Part VII 组合管理实战", prio: "opt", prioText: "★☆☆ 专题拓展", week: "第16周", pages: "PDF pp.964–987",
+    zh: "主动组合管理理论", en: "The Theory of Active Portfolio Management",
+    q: "为什么直接把主观预测输入马科维茨模型会得到荒谬的极端重仓？Treynor-Black 与 Black-Litterman 如何驯服预测误差？",
+    points: [
+      "<b>最优权重的极端敏感性灾难：</b>即使对个股 α 做出看似温和的预测，直接套用马科维茨或无约束 Treynor-Black 公式往往会输出“做多300%甲股、做空250%乙股”的不可执行权重，必须加入<b>跟踪误差（Tracking Risk）约束</b>。",
+      "<b>对 α 预测进行“统计收缩”（Shrinkage）：</b>由于分析师预测不可能百分百准确，必须记录历史预测与实际实现值回归（R²），按预测精确度将主观 α 向零大幅收缩，权重才变得稳健可执行。",
+      "<b>Black-Litterman（BL）资产配置模型五步法：</b>① 从历史数据估计协方差矩阵；② 从当前全球市场均衡市值权重反推出“市场隐含基准预期收益”（先验分布）；③ 输入基金经理对少数资产的<b>主观观点及置信度</b>；④ 贝叶斯融合生成后验预期收益；⑤ 代入优化器得出平滑合理的资产配置比例。",
+      "<b>TB 与 BL 互补而非替代：</b><b>BL 模型</b>最适合顶层的宏观<b>大类资产配置</b>（把主观观点温和叠加在市场均衡基准上）；<b>TB 模型</b>则擅长在股票池内做底层的<b>具体个股选择</b>。",
+      "<b>微弱预测能力的巨大复利价值：</b>Kane 等人研究发现，即便分析师预测实际 α 的回归解释力 R² 仅为看似微不足道的 <b>0.001（千分之一）</b>，只要通过科学的统计收缩并在上百只股票上系统分散应用，依然能显著提升组合夏普比率与 M²。"
+    ],
+    terms: "tracking error (跟踪误差), prior / posterior distribution (先验/后验分布), adjusted alphas (调整后阿尔法), Black-Litterman model, Treynor-Black model",
+    skill: "哪怕你对某只股票或行业有极强的研究自信，也不要在单笔交易中压上毁灭性的重仓——学会把自己的“观点置信度”打个折，永远把市场均衡基准作为起跑锚点。"
+  },
+  {
+    no: 28, part: 7, partName: "Part VII 组合管理实战", prio: "core", prioText: "★★★ 核心必读", week: "第16周", pages: "PDF pp.988–1023",
+    zh: "投资政策与 CFA 协会管理框架", en: "Investment Policy and the Framework of the CFA Institute",
+    q: "全书集大成：如何根据你的年龄、税收、流动性需求与人生目标，亲手制定一份可落地的《投资政策说明书（IPS）》？",
+    points: [
+      "<b>八类投资者的目标与资产负债匹配：</b>个人投资者、个人信托、共同基金、养老基金（DB 固定收益给付型 vs DC 固定缴费型）、大学捐赠基金、寿险、非寿险与商业银行。核心原则是使资产端风险收益特征匹配负债端现金流特征。",
+      "<b>CFA 投资政策说明书（IPS）五大约束条件（TTLLU）：</b><b>流动性需求（Liquidity）</b>、<b>投资期限（Time Horizon）</b>、<b>税收考虑（Taxes）</b>、<b>法律法规（Legal/Regulatory）</b>以及<b>独特个人需求（Unique Needs，如工作所在行业风险对冲）</b>。",
+      "<b>个人生命周期与人力资本视角：</b>年轻人金融资产少但<b>未来人力资本（工资现金流）庞大且类似安全债券</b>，因此金融账户应配置更高比例股票；随年龄增长人力资本逐步消耗，容错回血时间缩短，风险承受度应递减（对应目标日期基金 Target Date Funds 路径）。",
+      "<b>住房投资与养老规划：</b>自住房既消耗现金流又占据巨大净资产比重且高度绑定本地经济，做家庭总资产配置时须将其计入实物资产敞口，避免再重仓本土房地产股。",
+      "<b>三大合法递延/节税策略：</b>① 持有免税债券（如市政债）；② 长期持有低换手增值型股票（未卖出实现的资本利得可无限期递延纳税，享受税前复利）；③ 善用税收优惠退休账户（如IRA/401k或国内个人养老金/递延年金）。",
+      "<b>资产摆位黄金法则（Asset Location）：</b>当同时拥有“税收优惠账户”和“普通应税账户”时，<b>把税负最重的高息资产（如高息债券、高换手主动基金）放进免税/递延账户，把税负最轻的长期持有的低分红指数基金/股票放在普通应税账户</b>，最大化税后净财富！"
+    ],
+    terms: "Investment Policy Statement (IPS, 投资政策说明书), life-cycle approach (生命周期配置), Target Date Funds (目标日期基金), tax-deferral option (税收递延), Defined Contribution vs Defined Benefit plans (DC/DB养老金)",
+    skill: "将自己从“天天盯盘的股民”升级为自己的“家庭首席投资官（CIO）”：写一份一页纸 IPS，把风险预算、再平衡纪律、税收账户摆位与应急现金锁死在规则里。"
+  }
+];
+
+const CHECKLIST_GROUPS = [
+  {
+    title: "第一阶段：市场工具与成本掌控",
+    items: [
+      { id: "c1", text: "能清晰区分货币市场、债券、股票、基金和衍生品在家庭组合中的角色与风险来源" },
+      { id: "c2", text: "已核查个人持仓基金的年度总费率（管理费+托管费+12b-1费）与换手率，剔除高费低效产品" },
+      { id: "c3", text: "熟练使用限价单控制滑点，并能算清杠杆/融资账户的维持保证金强平价格" }
+    ]
+  },
+  {
+    title: "第二阶段：组合科学配置与心智纪律",
+    items: [
+      { id: "c4", text: "会用几何年化收益率、通胀调整实际收益与夏普比率（而非单纯绝对盈亏）复盘投资表现" },
+      { id: "c5", text: "不再用“多买同板块个股”假装分散，而是通过低相关大类资产（股/债/商品/海外）压低组合波动" },
+      { id: "c6", text: "建立了书面交易复盘表，能识别并制止自身的过度自信、处置效应（死扛亏损）与确认偏差" }
+    ]
+  },
+  {
+    title: "第三阶段：债股定价与基本面排雷",
+    items: [
+      { id: "c7", text: "能看懂国债收益率曲线形态（如长短端倒挂），并用修正久期估算债券/债基面对加息降息的价格波动" },
+      { id: "c8", text: "会用 PVGO 和 ROE 与资本成本(k) 的关系判断公司高P/E或低P/E是否合理，避开低效率增长陷阱" },
+      { id: "c9", text: "能用杜邦五因子拆解上市公司 ROE 驱动力，并用经营现金流对比净利润排查财报水分" }
+    ]
+  },
+  {
+    title: "第四阶段：衍生品风控与 IPS 落地",
+    items: [
+      { id: "c10", text: "理解备兑看涨（Covered Call）和保护性看跌（Protective Put）的损益图，不盲目高杠杆裸买虚值期权" },
+      { id: "c11", text: "能用时间加权收益(TWR)与资金加权收益(IRR)分离检验自己的“选股能力”与“择时加减仓表现”" },
+      { id: "c12", text: "已完成并开始执行一页纸《个人投资政策说明书（IPS）》，明确目标、约束、全球分散比例与再平衡纪律" }
+    ]
+  }
+];
+
+const LS_KEY = "bkm_investments_13e_progress_v1";
+let state = { doneChapters: {}, doneChecks: {} };
+try {
+  const saved = localStorage.getItem(LS_KEY);
+  if (saved) state = JSON.parse(saved);
+} catch(e) {}
+
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch(e) {}
+}
+
+function updateProgressUI() {
+  const cnt = Object.values(state.doneChapters).filter(Boolean).length;
+  document.getElementById("nav-progress").textContent = `已完成 ${cnt} / 28 章`;
+}
+
+// Render Chapters
+const chListEl = document.getElementById("ch-list");
+const searchEl = document.getElementById("search");
+const countEl = document.getElementById("count");
+let activePart = "all";
+let activePrio = "all";
+
+function renderChapters() {
+  const q = searchEl.value.trim().toLowerCase();
+  const filtered = CHAPTERS.filter(c => {
+    if (activePart !== "all" && String(c.part) !== activePart) return false;
+    if (activePrio !== "all" && c.prio !== activePrio) return false;
+    if (!q) return true;
+    const hay = [
+      "ch" + c.no, "第" + c.no + "章", c.zh, c.en, c.partName,
+      c.q, c.terms, c.skill, ...c.points
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  countEl.textContent = `显示 ${filtered.length} / ${CHAPTERS.length} 章`;
+  if (filtered.length === 0) {
+    chListEl.innerHTML = `<div class="card" style="text-align:center;color:var(--sub)">没有找到匹配的章节或知识点，试试清空关键词或切换筛选标签。</div>`;
+    return;
+  }
+
+  chListEl.innerHTML = filtered.map(c => {
+    const isDone = !!state.doneChapters[c.no];
+    const prioClass = c.prio === "core" ? "p-core" : (c.prio === "adv" ? "p-adv" : "p-opt");
+    return `
+      <article class="ch ${isDone ? "completed" : ""}" data-no="${c.no}">
+        <div class="ch-head">
+          <span class="ch-no">CH ${String(c.no).padStart(2, "0")}</span>
+          <div class="ch-title-wrap">
+            <h3>${c.zh}</h3>
+            <div class="en-sub">${c.en} · ${c.partName}</div>
+          </div>
+          <div class="ch-meta">
+            <span class="badge ${prioClass}">${c.prioText}</span>
+            <span class="wk-tag">${c.week}</span>
+            <span class="pg-tag">${c.pages}</span>
+            <label class="done-label">
+              <input type="checkbox" ${isDone ? "checked" : ""} onchange="toggleChapter(${c.no}, this.checked)">
+              <span>已掌握</span>
+            </label>
+          </div>
+        </div>
+        <div class="ch-q"><b>核心问题：</b>${c.q}</div>
+        <ul class="ch-points">
+          ${c.points.map(p => `<li>${p}</li>`).join("")}
+        </ul>
+        <div class="ch-footer">
+          <div class="terms-box"><b>核心术语：</b>${c.terms}</div>
+          <div class="skill-box"><b>实战转化：</b>${c.skill}</div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+window.toggleChapter = function(no, checked) {
+  state.doneChapters[no] = checked;
+  saveState();
+  updateProgressUI();
+  const card = document.querySelector(`.ch[data-no="${no}"]`);
+  if (card) card.classList.toggle("completed", checked);
+};
+
+// Render Checklist
+const chkEl = document.getElementById("skill-checklist");
+function renderChecklist() {
+  chkEl.innerHTML = CHECKLIST_GROUPS.map(g => `
+    <div class="check-card">
+      <h3>${g.title}</h3>
+      ${g.items.map(it => {
+        const checked = !!state.doneChecks[it.id];
+        return `
+          <label class="chk-item ${checked ? "checked" : ""}" id="lbl-${it.id}">
+            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${it.id}', this.checked)">
+            <span>${it.text}</span>
+          </label>
+        `;
+      }).join("")}
+    </div>
+  `).join("");
+}
+
+window.toggleCheck = function(id, checked) {
+  state.doneChecks[id] = checked;
+  saveState();
+  const lbl = document.getElementById(`lbl-${id}`);
+  if (lbl) lbl.classList.toggle("checked", checked);
+};
+
+// Filter Listeners
+document.getElementById("part-chips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#part-chips .chip").forEach(x => x.classList.remove("on"));
+  chip.classList.add("on");
+  activePart = chip.dataset.part;
+  renderChapters();
+});
+
+document.getElementById("prio-chips").addEventListener("click", e => {
+  const chip = e.target.closest(".chip");
+  if (!chip) return;
+  document.querySelectorAll("#prio-chips .chip").forEach(x => x.classList.remove("on"));
+  chip.classList.add("on");
+  activePrio = chip.dataset.prio;
+  renderChapters();
+});
+
+searchEl.addEventListener("input", renderChapters);
+
+// Top button & nav highlight
+const topBtn = document.getElementById("top-btn");
+window.addEventListener("scroll", () => {
+  topBtn.classList.toggle("show", window.scrollY > 500);
+});
+topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+renderChapters();
+renderChecklist();
+updateProgressUI();
+</script>
+</body>
+</html>
