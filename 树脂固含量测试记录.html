@@ -320,7 +320,7 @@
 
   function uid() { return Math.random().toString(36).slice(2, 9); }
   function newRow() { return { id: uid(), tare: "", net: "", baked: "" }; }
-  function newGroup() { return { id: uid(), name: "第 " + (state.groups.length + 1) + " 组", rows: [newRow(), newRow(), newRow()] }; }
+  function newGroup() { return { id: uid(), name: "第 " + (state.groups.length + 1) + " 组", rows: [newRow()] }; }
 
   // ---------- 存储：localStorage 主存 + Cookie 镜像 ----------
   function readCookie(name) {
@@ -360,7 +360,7 @@
         }
       } catch (e) {}
     }
-    return { groups: [{ id: uid(), name: "第 1 组", rows: [newRow(), newRow(), newRow()] }] };
+    return { groups: [{ id: uid(), name: "第 1 组", rows: [newRow()] }] };
   }
 
   var state = load();
@@ -575,7 +575,7 @@
     if (!confirm("确定清空全部表格与数据吗？本地存储和 Cookie 都会被清除，此操作不可恢复。")) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     eraseCookie();
-    state = { groups: [{ id: uid(), name: "第 1 组", rows: [newRow(), newRow(), newRow()] }] };
+    state = { groups: [{ id: uid(), name: "第 1 组", rows: [newRow()] }] };
     render();
   });
 

@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>《思考，快与慢》路线 A 章节译述</title>
+<style>
+:root{
+  --paper:#f6f2ea;
+  --card:#fffdf8;
+  --ink:#2b2620;
+  --ink-2:#4a4136;
+  --muted:#857a69;
+  --line:#e8dfcf;
+  --line-2:#d6c8ae;
+  --navy:#1b2a3a;
+  --accent:#95601a;
+  --accent-2:#c28b3e;
+  --accent-soft:#f6e9d1;
+  --fs-base:17px;
+  --topbar-h:52px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  --serif:"Noto Serif SC","Songti SC","STSong","Source Han Serif SC","SimSun",Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);font-size:var(--fs-base);line-height:1.95;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+a{color:var(--accent)}
+::selection{background:#f0dcb4;color:#1b1206}
+
+/* 顶部阅读进度 */
+#progress{
+  position:fixed;top:0;left:0;height:3px;width:0;z-index:90;
+  background:linear-gradient(90deg,#b07a2c,#e8bf78);
+  border-radius:0 2px 2px 0;transition:width .08s linear;
+}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:60;height:var(--topbar-h);
+  display:flex;align-items:center;gap:12px;padding:0 18px;
+  background:rgba(23,32,44,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(194,139,62,.3);
+  color:#e9dfcc;font-family:var(--sans);font-size:13.5px;line-height:1;
+}
+.back{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#ece1ca;
+  padding:7px 11px;border-radius:7px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);transition:.15s;white-space:nowrap;flex:none;
+}
+.back:hover{background:rgba(255,255,255,.15);color:#fff}
+.crumb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a99b84;letter-spacing:.4px}
+.crumb b{color:#f1e6d1;font-weight:600}
+.tools{display:flex;align-items:center;gap:6px;flex:none}
+.tbtn{
+  font:inherit;color:#e7dcc6;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  height:32px;min-width:34px;padding:0 9px;border-radius:7px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:.15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.tbtn:hover{background:rgba(255,255,255,.15);color:#fff}
+.tbtn:active{transform:translateY(1px)}
+.toc-toggle{display:none}
+
+/* 封面 */
+.hero{
+  position:relative;overflow:hidden;color:#f2e8d4;
+  background:linear-gradient(135deg,#172233 0%,#22262f 48%,#3a2b1a 100%);
+  padding:68px 24px 60px;text-align:center;
+}
+.hero::before,.hero::after{
+  position:absolute;top:50%;transform:translateY(-52%);
+  font-family:var(--serif);font-weight:700;font-size:220px;line-height:1;
+  color:rgba(232,191,120,.055);pointer-events:none;user-select:none;
+}
+.hero::before{content:"快";left:4%}
+.hero::after{content:"慢";right:4%}
+.hero-inner{position:relative;max-width:860px;margin:0 auto}
+.kicker{
+  display:inline-block;font-family:var(--sans);font-size:12px;letter-spacing:2.6px;
+  color:#d9b477;border:1px solid rgba(194,139,62,.45);padding:5px 15px;border-radius:20px;
+  margin-bottom:20px;text-transform:uppercase;
+}
+.hero h1{
+  margin:0;font-size:36px;line-height:1.4;letter-spacing:1.5px;font-weight:700;color:#fbf3e2;
+  text-shadow:0 2px 18px rgba(0,0,0,.25);
+}
+.hero .desc{
+  margin:16px auto 0;max-width:660px;color:#c3b59d;font-size:15px;line-height:1.9;
+}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.chips span{
+  font-family:var(--sans);font-size:12.5px;letter-spacing:.4px;color:#e8d5b2;
+  background:rgba(255,255,255,.06);border:1px solid rgba(194,139,62,.32);
+  padding:5px 14px;border-radius:20px;line-height:1.6;
+}
+
+/* 布局 */
+.layout{
+  max-width:1240px;margin:0 auto;display:grid;
+  grid-template-columns:272px minmax(0,1fr);align-items:start;
+}
+
+/* 侧栏目录 */
+.toc{
+  position:sticky;top:var(--topbar-h);height:calc(100vh - var(--topbar-h));
+  overflow-y:auto;padding:28px 14px 48px 24px;border-right:1px solid var(--line);
+  font-family:var(--sans);scrollbar-width:thin;
+}
+.toc-title{
+  font-size:11.5px;font-weight:700;letter-spacing:2.5px;color:var(--muted);
+  margin:0 0 12px 12px;
+}
+.toc-list{list-style:none;margin:0;padding:0 0 0 1px;border-left:1px solid var(--line-2)}
+.toc-ch-link{
+  display:flex;gap:8px;align-items:baseline;text-decoration:none;
+  padding:7px 8px 7px 13px;margin-left:-1px;border-left:2px solid transparent;
+  color:var(--ink-2);font-weight:600;font-size:13.5px;line-height:1.55;transition:.15s;
+}
+.toc-ch-link:hover{color:var(--accent);border-left-color:var(--accent-2)}
+.toc-ch-link .n{
+  flex:none;min-width:30px;font-family:Georgia,"Songti SC",serif;font-size:11.5px;
+  color:var(--accent-2);letter-spacing:.3px;font-weight:700;
+}
+.toc-ch-link .t{flex:1;min-width:0}
+.toc-chapter.current > .toc-ch-link{color:var(--accent);border-left-color:var(--accent)}
+.toc-chapter.current > .toc-ch-link .n{color:var(--accent)}
+.toc-sub{display:none;list-style:none;margin:2px 0 10px;padding:0 0 0 44px}
+.toc-chapter.current > .toc-sub{display:block}
+.toc-sub a{
+  display:block;padding:3.5px 8px 3.5px 0;text-decoration:none;color:var(--muted);
+  font-size:12.5px;line-height:1.55;transition:.15s;
+}
+.toc-sub a:hover{color:var(--accent)}
+.toc-sub a.active{color:var(--accent);font-weight:600}
+.toc-mask{display:none}
+
+/* 正文 */
+main{padding:40px 52px 96px;min-width:0}
+.preface{margin-bottom:6px}
+article{max-width:820px;margin:0 auto}
+.chapter{margin-bottom:58px;scroll-margin-top:calc(var(--topbar-h) + 18px)}
+.chapter:last-child{margin-bottom:20px}
+.chapter-head{
+  position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:0 0 22px;padding-bottom:15px;border-bottom:1px solid var(--line-2);
+}
+.chapter-head::after{
+  content:"";position:absolute;left:0;bottom:-1px;width:68px;height:2px;
+  background:linear-gradient(90deg,var(--accent-2),var(--accent));
+}
+.chapter-no{
+  font-family:var(--sans);font-size:12.5px;font-weight:700;letter-spacing:1.2px;
+  color:var(--accent);background:var(--accent-soft);border:1px solid #e7d0a2;
+  padding:3px 11px;border-radius:20px;white-space:nowrap;line-height:1.7;
+}
+.chapter-head h2{
+  margin:0;font-size:27px;line-height:1.4;letter-spacing:.6px;color:var(--navy);font-weight:700;
+}
+.chapter-head h2.plain{font-size:28px}
+
+h3{
+  display:flex;align-items:baseline;gap:11px;
+  margin:34px 0 13px;font-size:19.5px;line-height:1.55;letter-spacing:.3px;
+  color:var(--navy);font-weight:700;
+  scroll-margin-top:calc(var(--topbar-h) + 18px);
+}
+h3::before{
+  content:"";flex:none;width:8px;height:8px;border-radius:50%;
+  background:var(--accent-2);transform:translateY(-2px);
+  box-shadow:0 0 0 4px var(--accent-soft);
+}
+p{margin:0 0 1.08em;letter-spacing:.015em;text-align:justify;overflow-wrap:break-word}
+strong{
+  font-weight:700;color:#141a22;
+  background:linear-gradient(180deg,transparent 60%,rgba(214,168,92,.34) 60%);
+  padding:0 1px;
+}
+ul,ol{margin:8px 0 20px;padding-left:1.6em}
+li{margin:0 0 8px;padding-left:.15em;letter-spacing:.015em}
+li::marker{color:var(--accent-2);font-weight:700}
+li strong{background:none;color:#1c2735}
+ol li::marker{font-family:Georgia,serif;font-size:.95em}
+
+blockquote{
+  position:relative;margin:22px 0;padding:15px 22px 15px 24px;
+  background:linear-gradient(90deg,#fbf4e4,#fdfaf2);
+  border-left:3px solid var(--accent-2);border-radius:0 10px 10px 0;
+  color:#4d4335;font-size:.96em;line-height:1.9;
+}
+blockquote .q-line + .q-line{margin-top:5px}
+blockquote strong{background:none;color:#2a2014}
+blockquote .q-order{color:var(--accent);font-size:.92em;letter-spacing:.5px}
+blockquote.note{
+  margin-top:0;margin-bottom:30px;padding:20px 24px;
+  background:#fff9ec;border:1px solid #eddab6;border-left:4px solid var(--accent-2);
+  border-radius:10px;box-shadow:0 1px 2px rgba(60,40,10,.04),0 10px 24px rgba(60,40,10,.05);
+}
+blockquote.note .q-line:first-child{font-size:1.01em}
+blockquote.note .q-order{
+  margin-top:12px;padding-top:11px;border-top:1px dashed #e4cfa6;
+}
+
+/* 表格 */
+.table-wrap{
+  margin:24px 0;overflow-x:auto;border:1px solid var(--line);border-radius:12px;
+  background:var(--card);box-shadow:0 1px 2px rgba(40,30,10,.04),0 10px 26px rgba(40,30,10,.05);
+  -webkit-overflow-scrolling:touch;
+}
+table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.75;min-width:520px}
+thead th{
+  background:#1f2d3d;color:#f5ecd8;font-family:var(--sans);font-size:13.5px;font-weight:600;
+  letter-spacing:.8px;text-align:left;padding:12px 18px;white-space:nowrap;
+}
+tbody td{padding:13px 18px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+tbody tr:nth-child(even) td{background:#fbf8f0}
+tbody td:first-child{color:var(--navy);font-weight:600}
+table strong{background:none}
+.table-wrap.recap table{min-width:560px}
+.table-wrap.recap td:first-child{
+  text-align:center;white-space:nowrap;font-family:Georgia,"Songti SC",serif;
+  color:var(--accent);font-weight:700;width:96px;
+}
+.table-wrap.recap thead th:first-child{text-align:center}
+
+/* 文末 */
+.article-foot{
+  max-width:820px;margin:18px auto 0;padding-top:22px;border-top:1px solid var(--line-2);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  font-family:var(--sans);font-size:13px;color:var(--muted);
+}
+.article-foot a{
+  display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--accent);
+  font-weight:600;padding:7px 14px;border:1px solid #e3d2b3;border-radius:8px;background:var(--card);
+  transition:.15s;
+}
+.article-foot a:hover{background:var(--accent-soft);border-color:var(--accent-2)}
+
+.to-top{
+  position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;
+  border:1px solid #e0d1b6;background:var(--card);color:var(--accent);
+  box-shadow:0 6px 18px rgba(40,30,10,.16);cursor:pointer;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s;
+  -webkit-tap-highlight-color:transparent;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--accent-soft)}
+
+/* 响应式 */
+@media (max-width:1020px){
+  .toc-toggle{display:inline-flex}
+  .layout{display:block}
+  .toc{
+    position:fixed;top:var(--topbar-h);left:0;bottom:0;width:min(330px,86vw);
+    height:auto;background:#fbf7ee;z-index:75;padding:24px 14px 48px 20px;
+    transform:translateX(-103%);transition:transform .24s ease;
+    box-shadow:10px 0 34px rgba(15,20,30,.3);border-right:1px solid var(--line);
+  }
+  .toc.open{transform:none}
+  .toc-mask{
+    position:fixed;inset:0;background:rgba(12,18,28,.48);z-index:70;
+    opacity:0;visibility:hidden;transition:.2s;
+  }
+  body.toc-open .toc-mask{display:block;opacity:1;visibility:visible}
+  main{padding:30px 24px 80px}
+}
+@media (max-width:640px){
+  :root{--topbar-h:50px}
+  .hero{padding:46px 18px 42px}
+  .hero h1{font-size:25px;letter-spacing:.8px}
+  .hero .desc{font-size:14px}
+  .hero::before,.hero::after{font-size:130px}
+  .crumb{font-size:12.5px}
+  main{padding:24px 18px 72px}
+  .chapter-head h2{font-size:22px}
+  .chapter-head h2.plain{font-size:23px}
+  h3{font-size:18px;margin-top:30px}
+  blockquote{padding:13px 16px 13px 18px}
+  table{font-size:.86em;min-width:480px}
+  tbody td{padding:11px 14px}
+  thead th{padding:11px 14px}
+  .to-top{right:16px;bottom:18px}
+}
+
+@media print{
+  #progress,.topbar,.toc,.toc-mask,.to-top{display:none!important}
+  body{background:#fff;font-size:11.5pt}
+  .hero{background:#fff;color:#111;padding:18px 0 22px;border-bottom:2px solid #333}
+  .hero::before,.hero::after{display:none}
+  .hero h1{color:#111;text-shadow:none}
+  .hero .desc{color:#333}
+  .chips span{color:#333;border-color:#999;background:none}
+  .layout{display:block}
+  main{padding:20px 0 0}
+  .chapter{break-inside:auto}
+  .chapter-head{break-after:avoid}
+  h3{break-after:avoid}
+  .table-wrap{box-shadow:none}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav class="topbar" aria-label="顶部工具栏">
+  <a class="back" href="./index.html">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+    返回索引
+  </a>
+  <div class="crumb">《思考，快与慢》<b> · 路线 A 章节译述</b></div>
+  <div class="tools">
+    <button class="tbtn toc-toggle" id="tocToggle" type="button" aria-label="打开目录">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      目录
+    </button>
+    <button class="tbtn" id="fontMinus" type="button" aria-label="减小字号" title="减小字号">A−</button>
+    <button class="tbtn" id="fontPlus" type="button" aria-label="增大字号" title="增大字号">A+</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker">Thinking, Fast and Slow · 路线 A</div>
+    <h1>《思考，快与慢》路线 A 章节译述</h1>
+    <p class="desc">十个核心单元的逐节译述：保留每一节的结构、论证链、关键例子与数字，读完等同于把这条路线完整走一遍。</p>
+    <div class="chips">
+      <span>10 个单元 · 49 节</span>
+      <span>路线：1 → 7 → 9 → 17 → 20 → 22 → 23 → 24 → 34 → 结论</span>
+      <span>System 1 · System 2 · 两个自我</span>
+    </div>
+  </div>
+</header>
+
+<div class="toc-mask" id="tocMask"></div>
+
+<div class="layout">
+  <aside class="toc" id="toc">
+    <nav class="toc-nav" aria-label="目录"><div class="toc-title">目录</div><ol class="toc-list"><li class="toc-chapter" data-ch="ch-1"><a class="toc-ch-link" href="#ch-1"><span class="n">1</span><span class="t">故事的登场人物</span></a><ol class="toc-sub"><li><a href="#s-1-1">开场：两张图，两种思考</a></li><li><a href="#s-1-2">两个系统</a></li><li><a href="#s-1-3">看不见的大猩猩</a></li><li><a href="#s-1-4">剧情梗概</a></li><li><a href="#s-1-5">冲突</a></li><li><a href="#s-1-6">错觉</a></li><li><a href="#s-1-7">有用的虚构</a></li></ol></li><li class="toc-chapter" data-ch="ch-7"><a class="toc-ch-link" href="#ch-7"><span class="n">7</span><span class="t">跳到结论的机器</span></a><ol class="toc-sub"><li><a href="#s-2-1">歧义忽视与怀疑压制</a></li><li><a href="#s-2-2">相信与确认的偏向</a></li><li><a href="#s-2-3">夸大的情感一致：光环效应</a></li><li><a href="#s-2-4">WYSIATI：你看到的就是全部</a></li></ol></li><li class="toc-chapter" data-ch="ch-9"><a class="toc-ch-link" href="#ch-9"><span class="n">9</span><span class="t">回答一个更容易的问题</span></a><ol class="toc-sub"><li><a href="#s-3-1">替换问题</a></li><li><a href="#s-3-2">3D 启发式</a></li><li><a href="#s-3-3">幸福的情绪启发式</a></li><li><a href="#s-3-4">情感启发式</a></li></ol></li><li class="toc-chapter" data-ch="ch-17"><a class="toc-ch-link" href="#ch-17"><span class="n">17</span><span class="t">回归均值</span></a><ol class="toc-sub"><li><a href="#s-4-1">飞行教官的顿悟</a></li><li><a href="#s-4-2">天赋与运气</a></li><li><a href="#s-4-3">理解回归</a></li></ol></li><li class="toc-chapter" data-ch="ch-20"><a class="toc-ch-link" href="#ch-20"><span class="n">20</span><span class="t">有效性错觉</span></a><ol class="toc-sub"><li><a href="#s-5-1">有效性错觉</a></li><li><a href="#s-5-2">选股技能错觉</a></li><li><a href="#s-5-3">什么支撑了技能与有效性错觉</a></li><li><a href="#s-5-4">权威的错觉</a></li><li><a href="#s-5-5">不是专家的错，是世界太难</a></li></ol></li><li class="toc-chapter" data-ch="ch-22"><a class="toc-ch-link" href="#ch-22"><span class="n">22</span><span class="t">专家直觉：什么时候可以相信</span></a><ol class="toc-sub"><li><a href="#s-6-1">一场“没能吵起来”的合作</a></li><li><a href="#s-6-2">奇迹与缺陷</a></li><li><a href="#s-6-3">直觉即识别</a></li><li><a href="#s-6-4">技能如何习得</a></li><li><a href="#s-6-5">技能所处的环境</a></li><li><a href="#s-6-6">反馈与练习</a></li><li><a href="#s-6-7">如何评估有效性</a></li></ol></li><li class="toc-chapter" data-ch="ch-23"><a class="toc-ch-link" href="#ch-23"><span class="n">23</span><span class="t">外部视角</span></a><ol class="toc-sub"><li><a href="#s-7-1">一个持续八年的项目</a></li><li><a href="#s-7-2">我们为什么被内部视角吸引</a></li><li><a href="#s-7-3">规划谬误</a></li><li><a href="#s-7-4">缓解规划谬误</a></li><li><a href="#s-7-5">决策与错误</a></li><li><a href="#s-7-6">一次失败的测试</a></li></ol></li><li class="toc-chapter" data-ch="ch-24"><a class="toc-ch-link" href="#ch-24"><span class="n">24</span><span class="t">资本主义的引擎</span></a><ol class="toc-sub"><li><a href="#s-8-1">乐观的祝福与风险</a></li><li><a href="#s-8-2">创业者的错觉</a></li><li><a href="#s-8-3">竞争忽视</a></li><li><a href="#s-8-4">过度自信</a></li><li><a href="#s-8-5">事前验尸：一个部分解药</a></li></ol></li><li class="toc-chapter" data-ch="ch-34"><a class="toc-ch-link" href="#ch-34"><span class="n">34</span><span class="t">框架与现实</span></a><ol class="toc-sub"><li><a href="#s-9-1">两句话，两个世界</a></li><li><a href="#s-9-2">情感框架：神经层面的证据</a></li><li><a href="#s-9-3">空洞的直觉</a></li><li><a href="#s-9-4">好的框架</a></li><li><a href="#s-9-5">一点对理性模型的反对</a></li></ol></li><li class="toc-chapter" data-ch="conclusion"><a class="toc-ch-link" href="#conclusion"><span class="n">结</span><span class="t">结论</span></a><ol class="toc-sub"><li><a href="#s-10-1">两个自我</a></li><li><a href="#s-10-2">Econs 与 Humans</a></li><li><a href="#s-10-3">两个系统</a></li></ol></li><li class="toc-chapter" data-ch="review"><a class="toc-ch-link" href="#review"><span class="n">回</span><span class="t">路线 A 一页回顾</span></a></li></ol></nav>
+  </aside>
+
+  <main>
+    <article id="content">
+<div class="preface">
+<blockquote class="note"><div class="q-line"><strong>说明</strong>：这不是逐字直译，而是<strong>逐节译述</strong>——保留原文每一节的结构、全部论证链、关键例子与数字，以及少量可引用的短句；删去重复铺陈、过渡段和英文语境的枝节。原文这 10 个单元约 4.2 万词，逐字直译会在 7 万字以上；本稿约 2.2 万字，读完等同于把这条路线完整走一遍。</div><div class="q-line q-order">章节顺序：1 → 7 → 9 → 17 → 20 → 22 → 23 → 24 → 34 → 结论</div></blockquote>
+</div>
+<section class="chapter" id="ch-1">
+<div class="chapter-head"><span class="chapter-no">第 1 章</span><h2>故事的登场人物</h2></div>
+<h3 id="s-1-1">开场：两张图，两种思考</h3>
+<p>先看一张照片：一个女人的脸。你几乎立刻知道她在生气，还预感到她马上要说难听的话，声音会又高又尖。你没有打算评估她的情绪，也没有打算预测她的下一步；这件事<strong>就这么发生在你身上</strong>。这是快思考。</p>
+<p>再看一道题：17 × 24。你知道这是乘法，也知道纸笔能算；你隐约知道 12,609 和 123 都不可能是答案，但不确定 568 对不对。要得出精确结果，你得按学校教过的程序一步步走，中途还要记住进位。你会感到费力，肌肉会紧、心跳会快、瞳孔会放大；算完（答案是 408）或放弃，瞳孔才缩回去。这是慢思考。</p>
+<h3 id="s-1-2">两个系统</h3>
+<p>这两个词借自心理学家 Stanovich 和 West：</p>
+<ul><li><strong>System 1</strong>：自动、快速、几乎不费力、没有“我在控制”的感觉，而且关不掉。</li><li><strong>System 2</strong>：需要分配注意力，费力，与“自我、选择、专注”的感受绑定；一旦注意力被引开，表现就会下降。</li></ul>
+<p>原文各给了一份清单。System 1 包括：判断远近、朝突然的声响转头、补全“面包和……”、看到恶心的画面就皱眉、从声音里听出敌意、2+2、读大广告牌、在空旷的路上开车、棋手一眼看出好棋、理解简单句、看出“一个安静整洁、酷爱细节的人”像某种职业的刻板印象。System 2 包括：起跑前绷紧、在嘈杂中听清某一个人的声音、在人群里找一个白发女人、回忆一个陌生声响是什么、维持比自然更快的步速、监控自己在社交场合是否得体、数一页纸里字母 a 的个数、报出自己的手机号、窄位停车、比较两台洗衣机的性价比、填税表、检验一个复杂论证。</p>
+<p>要点有三：</p>
+<ol><li>System 1 不只是“情绪”。通过长期练习变成自动的技能——阅读、下棋、社交判断——都归它。</li></ol>
+<p>2 System 2 的核心不是“理性”，而是<strong>耗注意力、会被干扰打断</strong>。它的各种操作有一个共同点：一心不能二用。3 System 2 有一种特别能力：<strong>给 System 1 编程</strong>。在车站里主动“设定”自己去找白发女人，或让记忆去搜索 N 开头的首都，都能提高命中率；但维持这种设定本身要持续用力。</p>
+<p>“注意”这个词很贴切：你有一笔<strong>有限的注意力预算</strong>，超支就会失败。费力的事会互相干扰，所以你不能一边算 17×24 一边在密集车流里左转。成人乘客在超车时会自觉闭嘴，就是社会对这条限制的让步。</p>
+<h3 id="s-1-3">看不见的大猩猩</h3>
+<p>Chabris 和 Simons 做过一个短片：两队人传球，白衣一队、黑衣一队。你要数白衣队的传球次数，并忽略黑衣队。任务很占注意力。片子放到一半，一个穿大猩猩服的人从场地中央走过，捶胸，停留 9 秒。成千上万的观众里，约有一半<strong>完全没看见</strong>。</p>
+<p>更值得注意的是后半句：没看见的人一开始坚信画面里没有大猩猩——他们无法想象自己会漏掉这么显眼的东西。</p>
+<blockquote class=""><div class="q-line">我们能对显而易见的东西视而不见，也对自己的视而不见视而不见。</div></blockquote>
+<h3 id="s-1-4">剧情梗概</h3>
+<p>这是全章最重要的一段，也是全书的剧情设定。</p>
+<p>只要醒着，两个系统都在工作。System 1 不停地跑，System 2 通常处在<strong>低耗能的舒适模式</strong>，只动用一小部分容量。System 1 持续向 System 2 提交“提案”：印象、直觉、意图、感受。System 2 若批准，印象就变成信念，冲动就变成自愿的行动。大多数时候一切顺利，System 2 几乎不做修改就接受了 System 1 的建议——你相信自己的印象，照自己的欲望行事，通常这没问题。</p>
+<p>当 System 1 遇到困难，它会叫 System 2 来做更细的处理。你算 17×24 时就是这样。<strong>惊讶</strong>也会调动 System 2：世界的模型被违反了（灯不会跳、猫不会汪汪叫、大猩猩不会穿过篮球场），注意力就被拉过去，你会盯着看，并在记忆里找一个能解释它的故事。System 2 还负责<strong>持续监控自己的行为</strong>：生气时保持礼貌、夜里开车保持警觉、话到嘴边又咽回去。也就是说，System 2 负责自控。</p>
+<p>一句话总结分工：<strong>你（System 2）所想所做的多数事情，源头都在 System 1；遇到困难时 System 2 接管，而且通常拥有最后发言权。</strong></p>
+<p>这套分工很高效：它把力气降到最低，把表现抬到最高。System 1 对熟悉情境的模型是准的，短期预测通常也准，面对挑战的第一反应又快又大体合适。但它有<strong>系统性偏差</strong>：它会回答一个比被问的问题更容易的问题，且对逻辑和统计几乎一无所知。</p>
+<p>还有一条限制常被忽略：<strong>System 1 关不掉</strong>。屏幕上出现你认识的语言，你就会读出来，除非注意力被别处完全占满。</p>
+<h3 id="s-1-5">冲突</h3>
+<p>原文给了一个斯特鲁普式的练习：一列词写着“大写/小写”，另一列写着“左/右”，你要么判断字是大写还是小写，要么判断词在左边还是右边。当字义和任务冲突时，你会明显变慢、结巴。你体验到的，是一个有意执行的任务和一个自动反应之间的冲突。</p>
+<p>生活里的版本很多：忍住不看邻桌打扮怪异的一对、把注意力按在一本枯燥的书上、冰面打滑时“朝打滑方向打方向、千万别踩刹车”、以及<strong>没有</strong>对某人说“滚”。<strong>System 2 的任务之一，就是压制 System 1 的冲动；换句话说，System 2 负责自控。</strong></p>
+<h3 id="s-1-6">错觉</h3>
+<p>看缪勒-莱尔图：两条带“鳍”的水平线，下面那条看起来明显更长。拿尺子一量，两条一样长。</p>
+<p>量完之后，你（System 2，那个你称为“我”的意识）有了一个新信念：你知道它们等长，被问起时也会这么回答。但你<strong>仍然看见</strong>下面那条更长。你可以选择相信测量，却没法命令 System 1 改掉它的判断。</p>
+<p>要抵抗这个错觉，只有一条路：学会在“线条带鳍”时<strong>不信任自己对长度的印象</strong>。要做到这一点，你得先认出这个错觉模式，再想起自己知道的知识。做到了，你以后不会再被它骗——但你还是会看见一条更长。</p>
+<p><strong>认知错觉</strong>同理。Kahneman 读书时，一位老师给过一条临床忠告：你会遇到一个病人，把之前每一位治疗师都说得一无是处，却能立刻看出“你和他们不一样”；而你也确实这么觉得，确信自己理解他、能帮他。老师说：<strong>千万别接这个病人，把他请出去</strong>。多年后他才知道，那是在警告“精神病态者的魅力”。这个类比很贴切：那种好感不由你控制，它来自 System 1；要学的不是“不要同情病人”，而是认出“对反复治疗失败的病人产生强烈好感”是一个危险信号——就像那两条线两端的鳍。你可以识别它、不信它、不照它行动。</p>
+<p>那认知错觉能不能克服？原文的回答不乐观：</p>
+<ul><li>System 1 自动运行，关不掉，所以直觉错误往往难以预防；</li><li>System 2 常常<strong>根本不知道错在哪里</strong>；</li><li>即使有线索，也只能靠 System 2 加倍监控和努力；</li><li>而持续警惕既不现实，也不值得——System 2 太慢太贵，没法替代 System 1 做日常决定。</li></ul>
+<p>最好的办法是折中：<strong>学会认出容易出错的场景，在赌注大的时候多花力气</strong>。这也是全书的前提：<strong>识别别人的错误，比识别自己的容易。</strong></p>
+<h3 id="s-1-7">有用的虚构</h3>
+<p>为什么用“System 1/2”这种拟人说法？作者先替批评者说了一句：这在专业圈里是“罪”，因为听起来像用一个脑内小人的行为去解释人的行为——“管家偷了零钱”，听起来解释了，其实没有。</p>
+<p>他的回答：这只是<strong>描述，不是解释</strong>。“System 2 计算乘积”是一句速记，展开来是：“心算是一种需要努力的自愿活动，不该在左转时做，伴随瞳孔放大和心率加快。”同样，“在空旷高速上开车交给 System 1”意思是：过弯几乎不费力，老司机还能边开边聊。</p>
+<p>然后是全章最重要的免责声明：<strong>它们不是脑区，不是实体，只是虚构角色。</strong> 用它们，是因为大脑（尤其 System 1）对“有性格、有习惯、有能力的行为主体”的故事有特殊偏好，这样的句子也更好懂。至于为什么叫“System 1”而不是更准确的“自动系统”？因为前者更短，占用的工作记忆更少——“自动系统”说出来要多花时间，而在工作记忆里多占一点，思考能力就少一点。把它们当鲍勃和乔这样的绰号就好。</p>
+<p>章末三句示范了这套词汇日后怎么用：</p>
+<blockquote class=""><div class="q-line">“他有过一个印象，但他的一些印象是错觉。”</div><div class="q-line">“这是纯粹的系统 1 反应——她先对威胁做出反应，然后才认出那是什么。”</div><div class="q-line">“这是你的系统 1 在说话。慢一点，让系统 2 接管。”</div></blockquote>
+</section>
+<section class="chapter" id="ch-7">
+<div class="chapter-head"><span class="chapter-no">第 7 章</span><h2>跳到结论的机器</h2></div>
+<p>开头引了喜剧演员 Danny Kaye 的一句台词：形容一个他讨厌的女人——“她最喜欢的姿势是魂不附体，最喜欢的运动是妄下结论。”Kahneman 说，这句话很适合描述 System 1。</p>
+<p>跳结论本身不坏：如果结论多半正确、偶尔错了代价也可接受，跳一下能省大量时间和力气。<strong>危险的是三种情况同时出现</strong>：情境陌生、赌注很高、又没时间收集更多信息。这时直觉最容易出错，也最需要 System 2 出手。</p>
+<h3 id="s-2-1">歧义忽视与怀疑压制</h3>
+<p>看三组图形：中间那个符号，在字母语境里被读成 B，在数字语境里被读成 13。它本身是歧义的，但你<strong>没有察觉</strong>自己做过选择。</p>
+<p>再看一句：“他们正沿着河岸缓缓漂流。”——如果你刚读到的是这句，“bank”就不会被理解成银行。语境决定了你选哪个意思，而你并不知道自己选过。</p>
+<p>最关键的一点：<strong>System 1 不记录它否决过的选项，甚至不记录曾经有过选项。</strong> 有意识的怀疑不在它的能力范围内——同时握住两种互不相容的解释需要费力，那是 System 2 的领域。</p>
+<h3 id="s-2-2">相信与确认的偏向</h3>
+<p>心理学家 Daniel Gilbert 沿 Spinoza 的思路提出：理解一句话，必须先<strong>试着相信它</strong>——先知道“如果它是真的，它意味着什么”，然后才能决定要不要“不信”。最初的相信是 System 1 的自动操作，哪怕句子毫无意义：试着读“白鲑鱼吃糖果”，你脑中也会浮起鱼和糖的模糊印象，因为联想记忆在自动寻找能把两者连起来的解释。</p>
+<p>Gilbert 的实验很漂亮：让被试看“a dinca is a flame”这类无意义断言，几秒后出现“真”或“假”。一组被试同时要记住几个数字。结果是：System 2 被占用后，人<strong>难以“不信”</strong>；事后回忆时，很多被标为“假”的句子被记成了“真”。</p>
+<p>结论很重要：<strong>System 2 忙的时候，我们几乎什么都信。</strong> System 1 轻信、偏向相信；System 2 负责怀疑，但它常常很忙，而且很懒。这也解释了为什么人在疲惫时更容易被空洞的广告说服。</p>
+<p>联想记忆还制造了<strong>确认偏误</strong>。问“Sam 友好吗”，你想起的例子和问“Sam 不友好吗”时不一样。System 2 检验假设时也常用<strong>阳性检验策略</strong>：去找支持现有信念的证据，而不是像科学哲学要求的那样去反驳它。于是 System 1 的确认偏向带来两个后果：不加批判地接受暗示，以及高估极端、罕见事件的可能性。问你“未来三十年加州发生海啸的概率”，你脑中浮现的是海啸的画面，于是高估。</p>
+<h3 id="s-2-3">夸大的情感一致：光环效应</h3>
+<p>如果你喜欢某位总统的政治主张，你大概也会喜欢他的声音和外貌。<strong>喜欢（或讨厌）一个人的一切，包括你没观察到的部分</strong>，这就是光环效应。这个词在心理学里用了一百年，却一直没进入日常语言，很可惜——它命名的是一种极常见的偏差。</p>
+<p>例子：你在聚会上认识 Joan，觉得她随和好聊。现在有人提议请她给慈善机构捐款。你其实<strong>什么都不知道</strong>，因为“社交场合随和”与“捐款慷慨”关系很弱。但你喜欢 Joan，想起她时就调出“喜欢”的感觉；你也喜欢慷慨，于是联想让你倾向于相信她慷慨；一旦你相信她慷慨，你又更喜欢她了。</p>
+<p>真实证据缺失，空白被一个“符合情绪反应”的猜测填上。Solomon Asch 的经典实验更直接：给两个人格描述——</p>
+<blockquote class=""><div class="q-line">Alan：聪明—勤奋—冲动—挑剔—固执—嫉妒</div><div class="q-line">Ben：嫉妒—固执—挑剔—冲动—勤奋—聪明</div></blockquote>
+<p>多数人对 Alan 的评价远好于 Ben。同样的词，顺序一变，前面几个词就改变了后面所有词的含义：聪明人的固执可能是有原则，嫉妒又固执的人的聪明则更危险。光环效应也是<strong>歧义压制</strong>的一种：stubborn 本身有歧义，会被解释成与语境一致的那个意思。</p>
+<p>顺序常由偶然决定，但顺序很重要，因为光环效应会放大第一印象，有时大到后面的信息基本浪费。Kahneman 讲了自己的改卷经历：先是一个学生的所有题连着改，结果每份卷子的评分惊人地一致；他怀疑是第一题影响了整体。改成“先把所有人的第一题改完，再改第二题”，并且把分数写在封底以免受影响。新方法下他常发现同一个学生一题很好、一题很差，信心大降——但这恰恰是好迹象：<strong>之前的一致是虚假的，它带来认知放松，System 2 就懒懒地接受了。</strong></p>
+<p>由此得出一条一般原则：<strong>让误差去相关（decorrelate error）。</strong> 让很多人估计罐子里的硬币数，个体很差，平均却很准——前提是各人的误差相互独立。如果观察者互相影响，样本就缩水了。所以：多个证人不要先讨论；开会时<strong>先让每个人独立写下立场，再讨论</strong>，否则发言早、语气强的人会带走全场。</p>
+<h3 id="s-2-4">WYSIATI：你看到的就是全部</h3>
+<p>Amos 常模仿他的一位哲学老师，用带德国口音的希伯来语吼：“你们永远不能忘记<strong>‘是’的优先性</strong>！”这句话到底什么意思，他俩也没弄明白，但每次遇到“心智如何对待已有信息与缺失信息”的巨大不对称，就会想起它。</p>
+<p>联想机器的基本设计是：<strong>它只表征被激活的观念。</strong> 没被提取出来的信息，哪怕存在，也等于不存在。System 1 擅长用手头材料编一个最连贯的故事，但它<strong>无法为它没有的信息留位置</strong>。</p>
+<p>衡量 System 1 成功与否的标准，是<strong>故事的连贯性</strong>，不是素材的数量和质量。信息稀缺时（这是常态），它就是一台跳结论的机器。比如：“Mindik 会是个好领导吗？她聪明又坚强……”答案很快冒出来：会。可如果后面两个形容词是“腐败”和“残忍”呢？</p>
+<p>注意你刚才<strong>没有</strong>做的事：你没有先问“要判断一个人的领导力，我需要知道什么”。System 1 从第一个形容词就开工了：聪明是好的，聪明又坚强是很好的。这是用两个形容词能编出的最好的故事，而且编得非常省力。新信息来了可以改，但不用等，也没有主观不适——同时，第一印象的偏向还在。</p>
+<p>一个追求连贯的 System 1，配上一个懒惰的 System 2，结果就是：<strong>System 2 会批准大量直觉信念，而这些信念基本就是 System 1 的印象。</strong> System 2 当然也能系统地查证据、逐项打勾（比如买房时会主动去找自己没有的信息），但 System 1 的影响不会停，它的输入从不间断。</p>
+<p>于是作者造了这个难看的缩写：<strong>WYSIATI（What You See Is All There Is）</strong>。System 1 对产生印象的信息的<strong>质量和数量都极不敏感</strong>。</p>
+<p>Amos 和两个学生在斯坦福做过一个直接检验。被试读一个法律纠纷的背景：工会代表 Thornton 在药店做例行访问，经理要求他去后屋谈，否则逮捕；他拒绝，被铐走，最后指控撤销，他起诉药店非法逮捕。然后被试分别只听工会方律师、只听药店方律师，或像陪审团一样听双方。律师没有提供背景故事之外的新信息。</p>
+<p>结果：<strong>只听一面之词的人，判断被显著影响；而且他们比听了双方的人更自信。</strong> 这正是 WYSIATI 的预测：信心取决于你编出的故事的连贯性，而不是信息的完整度。故事要好，靠的是一致，不是齐全。<strong>知道得少，反而更容易把已知的一切拼成一个连贯图案。</strong></p>
+<p>WYSIATI 帮我们理解为什么能想得快，也帮我们理解一长串偏差：</p>
+<ul><li><strong>过度自信</strong>：主观信心几乎不取决于证据的数量和质量，只取决于故事讲得好不好；我们很少为“缺失的关键证据”留位置。</li><li><strong>框架效应</strong>：“术后一个月存活率 90%”比“术后一个月死亡率 10%”更让人安心；“90% 无脂肪”比“10% 脂肪”更有吸引力。两种说法等价，但你通常只看到一种，<strong>你看到的就是全部</strong>。</li><li><strong>基率忽视</strong>：Steve 安静整洁，像图书管理员；你明明知道男性农民比男性图书管理员多二十倍，但那个统计事实在你第一次判断时<strong>根本没被想起来</strong>。</li></ul>
+<p>章末几句日常用法：</p>
+<blockquote class=""><div class="q-line">“她根本不了解这个人的管理能力，全靠一场漂亮汇报带来的光环效应。”</div><div class="q-line">“我们先分别独立判断，再讨论——这样得到的信息更多。”</div><div class="q-line">“他们凭一个顾问的一份好报告就做了这么大的决定。WYSIATI。”</div><div class="q-line">“他们不想要可能破坏故事的新信息。WYSIATI。”</div></blockquote>
+</section>
+<section class="chapter" id="ch-9">
+<div class="chapter-head"><span class="chapter-no">第 9 章</span><h2>回答一个更容易的问题</h2></div>
+<p>你的心智生活有一个惊人之处：<strong>你很少被难住。</strong> 偶尔会遇到 17×24 这种一时答不出的题，但这种“卡住”的时刻很少。常态是：你对几乎一切都有自己的直觉和意见。你早在了解一个人之前就喜欢或讨厌他；你说不清为什么就信任或提防一个陌生人；你没做过分析就觉得某个事业一定会成。你常常对一个自己并不完全理解的问题持有答案，依据是你既说不清也辩护不了的证据。</p>
+<h3 id="s-3-1">替换问题</h3>
+<p>作者给了一个简单解释：<strong>如果难题不能很快找到满意答案，System 1 会找一个更容易的相关问题来回答。</strong> 用一个问题代替另一个，叫<strong>替代（substitution）</strong>。</p>
+<ul><li><strong>目标问题</strong>：你本来要做的评估。</li><li><strong>启发式问题</strong>：你实际上回答的那个更简单的问题。</li></ul>
+<p>“启发式”的技术定义是：一种简单的程序，帮你在难题上找到<strong>够用但常常不完美</strong>的答案。这个词和 eureka 同源。</p>
+<p>这个想法是早期与 Amos 合作的核心：人要判断概率，却并不知道概率究竟是什么；他们一定做了某种简化。答案是——<strong>人其实在判断别的东西，却以为自己判断了概率。</strong></p>
+<p>替换可以是好策略。Pólya 在《怎样解题》里就写过：“如果你解不了一道题，那就找一道你能解的更容易的题。”但 Pólya 的启发式是 System 2 <strong>有意</strong>执行的策略；这一章讲的启发式<strong>不是被选择的</strong>，而是“心理霰弹枪”的后果——我们对“瞄准哪个问题”并没有精确控制。</p>
+<p>原文的表 1 列了几组对照：</p>
+<div class="table-wrap "><table><thead><tr><th>目标问题</th><th>启发式问题</th></tr></thead><tbody><tr><td>你愿意为拯救濒危物种捐多少？</td><td>想到海豚将死，我有多难过？</td></tr><tr><td>这些天你有多幸福？</td><td>我现在心情如何？</td></tr><tr><td>六个月后总统的支持率会是多少？</td><td>总统现在的支持率是多少？</td></tr><tr><td>该怎么惩罚专门坑老人的理财顾问？</td><td>想到这些骗子，我有多愤怒？</td></tr><tr><td>这位女士参加初选，政治上能走多远？</td><td>她看起来像不像个政治赢家？</td></tr></tbody></table></div>
+<p>右边的答案随叫随到，左边的难题就有了“现货答案”。还差一步：答案要换算回原问题的尺度。比如“我对海豚的感情”要换算成美元。这靠 System 1 的另一个能力：<strong>强度匹配</strong>。感情有强弱，捐款金额也有强弱，两者可以按强度对齐；想到的金额，就是匹配的那个量。政治能力可以从“很糟”到“极强”，政治前途可以从“初选就败”到“当上总统”，同样能对齐。</p>
+<p>心理霰弹枪 + 强度匹配，常常同时生成一个或多个“容易问题的答案”，可以映射到目标问题上。有时替换会发生，System 2 会批准这个启发式答案。System 2 当然有权否决或修正，但<strong>懒惰的 System 2 常走最省力的路</strong>，不做多少审查就批准。结果是：你不会被难住，不用费力，甚至不会注意到自己答的不是被问的问题；你也不会意识到原问题很难，因为答案来得太顺了。</p>
+<h3 id="s-3-2">3D 启发式</h3>
+<p>看一张走廊图：三个人物，问“印在纸上的右边那个人，比左边那个人大吗？”直觉说：右边大。拿尺子一量，两人<strong>完全一样大</strong>。</p>
+<p>走廊用透视画法，知觉系统自动把它解释成三维场景。在三维解释里，右边的人既远得多，也大得多。这个印象压倒一切。只有视觉艺术家和有经验的摄影师，才练出了“把画当纸面图形看”的能力。对其他人，替换发生了：<strong>三维大小的主导印象，决定了二维大小的判断。</strong></p>
+<p>这不是误解问题。你知道问的是纸面上的大小；如果让你估计尺寸，你会用英寸而不是英尺。你没搞错问题，只是被一个<strong>没被问的问题</strong>影响了：“这三个人有多高？”</p>
+<p>关键一步——用三维大小替换二维大小——是自动发生的。图里的线索与任务无关，你本该忽略，却做不到。基于替换的判断，必然以可预测的方式偏掉。</p>
+<h3 id="s-3-3">幸福的情绪启发式</h3>
+<p>德国学生的一份问卷，是替换最好的例子。两个问题：</p>
+<blockquote class=""><div class="q-line">这些天你有多幸福？</div><div class="q-line">上个月你有多少次约会？</div></blockquote>
+<p>两个答案的相关<strong>接近零</strong>。显然，判断幸福时，约会并不是最先想到的东西。</p>
+<p>另一组学生看到同样两个问题，顺序反过来：先问约会次数，再问幸福。这次相关高得惊人——高到心理测量里少见的程度。</p>
+<p>解释很直接：约会本来不是这些学生生活的中心（所以第一版里不相关），但一旦被问起感情生活，他们一定有情绪反应。约会多的人想起生活里快乐的一面，没有的人想起孤独和被拒绝。等问到“总体幸福”时，那股情绪还在。</p>
+<p>这与 3D 错觉的机制完全一样。“这些天有多幸福”不是一个自然、容易的评估，好好回答要费一番思考。但刚被问过约会的人不用想了——他们心里已经有了一个相关问题的答案：<strong>我对感情生活有多满意。</strong> 他们用有现成答案的问题，替换了被问的问题。</p>
+<p>他们糊涂吗？并不。他们没有暂时失去区分“感情生活”和“整个生活”的能力；如果问他们两个概念是否相同，他们会说不同。但没人问这个。问的是“你有多幸福”，而 System 1 有现成答案。</p>
+<p>约会不是特例。先问与父母的关系、或先问财务状况，同样会主导幸福评分。任何能改变情绪的问题都会产生这个效果。<strong>WYSIATI：当下的心境，在评价幸福时被放得极大。</strong></p>
+<h3 id="s-3-4">情感启发式</h3>
+<p>结论压过论据，在涉及情绪时最明显。心理学家 Paul Slovic 提出<strong>情感启发式</strong>：人让自己的好恶决定对世界的信念。你的政治立场决定你觉得哪些论据有力。你喜欢现行医疗政策，就相信它收益大、成本可控；你是鹰派，就倾向于认为对手虚弱、会屈服；你是鸽派，就认为对手强大、不易胁迫。你对辐照食品、红肉、核电、纹身、摩托车的情绪，决定了你对它们收益与风险的信念：不喜欢，就觉得风险高、收益微不足道。</p>
+<p>结论优先，不等于你的头脑完全封闭。得知某项活动的风险比你想象的低，你的信念甚至情绪都会变（至少变一点）。但注意一个奇怪的现象：<strong>关于风险更低的信息，也会让你对收益的评价变好</strong>，哪怕这条信息一个字没提收益。</p>
+<p>这里显出 System 2 的另一副面孔。前面它多半是个“还算顺从的监控者”，给 System 1 很大余地；在球拍与球的问题里，它又能慢下来、顶住直觉、做逻辑分析——自我批评是它的功能之一。但在<strong>态度</strong>这件事上，System 2 更像是 System 1 情绪的<strong>辩护律师</strong>，而不是批评者；是背书者，不是执法者。它去找信息和论据，但多半只找与既有信念一致的那些，并不打算检验它们。一个活跃的、追求连贯的 System 1，配一个要求不高的 System 2——这就是日常。</p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“我们还记得自己要回答的问题吗？还是已经换成一个更容易的了？”</div><div class="q-line">“我们要判断的是这位候选人能不能成事，我们似乎在回答的是她面试表现好不好。别替换。”</div><div class="q-line">“他喜欢这个项目，所以觉得成本低、收益高。情感启发式的漂亮例子。”</div><div class="q-line">“我们拿去年的业绩当启发式，去预测几年后的公司价值。这个启发式够好吗？还需要什么信息？”</div></blockquote>
+<p>原文末尾列了一张 <strong>System 1 的特征表</strong>，可以当作全书的“人物小传”：</p>
+<p>生成印象、感受与倾向（被 System 2 批准后成为信念、态度、意图）；自动快速、几乎不费力、无自愿控制感；可被 System 2 编程，在特定模式出现时调动注意力；经充分训练后执行熟练反应、产生熟练直觉；在联想记忆里制造连贯的激活图案；把认知放松与“真实感、愉悦感、降低警惕”连在一起；区分惊讶与正常；推断并发明原因与意图；忽视歧义、压制怀疑；偏向相信与确认；夸大情感一致（光环效应）；只看已有证据、忽略缺失证据（WYSIATI）；生成有限的一组基本评估；用规范与原型代表集合，不做加总；跨尺度匹配强度（如大小与响度）；算得比你要的多（心理霰弹枪）；有时用更容易的问题替换难题（启发式）；对变化比对状态更敏感（前景理论）；高估低概率；对数量敏感度递减（心理物理学）；对损失的反应强于收益（损失厌恶）；把决策问题框得很窄、彼此隔离。</p>
+<p>（带星号的后五项，在第四部分才展开。）</p>
+</section>
+<section class="chapter" id="ch-17">
+<div class="chapter-head"><span class="chapter-no">第 17 章</span><h2>回归均值</h2></div>
+<h3 id="s-4-1">飞行教官的顿悟</h3>
+<p>Kahneman 在以色列空军给飞行教官讲“有效训练心理学”，讲的是一个有大量证据支持的原理：<strong>奖励进步比惩罚错误有效。</strong> 从鸽子、老鼠到人，都是这个结论。</p>
+<p>讲完，一位最有经验的教官举手，讲了自己的观察：他多次表扬学员把某个特技动作做得很干净，下一次同样的动作往往更差；他也常对着耳机吼做得烂的学员，下一次通常更好。所以——“别跟我们说奖励有用、惩罚没用，事实正相反。”</p>
+<p>教官<strong>观察得对，推论完全错</strong>。他表扬的，是那些表现远高于平均水平的人；而那次很可能只是运气好，下一次自然要回落，跟他表扬不表扬没关系。他吼的，是表现异常差的人；下一次自然要回升，跟他吼不吼也没关系。<strong>他把随机过程的必然波动，解释成了因果。</strong></p>
+<p>怎么证明？Kahneman 让军官们背对靶子，连掷两枚硬币，量距离，把成绩写在黑板上，再按第一投的成绩从好到差重排。结果一目了然：第一投好的人，第二投多数变差；第一投差的人，第二投多数变好。跟表扬、批评毫无关系。</p>
+<p>他那天发现的是一个关于人类处境的冷酷事实：<strong>生活给我们的反馈是“反的”。</strong> 因为别人表现好时我们善待他、表现差时我们恶待他，统计上我们就<strong>因为友善而受罚、因为刻薄而受赏</strong>。</p>
+<h3 id="s-4-2">天赋与运气</h3>
+<p>Kahneman 给 Edge 杂志的“我最喜欢的方程”投过两条：</p>
+<blockquote class=""><div class="q-line">成功 = 天赋 + 运气</div><div class="q-line">巨大成功 = 多一点天赋 + 很多运气</div></blockquote>
+<p>这个想法用在为期两天的高尔夫比赛上，会有意外结论。假设两天平均都是标准杆 72。某选手第一天打出 66。能推断什么？第一，他比平均选手更有天赋；第二，<strong>他那天运气比平均好</strong>。只要你承认运气起作用，“他运气好”这个推论和“他有天赋”一样站得住。</p>
+<p>第一天打 77 的人，同理：天赋偏弱，且那天运气差。</p>
+<p>现在预测第二天的成绩。天赋会保留，运气无法预测，最好的猜测是“平均运气”。所以：</p>
+<ul><li>第一天好的人，第二天大概率仍不错，但<strong>会比第一天差</strong>，因为那天的好运气不会延续；</li><li>第一天差的人，第二天大概率仍偏弱，但<strong>会变好</strong>，因为坏运气不会延续；</li><li>两人的差距会缩小，但强的那位仍可能更强。</li></ul>
+<p>这就是<strong>回归均值</strong>：对第二天成绩的最佳预测，比作为依据的第一天成绩<strong>更靠近平均</strong>。原始成绩越极端，回归越多，因为极端成绩更可能包含大量运气。这个预测合理，但不保证对：少数第一天 66 的人第二天会更好（运气变好），多数会变差。</p>
+<p>把时间箭头反过来也一样：按第二天成绩排序，回头看第一天，同样回归。<strong>从后往前预测也会回归，这说明回归没有因果解释。</strong></p>
+<p>回归无处不在，为它编的因果故事也无处不在。《体育画报》魔咒——上了封面的运动员下一个赛季往往表现下滑——常被解释为“压力大”“过度自信”。更简单的解释是：能上封面，说明上赛季表现极好，多半还有运气帮忙；而运气是靠不住的。</p>
+<p>Kahneman 看冬奥会跳台滑雪，解说员说：“挪威选手第一跳很好，他现在会紧张，想保住领先，大概会跳差”；“瑞典选手第一跳很糟，现在他知道没什么可输，会放松，应该会更好。”解说员发现了回归，却为它编了一个没有证据的因果故事。这个故事甚至可能是真的——也许测脉搏真能发现他更放松。但要点是：<strong>从第一跳到第二跳的变化，不需要因果解释</strong>；它是“第一跳的结果里有运气”这一事实的数学必然。我们都更想要一个因果故事，但这里只有这个。</p>
+<h3 id="s-4-3">理解回归</h3>
+<p>回归这个现象对人类心智有多陌生？它比万有引力和微积分晚两百年才被发现；而且需要 19 世纪英国最好的头脑之一，费很大劲才弄明白。</p>
+<p>Francis Galton 在 19 世纪末发现并命名了它。1886 年他发表《遗传身高的回归平庸》，报告了种子世代大小、以及子女身高与父母身高的比较。他写道：后代并不倾向于和亲代一样大，而是<strong>总是更平庸</strong>——亲代大，后代就小些；亲代很小，后代就大些；“子代向平庸的回归，与亲代的偏离成正比。”</p>
+<p>真正值得注意的是：<strong>他居然会惊讶</strong>。回归效应像空气一样常见，只是藏在明处，我们认不出来。Galton 又花了好几年，才从“身高的子代回归”走到更一般的结论：<strong>只要两个测量的相关不完美，就一定有回归。</strong> 这还需要当时最聪明的统计学家帮忙。</p>
+<p>一个难点是：不同尺度的变量（体重与钢琴演奏）怎么比较回归？办法是拿人群做参照。假设测了小学各年级 100 个孩子的体重和钢琴水平，各自排名。Jane 钢琴第三、体重第二十七，我们可以说她“钢琴比身高更突出”。再假设：钢琴只取决于每周练琴时长，体重只取决于冰淇淋摄入量，两者无关。用秩（或标准分）可以写成：体重 = 年龄 + 冰淇淋；钢琴 = 年龄 + 练琴。于是用体重预测钢琴（或反过来）必然回归：Tom 体重排第十二（远高于平均），可推断他大概年龄偏大、冰淇淋吃得多；Barbara 钢琴排第八十五（远低于平均），可推断她大概年纪小、练得少。</p>
+<p><strong>相关系数</strong>在 0 到 1 之间，衡量两个测量共享因素的比例。几个例子：</p>
+<ul><li>用英制和公制精确测量同一批物体，相关是 1——100% 的决定因素共享。</li><li>美国成年男性自报身高与体重，相关约 .41。若把女性和儿童算进来会高得多，因为性别和年龄同时影响身高与体重。</li><li>SAT 与大学 GPA 相关约 .60；但能力测验与研究生院表现的相关低得多，主要因为这个群体本身经过筛选，能力差异小。</li><li>美国收入与教育程度相关约 .40。</li><li>家庭收入与电话号码后四位，相关为 0。</li></ul>
+<p>Galton 花了几年才明白：<strong>相关和回归不是两个概念，而是同一个概念的两个视角。</strong> 规则很简单，后果很惊人：<strong>只要两个分数的相关不完美，就会有回归。</strong></p>
+<p>一个例子：人们觉得“高智商女性往往嫁给智商不如自己的男性”很有意思，会给出各种解释——怕竞争、男性不愿被比下去等等。但下面这句话显然无聊透顶：“夫妻智商的相关不完美。”谁会指望它完美？没什么可解释的。可是两句话<strong>在代数上等价</strong>：如果夫妻智商相关不完美（且男女平均智商无差异），那么高智商女性的丈夫平均而言智商较低，是数学必然；反过来也一样。<strong>观察到的回归，不可能比“相关不完美”更有意思、更可解释。</strong></p>
+<p>统计学家 David Freedman 说过：如果一桩刑案或民事案里出现“回归”这个话题，<strong>必须向陪审团解释回归的那一方会输</strong>。为什么这么难？因为心智强烈偏向因果解释，处理不了“纯粹的统计”。一旦注意到某件事，联想记忆就去找原因。回归被察觉时，因果解释会自动浮现，但它一定是错的——<strong>回归有解释，但没有原因。</strong></p>
+<p>高尔夫球场上吸引我们注意的，是“第一天成功的人常常变差”。最好的解释是“他们那天运气特别好”，但这个解释缺少心智偏好的因果力量。我们甚至花钱请人提供关于回归的有趣解释：一个商务评论员如果老实说“这家公司今年表现好，是因为去年表现差”，他的节目大概做不长。</p>
+<p>回归难，System 1 和 System 2 都有责任。没有专门训练，甚至受过一些统计训练之后，相关与回归的关系依然模糊。System 2 学它很吃力，部分原因是 System 1 一直在要求因果解释。</p>
+<p>一个报纸标题：“抑郁儿童喝能量饮料，三个月内显著改善。”这个事实是真的：给一组抑郁儿童喝一段时间能量饮料，他们确实会临床显著改善。但同样真实的是：让他们每天倒立二十分钟、或者抱猫二十分钟，也会改善。读者会自动推断是饮料或抱猫起作用，这个结论<strong>完全没有依据</strong>。抑郁儿童是极端群体，比大多数孩子更抑郁；<strong>极端群体随时间回归均值</strong>。两次测量的相关不完美，所以即使不抱猫、不喝红牛，他们也会好转。要证明一种疗法有效，必须设<strong>对照组</strong>（最好用安慰剂）；对照组本来就会因回归而改善，实验要证明的是治疗组<strong>改善得比回归能解释的更多</strong>。</p>
+<p>这类错误不只属于通俗读者。统计学家 Howard Wainer 列过一串犯同样错误的知名研究者。<strong>把相关当因果</strong>，是研究里最常见的麻烦之一，有经验的科学家会对“无根据的因果推断”保持健康的恐惧。</p>
+<p>最后一个例子（改编自 Bazerman 的管理决策教材）：你是连锁百货的销售预测员，各店规模、货品相似，销售差异来自位置、竞争和随机因素。已知 2011 年各店销售，经济学家预测全公司 2012 年增长 10%。四家店分别是 1100 万、2300 万、1800 万、2900 万，总计 8100 万，目标 8910 万。怎么填 2012？</p>
+<p>显然的做法——每家都加 10%——是<strong>错的</strong>。正确的预测要回归：给低业绩的店加<strong>多于</strong> 10%，给高业绩的店加<strong>少于</strong> 10%（甚至减）。你去问别人，多半会被当成问傻问题。正如 Galton 痛苦发现的：回归这个概念远不明显。</p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“她说经验告诉她批评比表扬有效。她不明白，这全是回归均值。”</div><div class="q-line">“他第二次面试不如第一次，也许是怕让我们失望；但更可能是第一次异常好。”</div><div class="q-line">“我们的筛选程序不错但不完美，所以应当预期回归。最好的候选人常常达不到预期，这不该让我们惊讶。”</div></blockquote>
+</section>
+<section class="chapter" id="ch-20">
+<div class="chapter-head"><span class="chapter-no">第 20 章</span><h2>有效性错觉</h2></div>
+<p>System 1 天生就从很少的证据跳到结论，而且<strong>不知道自己跳了多远</strong>。因为 WYSIATI，只有手头证据算数；因为“连贯产生信心”，我们对信念的主观信心，反映的是故事有多连贯，不是证据有多少、有多好。坏证据也能编出好故事。我们一些最重要的信念，除了“我爱且信任的人也信”之外，没有任何证据。想想我们知道得多么少，就会觉得我们的信心荒谬得可笑——<strong>而这种信心又是必需的。</strong></p>
+<h3 id="s-5-1">有效性错觉</h3>
+<p>Kahneman 年轻时在以色列军队心理学部门服役，任务之一是评估军官训练候选人。方法沿用英军二战时的做法：<strong>无领导小组挑战</strong>——八个互不认识的士兵，摘掉军衔只留编号，要把一根长木头抬过一堵六英尺高的墙，木头和人都不能碰墙，失败就重来。</p>
+<p>他和同事在旁边观察：谁站出来指挥、谁想指挥但被顶回去、谁配合、谁固执、谁顺从、谁傲慢、谁有耐心、谁脾气爆、谁坚持、谁放弃；危机时谁骂人、谁站出来。他们觉得，压力之下，每个人的真实本性都露出来了。印象清晰得像天空的颜色。</p>
+<p>看完几轮，他们要给每个人的领导力打分，决定谁有资格受训。这任务不难，因为他们“已经看见了”每个人的领导才能。有人像天生的领导，有人像软蛋或傲慢的傻瓜。当多次观察汇成一个连贯的故事时，他们<strong>完全自信</strong>，觉得看到的一切直接指向未来。</p>
+<p>但每几个月有一次反馈：学员在军官学校的表现。结果永远一样：<strong>他们的预测几乎无效</strong>，比瞎猜好一点，好得不多。</p>
+<p>沮丧了一阵，可这是军队，有例行公事。第二天新一批候选人来了，他们又带到障碍场，又看着墙，又在几分钟内“看清了每个人的本性”，自信和上次一样。<strong>关于“我们预测不准”的普遍知识，对个案中的信心毫无影响。</strong></p>
+<p>Kahneman 想到了缪勒-莱尔错觉：你明知两条线等长，还是看见它们不一样长。他为这种体验造了个词：<strong>有效性错觉（illusion of validity）</strong>。这是他发现的第一个认知错觉。</p>
+<p>几十年后回看，这个故事包含了他后来的多数主题：预测是<strong>替代</strong>（用一小时人造情境里的表现，替代对军官训练和战场表现的真实预测）；完全不回归（凭弱证据就敢预测失败或杰出）；WYSIATI（对手头行为有鲜明印象，却没有办法表征“那些最终决定表现的因素”有多不确定）。</p>
+<p>最惊人的是：<strong>“我们预测不准”这条普遍规律，丝毫不影响我们对个案的自信心。</strong> 这和 Nisbett 与 Borgida 的学生一样：他们相信“多数人不会去救癫痫发作的陌生人”这个统计，但这不影响他们判断视频里某个人会不会去救。<strong>人常常不愿从一般推个别。</strong></p>
+<blockquote class=""><div class="q-line">主观信心不是对“判断正确概率”的理性评估。信心是一种感受，反映的是信息的连贯性和加工的轻松程度。谨慎对待别人说“我不确定”是有道理的；但别人说“我非常确定”，主要告诉你的是：<strong>他脑中有一个连贯的故事</strong>，不一定是这个故事为真。</div></blockquote>
+<h3 id="s-5-2">选股技能错觉</h3>
+<p>1984 年，Kahneman、Amos 和 Thaler 访问华尔街一家公司。Kahneman 问一位资深投资经理：“你卖股票时，谁在买？”对方朝窗外挥挥手，意思是：大概是个和他差不多的人。这很奇怪：一个买、一个卖，卖的人认为买家不知道什么？</p>
+<p>此后这个问题变成一个更大的谜：<strong>一个庞大的产业，似乎建立在“技能错觉”上。</strong> 每天几十亿股易手，买卖双方掌握的信息基本相同，交易 primarily 是因为看法不同。买方觉得价格太低，卖方觉得太高。谜在于：<strong>凭什么双方都认为当前价格是错的？</strong> 对多数人来说，这个信念就是错觉。</p>
+<p>标准金融理论（Malkiel《漫步华尔街》）说：价格已包含所有可得信息和最佳预测；如果所有人都认为明天会涨，今天就会买，价格今天就会涨；价格完美，就没人能靠交易稳定获利。但我们现在知道，这个理论不完全对：<strong>很多个人投资者持续亏钱</strong>，这种“成就”连扔飞镖的黑猩猩都做不到。</p>
+<p>Terry Odean（Kahneman 以前的学生）研究了 1 万个散户账户、七年、约 16.3 万笔交易。他挑出“卖出一只股票、不久又买入另一只”的操作——这种操作暴露了投资者的明确判断：我买的会比卖的好。然后比较一年内这两只股票的回报。</p>
+<p>结果很糟：<strong>平均而言，卖掉的股票比买入的涨得更好，每年高出 3.2 个百分点</strong>，还没算两笔交易的成本。这是平均数，有人做得好、有人做得差；但对大多数散户，<strong>什么都不做</strong>比执行脑中的想法更好。</p>
+<p>后续研究：《交易有害财富》发现交易越频繁收益越差；《男孩就是男孩》发现男性比女性更爱按“无用想法”行动，所以女性收益更好。交易对手通常是想利用散户错误的机构和专业投资者。散户还爱“卖出赢家、留住输家”（处置效应），但近期赢家短期往往继续强于输家，所以他们卖错了；买入时又爱追新闻热点，而专业投资者对新闻更有选择性——这就是“聪明钱”之名的部分依据。</p>
+<p>但专业人士也没好到哪去。<strong>很少有选股人能年年稳定战胜市场。</strong> 判断技能是否存在，标准是<strong>成就的持续性</strong>：如果某年的差异全来自运气，排名会乱跳，年际相关为零；有技能，排名才稳定。高尔夫、汽车销售、正畸医生、收费员，都靠这个标准确认技能。</p>
+<p>共同基金由经验丰富、勤奋的专业人士管理，但五十多年研究结论明确：<strong>对大多数基金经理，选股更像掷骰子而不是打扑克。</strong> 任何一年，至少三分之二的基金跑输大盘；更关键的是，<strong>基金业绩的年际相关极小，仅略高于零</strong>。某年成功的基金多半只是运气好。研究者普遍同意：几乎所有选股人，不管自己知不知道（很少人知道），都在玩一场运气游戏。他们的主观体验是“在高度不确定中做有根据的判断”，但在高度有效的市场里，<strong>有根据的猜测并不比瞎猜准</strong>。</p>
+<p>Kahneman 还拿到过一份罕见数据：一家为富豪提供顾问服务的公司，25 位财富顾问、连续 8 年的业绩，每年业绩决定年终奖。他算了所有年份两两之间的排名相关，共 28 个系数。他预期很弱，结果平均是 <strong>.01</strong>——等于零。这更像掷骰子比赛，不是技能比赛。</p>
+<p>公司里没人意识到这一点。顾问们觉得自己是能干的专业人士，上司也这么认为。讲座前一晚，Kahneman 和 Thaler 与决定奖金的高管吃饭，请他们猜年际相关。他们笑着说“不会很高”“业绩当然会波动”，但没人预期是零。Kahneman 告诉他们：至少在构建组合这件事上，<strong>公司在把运气当技能发奖金</strong>。这消息本该令人震惊，但没有。没有不信的迹象——他们还能怎样？数据就是他们自己的。大家平静地吃完饭。Kahneman 毫不怀疑，这些发现和含义很快被扫到地毯下面，公司照旧运转。<strong>技能错觉不只是个人毛病，它深植于行业文化。</strong> 挑战基本假设的事实——也就威胁到生计和自尊——根本不会被吸收，心智不消化它们。尤其当统计研究提供的是基率信息，而基率与个人经验冲突时，人通常会忽略。</p>
+<p>第二天，顾问们的反应同样平淡：<strong>自己在一堆复杂问题上认真判断的亲身经验，比一个抽象的统计事实有说服力得多。</strong> 一位高管送他去机场，带着一点防御说：“我为公司做得很好，这没人能拿走。”Kahneman 微笑不语，心里想：“今天上午我把它拿走了。如果你的成功主要靠运气，你该领多少功？”</p>
+<h3 id="s-5-3">什么支撑了技能与有效性错觉</h3>
+<p>认知错觉比视觉错觉更顽固。缪勒-莱尔错觉的知识不改变你看到的样子，但改变你的行为：你现在知道带鳍的线不能信，被问时会报告“有根据的信念”，而不是“仍然看到的错觉”。</p>
+<p>相比之下，军队里他们得知评估测验效度很低，<strong>理智上接受了，但情感和后续行动毫无变化</strong>。金融公司更极端：Kahneman 确信，他和 Thaler 传达的信息被立刻放进记忆的暗角，以免造成伤害。</p>
+<p>为什么业余和专业投资者都顽固地相信自己能战胜市场，既违背他们大多接受的经济理论，也违背对自己经验的冷静评估？</p>
+<p>最有力的心理原因：<strong>选股人确实在运用高级技能。</strong> 他们看经济数据和预测、读利润表和资产负债表、评估管理层、分析竞争。这都是需要长期训练的正经工作，他们也有使用这些技能的即时（且真实的）体验。<strong>不幸的是，“评估一家公司的业务前景”这项技能，不足以支撑成功的股票交易</strong>——关键问题是：这些信息是否<strong>已经反映在价格里</strong>。交易者显然缺乏回答这个关键问题的技能，却似乎不知道自己的无知。就像障碍场上的学员：<strong>交易者的主观信心是一种感受，不是一个判断。</strong> 认知放松与联想连贯，把主观信心牢牢安放在 System 1。</p>
+<p>最后，有效性错觉和技能错觉还有强大的<strong>职业文化</strong>支撑。人可以在志同道合者的共同体里，对任何荒谬命题保持不可动摇的信仰。金融圈的文化如此，大量从业者相信自己是“少数被选中的人”，就不奇怪了。</p>
+<h3 id="s-5-4">权威的错觉</h3>
+<p>“未来不可预测”这个想法，每天都被“过去如此容易解释”所侵蚀。如 Taleb 在《黑天鹅》中所说：我们构造并相信连贯的过去叙事，这让我们难以接受预测能力的限度。<strong>事后一切都说得通</strong>，金融评论员每晚都在利用这一点，为当天的事件提供令人信服的解释；而我们也压不住那个强烈的直觉：<strong>今天事后看来顺理成章的事，昨天应该是可预测的。</strong> 理解过去的错觉，滋养了对预测未来的过度自信。</p>
+<p>“历史进程”这个比喻暗示秩序和方向。游行不是散步，不是随机的。我们以为，只要抓住大规模社会运动、文化技术发展，或少数伟人的意图与能力，就能解释过去。<strong>重大历史事件由运气决定</strong>这个想法令人震惊，却明显为真。想到 20 世纪，很难不提到希特勒、斯大林、毛泽东；但在某颗卵子受精之前，成为希特勒的那个胚胎有一半概率是女性。三件事叠加，出现一个“三人都没有的 20 世纪”的概率是八分之一；而很难说，没有他们，历史会大致相同。<strong>三颗卵子的受精时机影响巨大，这让“长期发展可预测”成了笑话。</strong></p>
+<p>然而有效预测的错觉依然完好，靠预测吃饭的人——金融专家、商业与政治评论员——正利用它。电视、广播、报纸都有专家小组，评论刚发生的过去、预言未来。观众觉得得到了某种内部消息，至少是极有洞见的分析。而评论员和他们的推手，无疑真心相信自己在提供这样的信息。</p>
+<p>心理学家 Philip Tetlock 做了二十年研究（《专家的政治判断》），访谈了 284 位以“评论或提供政治经济趋势建议”为生的人，请他们估计某些事件在不太远未来的概率——戈尔巴乔夫会不会被政变推翻？美国会不会在海湾开战？下一个大新兴市场是谁？共收集 <strong>8 万多条预测</strong>。他还问：你怎么得出结论？被证明错了怎么反应？怎么评估不支持你的证据？每个案例都要求给三种结果估概率：现状延续、某样东西更多（自由、增长）、更少。</p>
+<p>结果很惨：<strong>专家的表现比“给三种结果各三分之一”还差。</strong> 也就是说，靠研究某个题目吃饭的人，预测还不如把选择平均分配的飞镖猴。即使在他们最熟悉的地区，专家也不比非专家显著更好。</p>
+<p>知道得多的人，预测只略好一点；但<strong>知识最多的人往往最不可靠</strong>——因为知识越多，技能错觉越强，人越不现实地自信。Tetlock 写道：知识带来的预测边际收益，衰减得快得令人不安；在这个学术超级专业化的时代，没有理由认为顶级期刊的作者（杰出政治学家、区域专家、经济学家）在“读懂”新局面方面，比记者或《纽约时报》的细心读者更强。</p>
+<p>越有名的预测者，预测越花哨；“受欢迎的专家”比远离聚光灯的同行更过度自信。专家还不愿认错；被迫认错时，借口很多：只是时机错了、发生了不可预见的事件、错了但理由是对的。<strong>专家终究是人</strong>：被自己的才华晃眼，讨厌犯错。Tetlock 说，专家不是被“信什么”带偏，而是被“怎么想”带偏。</p>
+<p>他借用 Isaiah Berlin 论托尔斯泰的比喻：<strong>刺猬</strong>“知道一件大事”，有一套解释世界的理论，把具体事件装进连贯框架，对不这么看的人不耐烦，对预测很自信，尤其不愿认错——对刺猬来说，失败的预测几乎总是“只是时机不对”或“非常接近”。他们观点鲜明、表达清楚，正是电视制作人喜欢的；两个立场相反的刺猬互相攻击对方的蠢主意，就是好节目。</p>
+<p><strong>狐狸</strong>则复杂得多。他们不相信“一件大事”推动历史（比如不太会接受“里根单枪匹马靠强硬结束了冷战”），而是认为现实来自许多不同主体和力量的互动，包括盲目的运气，常常产生巨大而不可预测的结果。Tetlock 研究里得分最好的是狐狸，尽管他们的表现仍然很差。但狐狸比刺猬更不容易被请去电视辩论。</p>
+<h3 id="s-5-5">不是专家的错，是世界太难</h3>
+<p>这一章的主旨不是说“预测的人老出错”——那不言自明。<strong>第一课是：预测错误不可避免，因为世界不可预测。第二课是：高主观信心不能当作准确的指标</strong>（低信心反而可能更有信息量）。</p>
+<p>短期趋势可以预测；行为和成就，可以从过去的行为和成就相当准确地预测。但不该指望从障碍场上的表现预测军官训练和战场表现——<strong>测试中的行为和真实世界的行为，都由大量情境特有的因素决定</strong>。从八个候选人里拿走一个很强硬的人，其他人的性格看起来都会变；狙击手的子弹偏几厘米，一个军官的表现就会完全不同。</p>
+<p>作者并不否认所有测验：如果一个测验能以 .20 或 .30 的效度预测重要结果，就该用它——但别指望更多。对想比市场更准的华尔街选股人，别指望什么；对做长期预测的评论员，也别指望太多，尽管他们对近期可能有有价值的洞见。<strong>“可能可预测的未来”与“不可预测的遥远未来”之间的界线，还没画出来。</strong></p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“他知道记录显示这种病的发展基本不可预测。他怎么能对这个个案这么有信心？听起来像有效性错觉。”</div><div class="q-line">“她有一个能解释她所知一切的故事，连贯性让她感觉良好。”</div><div class="q-line">“他凭什么认为自己比市场聪明？这是不是技能错觉？”</div><div class="q-line">“她是只刺猬。她有一套解释一切的理论，这给了她理解世界的错觉。”</div><div class="q-line">“问题不是这些专家有没有受过良好训练，而是他们的世界是否可预测。”</div></blockquote>
+</section>
+<section class="chapter" id="ch-22">
+<div class="chapter-head"><span class="chapter-no">第 22 章</span><h2>专家直觉：什么时候可以相信</h2></div>
+<h3 id="s-6-1">一场“没能吵起来”的合作</h3>
+<p>学术争论常以互相挖苦收场，很少真正让步。Kahneman 因此尝试另一种方式：<strong>对抗性合作</strong>——观点对立的人合写一篇论文，有时还一起做研究，必要时请第三方仲裁。</p>
+<p>他最满意的一次，是和 Gary Klein。Klein 是“自然主义决策研究”的领军人物，这一派强烈反对“启发式与偏差”路线，认为它过分关注失败、靠人造实验、不研究真实世界里做事的人，也反感用死板算法替代人的判断，Meehl 不是他们的英雄。</p>
+<p>但 Kahneman 从不认为直觉总是错的，也一直是 Klein 消防员研究的粉丝。他邀请 Klein 一起画一条线：<strong>直觉的奇迹与缺陷，边界在哪里。</strong> 他们要回答一个具体问题：<strong>一个自信的专业人士说自己有直觉时，什么时候能信？</strong></p>
+<p>七八年里，他们讨论、争吵、差点散伙、改了很多稿，最后成了朋友，发表了一篇标题就说明一切的论文：《直觉专长的条件：一次未能发生的分歧》。他们没找到真正分歧的议题——但也没有真正达成一致。</p>
+<h3 id="s-6-2">奇迹与缺陷</h3>
+<p>Gladwell 的《眨眼之间》出版时，Klein 和 Kahneman 欣慰地发现，两人对这本书的看法一致。</p>
+<p>书开头讲艺术专家看一尊“库罗斯”青年立像：几位专家一见就有强烈的生理反应——直觉那是赝品，却说不出究竟哪里让他们不安。读过这本书的人（数以百万计）都把这个故事记成“直觉的胜利”。专家们承认：<strong>自己知道那是假的，却不知道是怎么知道的</strong>——这正是直觉的定义。两人并不否认这一点。</p>
+<p>他们反对的是故事似乎暗示的另一层意思：<strong>系统地去找那条让专家不安的线索，注定徒劳。</strong> 在他们看来，这种追查恰恰是必要的；而且只要方法做得对（Klein 懂怎么做），多半会成功。</p>
+<p>Gladwell 自己也不持“直觉魔法论”。后面一章讲了一次巨大的直觉失败：美国人选了哈定当总统，他唯一的资格是<strong>长得像</strong>——方下巴、高个子，标准的强有力领袖形象。人们凭“看起来强”投了票。这是用一个更容易的问题替换了原问题：他能不能当好总统？答案是“他看起来像不像个强有力的人”。</p>
+<h3 id="s-6-3">直觉即识别</h3>
+<p>Klein 的早期经历与 Kahneman 相反：Kahneman 由自己的有效性错觉和 Meehl 的研究塑造；Klein 由对消防指挥官的观察塑造。Klein 发现，指挥官做决定时<strong>并不比较多个选项</strong>，通常只生成一个可行方案，然后在心里模拟它是否可行；不行就修改，改不了再看下一个。他把这叫<strong>识别启动决策（RPD）</strong>：第一阶段靠 System 1 的联想记忆给出方案，第二阶段靠 System 2 在心里演练。象棋也是这样。</p>
+<p>Herbert Simon 的定义被反复引用：<strong>“情境给出了线索，线索让专家接触到记忆中的信息，信息给出了答案。直觉不多不少，就是识别。”</strong></p>
+<p>消防员在房子塌之前突然想跑，并不是魔法：他听到了火异常安静，感到耳朵异常烫；这些线索他意识到了，但说不出推理过程。我们认出一进门看到的人是朋友 Peter，也说不清是怎么认出的。<strong>“知道却不知道为什么知道”，不是直觉的特权，而是心智生活的常态。</strong></p>
+<h3 id="s-6-4">技能如何习得</h3>
+<p>有些直觉学得极快。人类祖先给我们留下了“学会害怕”的便利：一次经历就足以形成长期厌恶。Kahneman 至今经过旧金山机场那个匝道还会紧张——多年前有个路怒司机一路追他、摇下车窗大骂。他记得那声音，却不知道对方为什么恨他。</p>
+<p>恐惧也可以通过语言学会。那位“第六感”消防员，肯定多次讨论、设想过分不清类型的火，并在脑中排练过线索和应对。年轻排长带兵穿过收窄的山谷会紧张，是因为他被教过这种地形利于伏击。<strong>学习不需要很多重复。</strong></p>
+<p>但“专长”通常要很久。复杂任务（高水平棋类、职业篮球、消防）的专长不是一项技能，而是<strong>大量小技能的集合</strong>。象棋大师一眼看懂复杂局面，这要多年。研究显示，达到最高水平至少需要<strong>一万小时</strong>专注练习（约六年、每天五小时）。这些时间里，棋手熟悉了成千上万种配置——一组相互威胁、相互防守的棋子。</p>
+<p>学棋可以类比学阅读：一年级孩子费力认字母、拼音节；成年好读者一眼看到整个从句，还能“认出”并读出从未见过的词。象棋里，反复出现的棋子互动模式是“字母”，一个局面是一个长单词或一句话。好读者第一次看到《Jabberwocky》的开头，也能用正确的节奏、语调读出来，还觉得有趣——这就是识别。</p>
+<h3 id="s-6-5">技能所处的环境</h3>
+<p>Klein 和 Kahneman 很快在“直觉技能是什么、怎么习得”上达成一致，但在关键问题上仍需统一：<strong>什么时候能信一个自信的专业人士？</strong></p>
+<p>他们最后发现，分歧部分来自脑中想的专家不同。Klein 常和消防指挥官、临床护士这些真有专长的人打交道；Kahneman 想得更多的是临床医生、选股人、政治学者——做无法支撑的长期预测的人。所以一个默认信任，一个默认怀疑。Klein 说，真正的专家知道自己的知识边界；Kahneman 说，有很多伪专家根本不知道自己不会（有效性错觉），而且总体而言主观信心常常太高、信息量很低。</p>
+<p>前面已把信心追溯到两种感受：<strong>认知放松</strong>与<strong>连贯</strong>。故事来得顺、没有矛盾、没有竞争版本，我们就自信。但轻松和连贯不保证为真。联想机器被设定为压制怀疑、只唤起与当前主导故事相容的观念。一个遵循 WYSIATI 的头脑，只要忽略自己不知道的，就太容易获得高信心。所以很多人对无根据的直觉高度自信，并不奇怪。</p>
+<p>他们达成一条重要原则：<strong>人们对自身直觉的信心，不是判断其有效性的可靠指南。换句话说，不要相信任何人——包括你自己——来告诉你“该多信任他的判断”。</strong></p>
+<p>那怎么评估？答案来自技能习得的两个基本条件：</p>
+<ol><li><strong>环境足够规律，可以被预测；</strong></li><li><strong>有机会通过长期练习学到这些规律。</strong></li></ol>
+<p>两条都满足，直觉就可能是熟练的。象棋是极端规律的环境；桥牌、扑克也有稳定的统计规律，能支撑技能。医生、护士、运动员、消防员面对的情境复杂，但基本有序。Klein 描述的准确直觉，来自专家 System 1 学会使用的高度有效线索——哪怕 System 2 说不出这些线索的名字。</p>
+<p>相反，<strong>选股人和做长期预测的政治学者，处在零效度的环境里</strong>。他们的失败，反映的是他们要预测的事件本身不可预测。</p>
+<p>有些环境比“不规律”更糟。Robin Hogarth 称之为<strong>“邪恶”环境</strong>：专业人士很可能从经验里学到<strong>错误的教训</strong>。他借 Lewis Thomas 的例子：20 世纪初有位医生，常能“直觉”到哪个病人要得伤寒。不幸的是，他靠<strong>舔病人的舌头</strong>来检验自己的预感，而且病人之间不洗手。病人一个接一个病倒，他于是形成了“临床无误”的自我感觉。他的预测确实准——但不是因为直觉。</p>
+<p>Meehl 研究的临床医生并不无能，失败也不是因为没天赋。他们做得差，是因为<strong>被分配了没有简单解的任务</strong>。他们的处境没有长期政治预测那么极端，但也是低效度情境，不可能高准确。我们知道这一点，因为最好的统计算法虽然比人准，<strong>本身也从来没多准</strong>。Meehl 及其后继者从未找到“确凿证据”——即临床医生完全漏掉、而算法抓到的高度有效线索。这种极端失败不太可能，因为人的学习通常很有效：<strong>只要有像样的机会，存在强预测线索，人就会找到。</strong> 统计算法在噪声环境里大幅胜出，有两个原因：它们更可能发现<strong>弱</strong>有效线索，也更可能<strong>一致地</strong>使用这些线索，从而维持一个温和的准确度。</p>
+<p>在不可预测的世界里预测不准，不该怪任何人；但<strong>相信自己能完成不可能的任务，就该怪</strong>。在不可预测的情境里声称“直觉准”，往好了说是自欺，往坏了说更糟。<strong>没有有效线索时，直觉“命中”不是运气就是撒谎。</strong> 如果这个结论让你惊讶，说明你还残留着“直觉是魔法”的信念。记住这条规则：<strong>环境没有稳定规律时，直觉不可信。</strong></p>
+<h3 id="s-6-6">反馈与练习</h3>
+<p>有些规律更容易被发现和应用。想想你怎么学会刹车：过弯时，你逐渐知道何时松油门、何时刹、刹多重。弯道各不同，但学习时的变化让你现在能对任何弯道在正确时机、用正确力度刹车。学它的条件很理想——每次过弯都有<strong>即时、明确</strong>的反馈：转得舒服是轻微奖励，转得别扭是轻微惩罚。</p>
+<p>港口引航员面对的情境同样规律，但技能更难靠纯经验习得，因为<strong>行动与可见结果之间延迟很长</strong>。专业人士能否发展出直觉专长，关键在反馈的质量与速度，以及是否有足够的练习机会。</p>
+<p><strong>专长不是一项技能，而是一组技能</strong>；同一个专业人士，可能在某些任务上是专家，在另一些上仍是新手。棋手成为专家时“什么都见过”（或几乎），但象棋在这方面是例外。外科医生可能某几种手术很熟练，另几种不是。任何职业的任务里，总有些部分更容易学。</p>
+<p>心理治疗师有很多机会观察病人对自己话的即时反应，这种反馈让他们练出“找到能平息愤怒、建立信心、集中注意的词语和语气”的直觉。但他们<strong>没有机会</strong>知道哪种总体治疗取向最适合哪类病人：病人长期结果的反馈稀少、延迟，通常根本不存在，而且太模糊，无法支撑从经验中学习。</p>
+<p>医学里，麻醉医生反馈好——作用很快显现；放射科医生得到的反馈很少，不知道自己诊断对不对、漏了什么。所以麻醉医生更可能练出有用的直觉。<strong>如果麻醉医生在手术室里说“我觉得哪里不对”，所有人都该准备应急。</strong></p>
+<p>这里又出现同一个问题：<strong>专家可能不知道自己的专长边界。</strong> 有经验的心理治疗师知道自己擅长读懂病人此刻在想什么、下一句要说什么；她很容易顺口认为，自己也能预测病人明年会怎样——但这个结论并不同样成立。<strong>短期预判和长期预测是两种任务</strong>，她有机会练一种，没机会练另一种。金融专家可能在行业的许多方面有技能，但不包括选股；中东问题专家知道很多，但不知道未来。临床心理学家、选股人、评论员，在某些任务上确实有直觉技能，但<strong>没学会分辨哪些情境和任务会让直觉背叛自己</strong>。这种“未被认出的专长边界”，正是专家常常过度自信的原因。</p>
+<h3 id="s-6-7">如何评估有效性</h3>
+<p>合作到最后，两人给出了一个一般答案：<strong>多数情况下，可以区分“可能有效的直觉”和“可能虚假的直觉”。</strong> 就像判断艺术品真伪，<strong>看来源比看作品更可靠</strong>。如果环境足够规律，判断者又有机会学到规律，联想机器就会认出情境，快速给出准确的预测和决定——这时可以信。</p>
+<p>不幸的是，联想记忆也会生成主观上极具说服力、实际上是错的直觉。看过一个有天赋的孩子下棋的人都明白：技能不是一下子完美的，在接近完美之前，有些错误是<strong>带着极大自信</strong>犯下的。评估专家直觉时，永远要问：<strong>即使环境规律，他是否有足够机会学到那些线索？</strong></p>
+<p>在规律性较低（低效度）的环境里，起作用的是判断的启发式。System 1 常用<strong>替代</strong>快速回答难题，在本来没有连贯性的地方造出连贯。被回答的不是被问的问题，但答案来得快、看起来够合理，容易通过 System 2 宽松的审查。比如你想预测一家公司的商业前景，以为自己判断的就是这个，实际主导你评价的是<strong>你对现任管理层精力与能力的印象</strong>。因为替代自动发生，你常常不知道你（System 2）批准并采纳的判断来自哪里。如果它是唯一浮现的答案，它在主观上可能与“专家式的有效判断”无法区分。<strong>这就是为什么主观信心不是准确度的好指标：回答错误问题的判断，也可以带着高度自信做出。</strong></p>
+<p>作者最后坦白：这个答案事后看一直很明显——他们一开始就知道消防指挥官、儿科护士会站在“有效直觉”那边，Meehl 研究的专科、选股人、评论员会站在另一边。但真要走到这一步，花了几年、无数次讨论、无数稿和几百封邮件，还几次差点放弃。<strong>项目结局不错时，结论总显得一直都很显然。</strong></p>
+<p>至于两人的分歧，最后发现更多是态度、情绪和品味，而不是智识。Klein 听到“偏差”这个词还会皱眉，仍然喜欢“算法或正式程序做出明显荒谬决定”的故事；Kahneman 则把算法的偶尔失败当作改进机会，并且比 Klein 更乐于看到“在零效度情境里自称有直觉的傲慢专家”出丑。但长期看，<strong>能找到这么多智识共识，比残留的情绪差异重要得多</strong>。</p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“她在这项具体任务上有多少专长？练过多少次？”</div><div class="q-line">“他真觉得创业环境规律到足以支撑一个违背基率的直觉吗？”</div><div class="q-line">“她对决定很有信心，但主观信心是判断准确度的很差指标。”</div><div class="q-line">“他真有机会学吗？他得到的反馈有多快、多清楚？”</div></blockquote>
+</section>
+<section class="chapter" id="ch-23">
+<div class="chapter-head"><span class="chapter-no">第 23 章</span><h2>外部视角</h2></div>
+<h3 id="s-7-1">一个持续八年的项目</h3>
+<p>与 Amos 合作几年后，Kahneman 说服以色列教育部，需要一门在高中教判断与决策的课程。他组了一个团队：几位有经验的老师、他的几个心理学学生，以及希伯来大学教育学院院长 Seymour Fox——课程开发专家。</p>
+<p>每周五下午开会，开了一年，他们写出了详细大纲、两章样章，还在课堂上试讲了几次。大家都觉得进展不错。</p>
+<p>有一天讨论“如何估计不确定量”，Kahneman 提议做个练习：每个人写下“我们要多久才能把教材定稿交给教育部”。他遵循的正是他们准备写进课程的原则：<strong>向一群人收集信息，正确做法不是先公开讨论，而是先匿名收集每个人的判断</strong>——这比公开讨论更能利用群体知识。收上来一看，估计集中在两年左右，最短一年半，最长两年半。</p>
+<p>他又想到一招，转向 Seymour：能不能想到其他<strong>从零开始开发课程</strong>的团队？当时正值“新数学”之类教学改革，Seymour 说能想到不少。问他是否了解这些团队的详细历史，他说熟悉几个。Kahneman 请他回想：<strong>那些团队在进展到和我们差不多的时候，从那一刻起，花了多久完成教材？</strong></p>
+<p>Seymour 沉默了。开口时，他似乎因为自己的答案而脸红：“我以前从没意识到——事实上，和我们处在可比阶段的团队，<strong>并不是都完成了任务</strong>。相当一部分最后没做完。”</p>
+<p>这很让人不安：他们从没想过自己会失败。Kahneman 压着焦虑问：这个比例大概多少？“大约 40%。”屋里气氛沉下来。下一个问题很明显：“那些完成的，花了多久？”“我想不出有哪个团队少于七年，”他说，“也没有超过十年的。”</p>
+<p>Kahneman 抓住最后一根稻草：“把我们的能力和资源和其他团队比，我们怎么样？排在哪里？”这次 Seymour 没犹豫：“<strong>低于平均</strong>，但低得不多。”</p>
+<p>所有人都很意外——包括 Seymour 本人，他先前的估计完全落在团队的乐观共识里。<strong>在他被追问之前，他关于其他团队历史的知识，和他对我们未来的预测，在脑中毫无连接。</strong></p>
+<p>听到 Seymour 的话时，他们的心理状态很难用“我们知道”来描述。所有人当然都“知道”：至少七年、40% 失败概率，比几分钟前写在纸条上的数字更可信。但他们<strong>不承认自己知道</strong>。新的预测仍显得不真实，因为他们无法想象，一个看起来如此可控的项目怎么会拖那么久。没有水晶球能告诉他们未来那些离奇的事件序列。他们能看到的只是一个合理的计划，应该两年出一本书；与之冲突的是统计：别的团队失败了，或花了荒谬地长的时间。他们听到的是<strong>基率信息</strong>，本该从中推出一个因果故事：如果这么多团队失败、成功的又花那么久，写教材一定比我们想的难得多。但这个推论与他们“进展良好”的直接经验冲突。<strong>统计被当作基率通常的待遇处理：注意到了，随即放到一边。</strong></p>
+<p>他们那天就该退出。没人愿意为一个 40% 失败率的项目再投入六年。虽然一定感觉到了“继续不合理”，但这个警告没有提供<strong>立刻</strong>退出的有力理由。几分钟无精打采的讨论后，他们收拾心情，像什么都没发生一样继续。书最终在<strong>八年</strong>后完成。那时 Kahneman 已不在以色列，也早已退出团队；教材交付时，教育部最初的热情已经消退，<strong>从未被使用</strong>。</p>
+<p>这件尴尬的事，是他职业生涯里最有教益的经验之一。他从中得到三个教训：</p>
+<ol><li>他撞上了两种截然不同的预测方式，后来与 Amos 称之为<strong>内部视角</strong>与<strong>外部视角</strong>；</li><li>最初“两年完成”的估计，是<strong>规划谬误</strong>——更接近最佳情景，而不是现实评估；</li><li>他更晚才接受的第三课：<strong>不理性的坚持</strong>——那天不肯放弃项目，是“宁可放弃理性，也不放弃事业”。</li></ol>
+<h3 id="s-7-2">我们为什么被内部视角吸引</h3>
+<p>那个周五，课程专家对同一个问题做了两次判断，答案截然不同。</p>
+<p><strong>内部视角</strong>是所有人（包括 Seymour）自发采用的：聚焦自己的具体处境，从自己的经验里找证据。他们有一个粗略计划：知道要写几章，知道已写的两章花了多久；谨慎的人再加几个月误差。<strong>外推是错的。</strong> 他们根据眼前信息预测（WYSIATI），但先写的章节可能更容易，当时的投入程度可能也最高。主要问题是没给 Rumsfeld 所说的“<strong>未知的未知</strong>”留位置。那天根本无法预见后来一连串事件：离婚、生病、与官僚机构的协调危机……这些不仅拖慢写章节，还会造成长时间毫无进展。其他团队当然也一样：成员也无法想象那些让他们花七年、或最终失败的事件。<strong>像我们一样，他们也不知道自己面对的是什么赔率。</strong> 任何计划失败的方式都很多；多数太不可能而无法预见，但“<strong>某件事</strong>会出错”的概率，在大项目里很高。</p>
+<p>Kahneman 的第二个问题，把 Seymour 的注意力从“我们”转向“一类相似案例”。他估计了这个<strong>参照类</strong>的成功基率：40% 失败，七到十年完成。这个非正式调查当然达不到科学证据标准，但它提供了<strong>基准预测</strong>的合理基础——<strong>只知道案例属于哪一类时所做的预测</strong>。基准预测应当成为后续调整的锚。比如只知道一位女士住在纽约，你最好的猜测是纽约女性平均身高；再告诉你她儿子是校篮球队首发中锋，你就往合适方向调整。Seymour 的比较说明，他们的结果预测<strong>略差于</strong>基准，而基准已经很不妙。</p>
+<p>那次外部视角预测准得惊人，但作者说这是<strong>侥幸</strong>，不能当作外部视角有效的证据。支持外部视角的理由应当是一般性的：<strong>如果参照类选得合适，外部视角能告诉你“大致在哪个球场”，并可能像这次一样表明，内部视角的预测连边都没沾上。</strong></p>
+<p>对心理学家来说，Seymour 两次判断的落差很惊人：他脑子里有估计参照类统计所需的全部知识，却在做最初估计时<strong>完全没用</strong>。他的内部视角预测不是从基准调整来的——基准根本没被想起来。就像 Tom W 实验的被试：知道相关基率，却没想到要用。</p>
+<p>其他人没有外部视角的知识，也做不出合理基准。但值得注意的是：<strong>我们并不觉得需要“其他团队”的信息来做预测。</strong> Kahneman 提出外部视角时，所有人都很意外，包括他自己。这是常见模式：<strong>掌握个案信息的人，很少觉得需要知道个案所属类别的统计。</strong></p>
+<p>后来外部视角摆在面前，他们集体忽略了它。这和“教心理学多半是浪费时间”的实验一样：Nisbett 和 Borgida 的学生对一个个案（一次简短平淡的访谈）做预测时，完全忽略了刚学到的总体结果。<strong>当“苍白的”统计信息与个人对个案 impression 冲突时，它照例被丢弃。在与内部视角的竞争中，外部视角毫无胜算。</strong></p>
+<p>偏好内部视角有时还带道德色彩。Kahneman 问一位当律师的亲戚：“这类案子里，被告胜诉的概率是多少？”对方尖锐地回答：“<strong>每个案子都是独特的</strong>”，表情明显觉得这个问题不恰当、太肤浅。对“个案独特性”的自豪强调在医学里也常见，尽管循证医学正朝相反方向走。医患对话里，医学统计和基准预测出现得越来越多；但医学界对外部视角仍存矛盾，表现为担心“由统计和清单指导的流程”太没有人情味。</p>
+<h3 id="s-7-3">规划谬误</h3>
+<p>把外部视角的预测和最终结果放在一起看，那个周五的估计近乎妄想。这不奇怪：<strong>对项目结果的过度乐观预测，到处都是。</strong> Amos 和 Kahneman 造了“规划谬误”这个词，描述这样的计划与预测：</p>
+<ul><li><strong>不现实地接近最佳情景</strong>；</li><li><strong>本可以通过参考同类案例的统计来改进</strong>。</li></ul>
+<p>例子数不胜数：</p>
+<ul><li>1997 年 7 月，爱丁堡拟建的新苏格兰议会大楼估计造价至多 4000 万英镑；1999 年 6 月预算 1.09 亿；2000 年 4 月立法者设 1.95 亿“成本上限”；2001 年 11 月要求估算“最终成本”，定为 2.41 亿；2002 年两次上调，年底 2.946 亿；2003 年又三次上调，6 月达 3.758 亿；2004 年最终建成，实际约 <strong>4.31 亿</strong>。</li><li>2005 年一项研究考察 1969—1998 年全球铁路项目：<strong>90% 以上高估了客流</strong>；尽管客流不足被广泛报道，三十年间预测没有改善——平均高估客流 <strong>106%</strong>，平均成本超支 <strong>45%</strong>。证据越多，专家并没有更依赖证据。</li><li>2002 年一项调查：美国装修厨房的房主平均预期花 18,658 美元，实际平均花 <strong>38,769 美元</strong>。</li></ul>
+<p>超支不全是乐观造成的。厨房装修承包商和武器系统承包商都乐于承认（只是不对客户说）：<strong>利润主要来自原计划之外的增项</strong>。这类预测失败，反映的是客户无法想象自己的愿望会不断升级；他们最终付的钱，远多于“做现实计划并坚持”的情况。</p>
+<p>初始预算的错误也不总是无辜的。做不现实计划的人，常是为了让计划被批准——上司或客户——而且他们知道：项目很少仅仅因为超支或延期就被放弃。这种情况下，<strong>避免规划谬误的最大责任在批准计划的决策者</strong>；如果他们没有意识到需要外部视角，就是在犯规划谬误。</p>
+<h3 id="s-7-4">缓解规划谬误</h3>
+<p>诊断和解药自那个周五以来没变，实施却走了很远。丹麦规划专家 Bent Flyvbjerg（现于牛津）有一句有力的总结：<strong>普遍低估或忽略分布信息，也许是预测误差的主要来源；规划者应尽一切努力，把预测问题框成便于利用所有可得分布信息的样子。</strong> 这可以算作“如何提高预测准确度”最重要的一条建议。利用同类项目的分布信息，就叫<strong>外部视角</strong>，它是规划谬误的解药。</p>
+<p>这套疗法现在有技术名称：<strong>参考类预测</strong>。Flyvbjerg 在多个国家的交通项目上应用它。做法是用一个大数据库，提供全球数百个项目的计划与结果，据此给出成本、工期超支和项目表现不佳的统计信息。</p>
+<p>方法分三步：</p>
+<ol><li><strong>识别合适的参照类</strong>（厨房装修、大型铁路项目等）；</li><li><strong>取得该参照类的统计</strong>（每英里铁路造价，或支出超出预算的百分比），据此生成基准预测；</li><li><strong>用个案的具体信息调整基准</strong>——如果有特别理由相信这个项目的乐观偏差比同类更强或更弱。</li></ol>
+<p>Flyvbjerg 的分析是给审批公共项目的当局用的：在最终批准前，决策者需要现实的成本收益评估。他们可能还想估算应对超支的预算储备——尽管这种预防常变成自我实现的预言。一位官员对他说：<strong>“预算储备对承包商，就像红肉对狮子，他们会把它吃光。”</strong></p>
+<p>组织还要控制另一件事：竞争资源的高管倾向于提交过度乐观的计划。<strong>管理良好的组织，会奖励计划者精确执行，惩罚他们没有预见困难，也惩罚他们没有为“无法预见的困难”（未知的未知）留余地。</strong></p>
+<h3 id="s-7-5">决策与错误</h3>
+<p>那个周五已过去三十多年。Kahneman 常想起它，每年在讲座里提几次；有朋友听腻了，他却不断从中得出新教训。与 Amos 首次报告规划谬误约十五年后，他和 Dan Lovallo 回到这个题目，勾画了一个决策理论：<strong>乐观偏差是冒险的重要来源。</strong></p>
+<p>标准经济学模型说，人冒险是因为赔率有利——接受一定的失败概率，是因为成功概率足够高。他们提出另一种看法：预测风险项目结果时，高管太容易落入规划谬误；被它抓住时，他们基于<strong>妄想式乐观</strong>而不是对收益、损失、概率的理性加权来做决定。他们高估收益、低估成本，编织成功情景，忽视出错和算错的可能。结果，他们推进的项目往往不能按期、按预算完成，达不到预期回报，甚至根本完不成。</p>
+<p>在这个看法里，人常常（但不总是）承担风险项目，是因为<strong>对自己面对的赔率过度乐观</strong>。这大概能帮助解释：人为什么打官司、为什么开战、为什么开小公司。</p>
+<h3 id="s-7-6">一次失败的测试</h3>
+<p>很多年里，Kahneman 以为这个课程故事的主旨是“Seymour 的教训”：他对项目未来的最佳判断，没有被他对同类项目的知识所影响。在这个叙述里，Kahneman 扮演聪明的提问者和敏锐的心理学家。</p>
+<p>他最近才意识到：<strong>自己其实扮演了头号笨蛋和无能的领导。</strong></p>
+<p>项目是他发起的，因此他有责任确保它说得通、确保重大问题被认真讨论——他没通过这个测试。问题已经不是规划谬误：听到 Seymour 的统计摘要，他就被治好了。如果被追问，他会说早先的估计乐观得荒谬；再追问，他会承认项目建立在错误前提上，至少该认真考虑“宣布失败、回家”。<strong>但没人追问，也没有讨论</strong>；大家默契地继续，没有对“还要多久”做明确预测。这很容易，因为他们一开始就没做过这种预测。如果开始时有一个合理的基准预测，他们根本不会开始；但已经投入很多——这是<strong>沉没成本谬误</strong>。那时放弃会让人难堪，尤其对他；而且似乎没有立即理由。<strong>危机中改变方向容易，但这不是危机，只是一些关于陌生人的新事实。</strong> 外部视角比“自己项目里的坏消息”容易忽略得多。他用一个词形容当时的状态：<strong>惰性</strong>——不愿去想已经发生的事。于是他们继续。在他留在团队的剩余时间里，再没有做过理性规划——对一个以“教理性”为使命的团队，这是特别令人不安的疏漏。</p>
+<p>他希望自己今天更明智，也养成了寻找外部视角的习惯。<strong>但那永远不会是自然而然的事。</strong></p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“他在用内部视角。他该忘掉自己的个案，去看看别的案子发生了什么。”</div><div class="q-line">“她是规划谬误的受害者。她假设了最佳情景，但计划失败的方式太多，她不可能全部预见。”</div><div class="q-line">“假设你对这个案子一无所知，只知道它是病人起诉外科医生的医疗事故案。你的基准预测是什么？这类案子有多少胜诉？多少和解？金额多少？我们讨论的这件，比同类更强还是更弱？”</div><div class="q-line">“我们在追加投资，因为不想承认失败。这是沉没成本谬误。”</div></blockquote>
+</section>
+<section class="chapter" id="ch-24">
+<div class="chapter-head"><span class="chapter-no">第 24 章</span><h2>资本主义的引擎</h2></div>
+<h3 id="s-8-1">乐观的祝福与风险</h3>
+<p>规划谬误只是普遍乐观偏差的一种表现。多数人把世界看得比实际更友善，把自己的品质看得比实际更好，把目标看得比实际更可达；我们还高估自己预测未来的能力。<strong>就决策后果而言，乐观偏差可能是最重要的认知偏差。</strong> 它既是祝福也是风险——如果你天性乐观，你该既高兴又警惕。</p>
+<p>乐观很大程度是遗传的，是幸福感倾向的一部分。如果只能给孩子许一个愿，认真考虑给他乐观。乐观者通常开朗、受欢迎，能从失败中恢复，临床抑郁概率低，免疫系统更强，更注意健康，自我感觉更健康，实际也更长寿。一项研究里，那些把预期寿命夸到超过精算预测的人，工作更久，对未来的收入更乐观，离婚后更可能再婚（“希望战胜经验”的经典），也更爱押注个股。当然，这些好处只属于<strong>轻度</strong>偏差、还能“强调积极面而不脱离现实”的人。</p>
+<p>乐观者在塑造我们生活方面占比过高。他们的决定有影响；他们是发明家、创业者、政治与军事领袖，不是普通人。他们靠寻求挑战、承担风险走到那里；他们有能力，也很幸运——几乎肯定比他们承认的更幸运。对小企业主的调查发现，创业者对生活的总体看法比中层管理者更乐观。成功的经验确认了他们对自身判断和控制力的信念，别人的钦佩又加强了自信。由此可以提出一个假设：<strong>对他人生活影响最大的人，往往乐观、过度自信，并且承担了超出自己意识的风险。</strong></p>
+<p>证据表明，只要个人或机构自愿承担重大风险，乐观偏差就在起作用，有时是主导作用。<strong>冒险者多半低估自己面对的赔率，也没有花足够力气去弄清赔率。</strong> 因为误读风险，乐观的创业者常真以为自己谨慎。他们的信心支撑积极情绪，帮他们从别人那里拿到资源、鼓舞员工、提高胜算。需要行动时，适度妄想的乐观可能是好事。</p>
+<h3 id="s-8-2">创业者的错觉</h3>
+<p>美国小企业存活五年的概率约为 <strong>35%</strong>。但开店的人不觉得统计适用于自己。一项调查里，创业者对“像你这样的生意”成功概率的平均估计是 <strong>60%</strong>，几乎是真实值的两倍；评价<strong>自己</strong>的生意时更离谱：<strong>81%</strong> 的人把自己的成功概率定在 7/10 以上，<strong>33%</strong> 说失败概率为零。</p>
+<p>方向不奇怪：你不会指望刚开意大利餐馆的人低估自己的前景。但你得问：如果她认真去了解赔率（60% 的新餐馆三年内倒闭），还会投钱投时间吗？<strong>“采用外部视角”这个念头，大概根本没出现。</strong></p>
+<p>乐观气质的好处是遇挫坚持；但坚持可能代价高昂。Thomas Åstebro 的研究很说明问题：加拿大“发明者援助计划”收费给发明做客观商业评估，按 37 项标准打分，D 和 E 预测失败——70% 以上的发明得到这个评级；预测相当准：411 个最低评级项目里只有 5 个商业化，没有一个成功。约一半发明者收到“明确预示失败”的评级后放弃；但 <strong>47% 继续开发</strong>，平均把初始损失翻了一倍才放弃。这种“收到劝退仍坚持”的行为，在乐观人格得分高的人里更常见——而发明者总体就比一般人更乐观。总体上，私人发明的回报很低，低于私募股权和高风险证券；更一般地说，同样的资历，<strong>把技能卖给雇主，平均回报高于自己创业</strong>。证据表明：乐观普遍、顽固、代价高昂。</p>
+<p>心理学家还确认：多数人真心相信自己在多数好品质上优于多数人，并愿意为此下小注。在市场里，这种信念后果严重。大公司领导常因“我能比现 owner 更好地管理这家公司”而做昂贵并购；股市通常下调收购方价值，因为整合失败多于成功。这被解释为“<strong>狂妄假设</strong>”：收购方高管只是没自己以为的那么能干。</p>
+<p>Malmendier 和 Tate 用 CEO 持股量识别“乐观 CEO”：高度乐观的领导者承担过多风险，借债而不发股，更可能“为目标公司多付钱、做毁价值的并购”。如果 CEO 按他们的标准过度乐观，收购方股票在并购中跌得更多。股市显然能识别过度自信的 CEO。这既洗清了一个指控，也定了另一个罪：<strong>这些领导不是“拿别人的钱赌博”，他们自己押得越多，冒的险越大。</strong> 商业媒体把他们捧成明星，会加重损害：获奖 CEO 的公司随后跑输，CEO 薪酬却上涨，花更多时间写书、当外部董事，也更可能做盈余管理。</p>
+<p>Kahneman 讲了一对开旅馆的年轻夫妇：他们用积蓄买下森林路边一家冷清旅馆，毫不自嘲地告诉客人，买得便宜是“因为前面六七个主人都没经营下去”；他们还打算贷款加盖餐厅。<strong>他们不觉得需要解释，凭什么自己能在六七个失败者之后成功。</strong> 从旅馆老板到明星 CEO，一条共同的线索是胆量与乐观。</p>
+<p>小企业主的乐观冒险，确实给资本主义经济带来活力，即使多数冒险者失望。但伦敦经济学院的 Marta Coelho 指出一个政策难题：当小企业主请求政府支持那些<strong>最可能惨淡收场</strong>的决定时，政府该怎么办？该给几年后大概会破产的准创业者贷款吗？行为经济学家对“帮助人提高储蓄率”的自由家长主义很自在；但“政府该不该、如何支持小企业”，没有同样令人满意的答案。</p>
+<h3 id="s-8-3">竞争忽视</h3>
+<p>用“一厢情愿”解释创业乐观很诱人，但情绪只是一部分。认知偏差作用很大，尤其是 WYSIATI：</p>
+<ul><li>我们盯着目标、锚在计划上，忽略相关基率——暴露于规划谬误；</li><li>我们盯着自己想做什么、能做什么，忽略别人的计划与技能；</li><li>解释过去和预测未来时，我们盯着技能的作用，忽略运气——容易产生<strong>控制错觉</strong>；</li><li>我们盯着自己知道的，忽略自己不知道的——于是过度自信。</li></ul>
+<p>“90% 的司机认为自己驾驶高于平均”是著名发现，常被当作“高于平均效应”的例子。但近年解释变了：从“自我拔高”变成“认知偏差”。看两个问题：</p>
+<blockquote class=""><div class="q-line">你是个好司机吗？</div><div class="q-line">你的驾驶水平高于平均吗？</div></blockquote>
+<p>第一个容易，答案来得快，多数人说“是”。第二个难得多，多数人几乎无法认真正确回答，因为要评估“平均司机”的水平。到这里你不会意外：人遇到难题，会回答一个更容易的。<strong>他们拿自己跟“平均”比，却从没想过平均是什么。</strong> 认知解释的证据是：问一项你觉得困难的任务（比如“你擅长和陌生人搭话吗”），人们反而乐于给自己打“低于平均”。结论：<strong>人倾向于对自己做得还不错的活动，过度乐观地评价相对位置。</strong></p>
+<p>Kahneman 问过创业公司创始人和参与者：“你们的结果，多大程度取决于你在公司里做什么？”这问题显然容易，答案来得快；在他的小样本里，从没低于 <strong>80%</strong>。即使不确定能否成功，这些大胆的人也认为命运几乎完全在自己手里。他们肯定错了：创业结果既取决于自己的努力，也取决于竞争对手的成就和市场变化。但 WYSIATI 起作用：创业者自然聚焦自己最了解的——计划和行动、最直接的威胁与机会（比如融资）。他们对竞争者了解较少，于是很容易想象一个“竞争只占很小部分”的未来。</p>
+<p>Camerer 和 Lovallo 造了“<strong>竞争忽视</strong>”这个词。迪士尼影业时任主席被问“为什么这么多大制作挤在同一天（阵亡将士纪念日、独立日）上映”，回答：</p>
+<blockquote class=""><div class="q-line">狂妄。狂妄。你只想自己的生意，觉得“我有好的故事部门、好的营销部门，我们出去干”。你不想别人也这么想。一年某个周末上五部片子，观众肯定不够分。</div></blockquote>
+<p>这个坦率回答说的是狂妄，却没有傲慢、没有“我比对手强”的优越感——<strong>竞争根本不在决策里</strong>。需要回答的问题是：“考虑别人会怎么做，有多少人看我们的电影？”高管们考虑的是更简单、也最容易获得答案的问题：“我们有没有好片子和好团队去营销？”WYSIATI 和替代，同时产生竞争忽视和高于平均效应。竞争忽视的后果是<strong>过度进入</strong>：进入者多于市场能有利可图地容纳的数量，平均结果是亏损。对典型进入者，结果令人失望；但对整体经济可能是好事。Dosi 和 Lovallo 把“自己失败、却向更有能力的竞争者发出新市场信号”的创业公司叫“<strong>乐观的殉道者</strong>”——对经济好，对投资者不好。</p>
+<h3 id="s-8-4">过度自信</h3>
+<p>杜克大学几位教授多年调查大公司 CFO，请他们估计标普指数未来一年的回报，收集了 <strong>11,600</strong> 条预测。结论直接：<strong>大公司 CFO 对股市短期未来毫无头绪</strong>；估计与真实值的相关略低于零——他们说会跌时，反而略更可能涨。这不奇怪；真正坏的消息是，<strong>CFO 们似乎不知道自己的预测毫无价值。</strong></p>
+<p>除最佳猜测，他们还给了两个值：90% 确信“太高”和 90% 确信“太低”。两者之间叫“80% 置信区间”，落在区间外的结果叫“意外”。一个人多次设定区间，应预期约 20% 是意外。实际是 <strong>67%</strong>，超过预期三倍多——说明 CFO 对自己预测市场的能力<strong>严重过度自信</strong>。过度自信是 WYSIATI 的另一种表现：估计数量时，我们依赖想得起来的信息，编一个让估计说得通的故事；为“没想到的信息”（也许从不知道）留余地，是不可能的。</p>
+<p>作者算出了能把意外率降到 20% 的区间：CFO 们应该年年说——“标普明年回报有 80% 概率在 <strong>−10% 到 +30%</strong> 之间”。<strong>真实反映他们知识（更准确说，无知）的区间，比他们实际给出的宽四倍多。</strong></p>
+<p>社会心理学在这里登场：一个诚实的 CFO 给出的答案，显然<strong>荒谬得可笑</strong>。谁要告诉同事“标普回报很可能在 −10% 到 +30% 之间”，会被笑出房间。宽区间等于承认无知，而这对一个“拿钱就是因为懂金融”的人来说，社会不可接受。即使知道得少，承认也会受罚。杜鲁门要“独臂经济学家”，就是受够了“另一方面……”。</p>
+<p>组织听信过度自信的专家，代价高昂。CFO 研究显示：对标普最自信、最乐观的人，对自己公司前景也最过度自信、最乐观，随后承担更多风险。如 Taleb 所说，低估环境的不确定性，必然让经济主体承担本该避免的风险。然而<strong>乐观在社会和市场里被高度奖励</strong>：人和公司奖励“提供危险误导信息的人”，多于奖励说真话的人。大衰退的一个教训是：有些时期，专家之间、组织之间的竞争，制造出强大的力量，<strong>奖励对风险和不确定性的集体失明</strong>。</p>
+<p>奖励过度自信的社会压力不限于金融。其他专业人士也得面对：<strong>一个配得上“专家”之名的人，被期待表现出高度自信。</strong> Tetlock 发现，最过度自信的专家最容易被请上新闻节目炫耀。医学里也普遍：一项研究比较 ICU 死亡病人的尸检结果与生前诊断，同时记录医生自报的信心——“生前<strong>完全确定</strong>诊断的临床医生，错了 40%。”这里，专家的过度自信同样被客户鼓励：“一般来说，表现得不确定会被视为软弱和脆弱；信心比不确定更受重视，向病人披露不确定性会受谴责。”承认自己无知的专家，可能被更自信的竞争者取代，因为后者更会赢得信任。<strong>对不确定性的无偏评估是理性的基石，但它不是人和组织想要的。</strong> 危险情境下，极端的不确定性让人瘫痪；赌注大时，承认“我只是在猜”尤其不可接受。<strong>按假装知道的东西行动，常常是首选方案。</strong></p>
+<p>情绪、认知、社会三种因素合在一起，是一杯烈酒，有时让人承担“知道赔率就不会承担”的风险。没有证据表明经济领域的冒险者对高风险有异常胃口；<strong>他们只是比怯懦的人更少意识到风险。</strong> Lovallo 和 Kahneman 造了一个说法形容这种冒险的背景：<strong>“大胆的预测，胆怯的决策”。</strong></p>
+<p>高乐观对决策的影响至多是喜忧参半，但对<strong>执行</strong>的贡献是正面的。乐观的主要好处是遇挫时的韧性。积极心理学创始人 Seligman 说，“乐观的解释风格”通过维护自我形象来增强韧性：本质上，<strong>把成功归给自己，把失败归给外部</strong>。这种风格可以教，至少在一定程度上；Seligman 记录了它在高失败率职业里的训练效果，比如保险冷电话销售（互联网之前的常见行当）。刚被主妇摔了门，想“她是个讨厌的女人”显然好过想“我是个无能的销售”。Kahneman 一直认为科研也需要某种乐观：他还没见过一个成功科学家，不具备<strong>夸大自己工作重要性</strong>的能力；而缺乏这种“妄想式意义感”的人，会在反复的小失败和罕见成功面前枯萎——那是多数研究者的命运。</p>
+<h3 id="s-8-5">事前验尸：一个部分解药</h3>
+<p>过度自信的乐观能靠训练克服吗？作者不乐观。很多人尝试训练人给出反映判断不精确性的置信区间，只有少数“温和成功”的报告。常被引用的例子是壳牌的地质学家：用大量结果已知的历史案例训练后，对可能钻探地点的评估变得不那么过度自信。另一些情境里，鼓励判断者考虑竞争性假设，能减轻（但不能消除）过度自信。但<strong>过度自信是 System 1 特征的直接后果，可以被驯服，不能被消灭</strong>。主要障碍是：主观信心由故事的连贯性决定，不由支持它的信息质量与数量决定。</p>
+<p><strong>组织可能比个人更能驯服乐观。</strong> 最好的主意来自 Gary Klein——那位通常为直觉决策辩护、敌视算法的“对抗性合作者”。他称之为<strong>事前验尸（premortem）</strong>：组织即将做出重要决定、但尚未正式承诺时，召集了解该决定的人开个短会。开场白是：“<strong>想象一年后，我们按现有计划执行了，结果是场灾难。请用 5 到 10 分钟，写一段这场灾难的简史。</strong>”</p>
+<p>这个想法通常立刻激起热情。Kahneman 在达沃斯随口讲完，身后有人嘀咕：“光为这个来达沃斯就值了。”后来他发现说话者是一家大跨国公司的 CEO。</p>
+<p>事前验尸有两个好处：<strong>它打破“决定已定”后的群体思维；它把有知识者的想象力引到一个急需的方向。</strong> 团队向决定收敛时（尤其领导露了底牌），公开的怀疑会被逐渐压制，最后被当成“对团队和领导不忠”的证据。怀疑被压制，加上只有支持者发声，就制造群体过度自信。<strong>事前验尸最大的价值，是让怀疑合法化</strong>；它还促使连支持者都去找自己此前没想到的威胁。它不是万灵药，不能完全防住难看的意外，但能减少“受 WYSIATI 和不加批判的乐观影响”的计划所造成的损失。</p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“他们有控制错觉。他们严重低估了障碍。”</div><div class="q-line">“他们像是得了急性竞争忽视。”</div><div class="q-line">“这是过度自信。他们似乎相信自己知道的比实际知道的多。”</div><div class="q-line">“我们该做一次事前验尸。也许有人能提出一个我们忽略的威胁。”</div></blockquote>
+</section>
+<section class="chapter" id="ch-34">
+<div class="chapter-head"><span class="chapter-no">第 34 章</span><h2>框架与现实</h2></div>
+<h3 id="s-9-1">两句话，两个世界</h3>
+<p>2006 年世界杯决赛，意大利对法国。下面两句话描述同一结果：“意大利赢了。”“法国输了。”它们意思一样吗？取决于你说的是哪种“意义”。</p>
+<p>对逻辑推理而言，两句可以互换，真值条件相同。这是 <strong>Econ</strong> 的理解：信念和偏好受现实约束，选择对象是世界状态，不受描述它的词语影响。</p>
+<p>但还有另一种“意义”：你理解这句话时，联想机器里发生了什么。两句唤起完全不同的联想。“意大利赢了”想到意大利队和它如何取胜；“法国输了”想到法国队做错了什么，包括齐达内那头撞。<strong>逻辑等价的陈述唤起不同反应，这让人不可能像 Econ 那样可靠地理性。</strong></p>
+<p>Amos 和 Kahneman 把“表述对信念与偏好的不当影响”叫做<strong>框架效应</strong>。一个早期例子：</p>
+<blockquote class=""><div class="q-line">接受一个赌局：10% 赢 95 美元，90% 输 5 美元？</div><div class="q-line">花 5 美元买一张彩票：10% 赢 100 美元，90% 什么也赢不到？</div></blockquote>
+<p>先说服自己两个问题完全一样：都是“要么富 95，要么穷 5”。受现实约束的人会给同样答案，但这样的人很少。第二个版本吸引力大得多。<strong>同样的坏结果，说成“没中奖的彩票成本”，比说成“赌输了”容易接受得多。</strong> 这不奇怪：loss 比 cost 唤起更强的负面情绪。<strong>选择不由现实约束，因为 System 1 不受现实约束。</strong></p>
+<p>Thaler 读研时在板上贴过一张卡片：“<strong>成本不是损失</strong>。”他讲过信用卡定价的争论：信用卡业游说禁止差别定价，退而求其次要求：如果允许，必须叫“现金折扣”，不能叫“信用卡附加费”。心理学很准：<strong>人更容易放弃折扣，而不愿支付附加费。</strong></p>
+<h3 id="s-9-2">情感框架：神经层面的证据</h3>
+<p>伦敦大学学院的神经科学家把框架效应和脑成像结合。被试先在多轮试验里“收到”一笔钱（如 50 英镑），然后在轮盘赌和确定结果之间选择。确定结果就是赌局的期望值（如 20 英镑），但可以有两种说法：“<strong>保留 20</strong>”或“<strong>损失 30</strong>”。客观结果完全相同。</p>
+<p>20 名被试<strong>每个人都表现出框架效应</strong>：说“保留”时更可能选确定项，说“损失”时更可能赌。但程度不同，研究者按易感程度排了个名，叫“<strong>理性指数</strong>”。</p>
+<p>脑成像有三个主要发现：</p>
+<ul><li>与情绪唤起相关的区域（杏仁核）在<strong>选择顺从框架</strong>时最可能活跃。这符合预期：KEEP 和 LOSE 这些带情绪的词，立刻产生“接近确定收益”或“回避确定损失”的倾向；杏仁核被情绪刺激快速激活，是 System 1 的嫌疑对象。</li><li>与冲突和自我控制相关的区域（前扣带）在<strong>不做自然反应</strong>时更活跃——比如明知标着 LOSE 仍选确定项。抵抗 System 1 的倾向，显然伴随冲突。</li><li>最“理性”、最不易受框架影响的人，一个负责<strong>把情绪与推理结合</strong>的额叶区域活动更强。值得注意的是：这些“理性”者并不是冲突信号最强的人——他们（常常，不是总是）<strong>受现实约束，几乎没有冲突</strong>。</li></ul>
+<p>这个研究说明：<strong>一个词唤起的情绪，会“渗”进最终选择。</strong></p>
+<p>Amos 与哈佛医学院同事做的肺癌治疗研究，是情感框架的经典。医生被试拿到手术与放疗的统计：五年存活率明显支持手术，但短期手术风险更高。一半人看存活率，一半人看死亡率。手术短期结果的两种描述：</p>
+<blockquote class=""><div class="q-line">术后一个月存活率 90%。</div><div class="q-line">术后第一个月死亡率 10%。</div></blockquote>
+<p>结果你已经知道：前一种说法下 <strong>84%</strong> 的医生选手术；后一种说法下，<strong>50%</strong> 选放疗。两种描述逻辑等价，受现实约束的决策者本该做出同样选择。但 System 1 对情绪词很少无动于衷：mortality 坏，survival 好；90% 存活听起来令人安心，10% 死亡令人恐惧。一个重要发现是：<strong>医生和不懂医的人（住院病人、商学院研究生）一样容易中招。医学训练显然防不住框架。</strong></p>
+<p>两个研究有个重要差别。脑成像被试有很多轮，能发现框架的干扰，并学会简化任务——比如把“损失 30”换算成“保留 20”。这需要聪明人和警觉的 System 2；做到的少数人，大概就是研究者识别出的“理性者”。相反，读肺癌统计的医生<strong>没有理由怀疑</strong>：如果换个说法，自己会做不同选择。<strong>重新框定是费力的，System 2 通常很懒。</strong> 除非有明显理由，多数人被动接受问题被给定的框架，因此很少有机会发现：自己的偏好是<strong>受框架约束</strong>的，而不是受现实约束的。</p>
+<h3 id="s-9-3">空洞的直觉</h3>
+<p>Amos 和 Kahneman 引出框架讨论的例子，后来被称为“<strong>亚洲疾病问题</strong>”：</p>
+<blockquote class=""><div class="q-line">美国准备应对一种罕见的亚洲疾病，预计会死 600 人。有两个方案：</div><div class="q-line">方案 A：确定救活 200 人。</div><div class="q-line">方案 B：三分之一概率救活 600 人，三分之二概率一个也救不活。</div></blockquote>
+<p>多数人选 A：宁愿确定，不要赌。</p>
+<p>第二版换了说法：</p>
+<blockquote class=""><div class="q-line">方案 A′：确定死 400 人。</div><div class="q-line">方案 B′：三分之一概率无人死亡，三分之二概率 600 人全死。</div></blockquote>
+<p>仔细看：A 与 A′ 后果相同，B 与 B′ 也相同。但第二版里，多数人选赌。</p>
+<p>两种框架下的不同选择，符合前景理论：<strong>结果好时，人偏好确定（风险厌恶）；两个结果都坏时，人拒绝确定、接受赌（风险寻求）。</strong> 这个规律在金钱赌局上早已确立；疾病问题表明，用“救活/死亡人数”衡量时，规律一样。<strong>同样客观结果之间的偏好，会随表述反转。</strong></p>
+<p>Amos 还讲过一件更冷的事。他被邀请给一群公共卫生专家演讲——决定疫苗和其他项目的人。他讲了亚洲疾病问题，一半人看“救活”版，一半看“死亡”版。<strong>这些专业人士和其他人一样中招。</strong> 决定所有人健康的官员，会被如此表面的操纵左右，这有点令人不安；但我们得习惯：<strong>即使重要决定，也受 System 1 影响，甚至被它支配。</strong></p>
+<p>更麻烦的是，当面指出不一致之后：“你在一版里确定救 200 人，在另一版里宁愿赌也不接受死 400 人。现在你知道这两个选择不一致，你怎么决定？”答案通常是尴尬的沉默。决定最初选择的直觉来自 System 1，它们的道德依据并不比“保留 20 英镑”或“厌恶损失 30 英镑”更多。<strong>确定救人是好的，死亡是坏的——多数人发现，自己的 System 2 没有属于自己的道德直觉来回答这个问题。</strong></p>
+<p>Kahneman 最喜欢的框架例子来自经济学家 Schelling。他在肯尼迪学院讲税法里的儿童免税额：每个孩子有标准免税额，金额与纳税人收入无关。他问：</p>
+<blockquote class=""><div class="q-line">富人每多一个孩子，免税额该不该比穷人大？</div></blockquote>
+<p>你的直觉大概和学生一样：<strong>完全不可接受。</strong></p>
+<p>Schelling 指出：税法本身是任意的。它把“无子女家庭”当作默认，每多一个孩子就减税。税法当然可以换个默认：<strong>有两个孩子的家庭</strong>。按这个写法，孩子少于默认数的家庭要交附加费。于是他问：</p>
+<blockquote class=""><div class="q-line">无子女的穷人，该不该和无子女的富人交一样多的附加费？</div></blockquote>
+<p>学生同样激烈反对。但 Schelling 让他们看到：<strong>两个提案不可能都被逻辑地拒绝。</strong> 把两种写法并排：无子女家庭与两孩家庭的税差，在第一版叫“减税”，在第二版叫“加税”。如果你在第一版希望穷人因孩子得到与富人相同（或更多）的好处，那你必须希望穷人在无子女时至少交与富人相同的“罚金”。</p>
+<p>我们能看见 System 1 在工作：任何关于穷富的问题，它都给即时反应——<strong>拿不准时，偏向穷人。</strong> 惊人的是，这条看似简单的道德规则并不可靠：同一个问题，换个框架，它给出矛盾答案。</p>
+<p>然后是你已经知道的下一个问题：既然看到自己的反应受框架影响，那你的答案是什么——税法到底该怎么对待富人和穷人的孩子？</p>
+<p>你大概又会哑口。你对穷富差别有道德直觉，但这些直觉<strong>依附于一个任意的参照点</strong>，不是关于真正的问题。真正的问题是：每个家庭实际该交多少税，税表矩阵里的格子该填什么。你对这个没有强有力的道德直觉。<strong>你的道德感受附着在框架上，附着在对现实的描述上，而不是现实本身。</strong></p>
+<p>这里的信息很硬：<strong>框架不该被看成“掩盖或扭曲了某个底层偏好”的干预。</strong> 至少在这个例子里，也在亚洲疾病和肺癌手术的例子里，<strong>并不存在一个被框架掩盖或扭曲的底层偏好</strong>。我们的偏好是关于“被框定后的问题”的，我们的道德直觉是关于“描述”的，不是关于实质的。</p>
+<h3 id="s-9-4">好的框架</h3>
+<p>并非所有框架都一样，有些明显更好。看这对问题：</p>
+<blockquote class=""><div class="q-line">一位女士买了两张 80 美元的话剧票。到剧院时发现票丢了。她会再买两张吗？</div><div class="q-line">一位女士去剧院，打算买两张 80 美元的票。到剧院时发现准备买票的 160 美元现金丢了。她可以刷卡。她会买票吗？</div></blockquote>
+<p>只看一版的人结论不同：多数认为丢票的女士会回家，丢钱的女士会刷卡看戏。</p>
+<p>解释是<strong>心理账户</strong>和<strong>沉没成本</strong>：不同框架唤起不同账户，损失的意义取决于记在哪个账户。丢的是某场演出的票，自然记在那场演出的账上——成本看起来翻倍，可能超过体验的价值。丢的是现金，记在“一般收入”账上——她只是比以为的略穷一点，问题变成“这点财富减少会不会改变买票决定”，多数人认为不会。</p>
+<p><strong>丢现金的版本导致更合理的决定。</strong> 它是更好的框架：票丢了，钱也是“沉没”的，沉没成本该被忽略。历史无关，唯一重要的是她现在的选项及可能后果。无论丢了什么，相关事实都是：她比打开钱包前更穷了。如果丢票的人问作者，他会说：“<strong>如果你丢了等额现金，还会买票吗？会，就去买新票。</strong>”更宽的框架、更包容的账户，通常导致更理性的决定。</p>
+<p>下一个例子里，两种框架唤起不同的数学直觉，一种明显更优。2008 年《科学》上的《MPG 错觉》：多数买车人把油耗当作决定因素，知道高里程车使用成本低。但美国惯用的“英里/加仑”框架，对个人和政策制定者的指导都很差。</p>
+<blockquote class=""><div class="q-line">Adam 把 12 mpg 的油老虎换成 14 mpg 的“略不那么油”的车。</div><div class="q-line">环保的 Beth 把 30 mpg 的车换成 40 mpg。</div></blockquote>
+<p>同样一年行驶距离，谁省油多？你的直觉几乎肯定是 Beth：她把 mpg 提高了 10 而不是 2，提高了三分之一而不是六分之一。<strong>现在让 System 2 算一下。</strong> 两人都开 1 万英里：Adam 从 833 加仑降到 714，省 <strong>119</strong> 加仑；Beth 从 333 降到 250，只省 <strong>83</strong> 加仑。<strong>mpg 框架是错的</strong>，应换成“加仑/英里”（或多数国家用的“升/百公里”）。Larrick 和 Soll 指出，mpg 框架养成的误导直觉，也会误导政策制定者。</p>
+<p>奥巴马时期，Sunstein 主管信息与监管事务办公室；他和 Thaler 合写了《助推》。2013 年起美国每辆新车必须贴的“燃油经济性与环境”标签，第一次包含“加仑/英里”信息，这不是偶然。可惜正确写法是小字，熟悉的 mpg 是大字——但方向对了。从论文发表到部分纠正用了五年，大概是心理科学应用于公共政策的速度纪录。</p>
+<p>器官捐献是另一个“一种框架明显更优”的例子。多数国家在驾照上标注意外死亡时的捐献意愿。没多少人会说这个决定不重要，但有强证据表明<strong>多数人是不假思索地做选择</strong>。证据来自欧洲各国捐献率的惊人差异：2003 年一篇文章指出，奥地利接近 <strong>100%</strong>，德国只有 <strong>12%</strong>；瑞典 <strong>86%</strong>，丹麦只有 <strong>4%</strong>。邻国、文化相似，差异巨大。</p>
+<p>这是框架效应，来自关键问题的格式。<strong>高捐献率国家用“退出制”（opt-out）</strong>：不想捐的人才需要勾选；不勾，就视为愿意。<strong>低捐献率国家用“加入制”（opt-in）</strong>：必须勾选才成为捐献者。就这么多。<strong>预测一个人会不会捐献的最佳单一指标，是那个“不勾选就默认采用”的选项。</strong></p>
+<p>与其他可追溯到 System 1 的框架效应不同，器官捐献效应最好用 <strong>System 2 的懒惰</strong>解释：如果已经想好，人会去勾；如果没准备好，就得费劲想“我要不要勾”。可以想象一张表：每个决定对应一个框，一个框里是 2+2=？，另一个是 13×37=？——捐献率一定会被拉动。</p>
+<p>一旦承认表述的作用，政策问题就来了：该采用哪种表述？这里答案直接：<strong>如果你相信大量捐献器官对社会有益，你就不可能对“接近 100%”和“4%”两种表述保持中立。</strong></p>
+<h3 id="s-9-5">一点对理性模型的反对</h3>
+<p>我们已经一次次看到：<strong>一个重要选择，被情境中一个完全无关紧要的特征所控制。</strong> 这令人尴尬——我们不愿这样决定重要事情；这也不符合我们对心智运作的体验，但认知错觉的证据无可否认。</p>
+<p>算理性主体理论输一分。一个有资格被称为理论的理论，会断言某些事件<strong>不可能发生</strong>；一旦观察到“不可能”的事件，理论就被证伪。理论在被确证证伪后还能活很久，理性主体模型当然也挺过了我们看到的证据，以及更多其他证据。</p>
+<p>器官捐献的例子说明：关于人类理性的争论，会在现实世界产生很大影响。相信理性主体模型的人和不相信的人，一个重要差别是：前者<strong>想当然地认为，选择的表述不可能决定重大问题的偏好</strong>。他们甚至不会对这个问题感兴趣——于是我们常常得到更差的结果。</p>
+<p><strong>对理性持怀疑态度的人不会惊讶。</strong> 他们被训练得对“无关紧要的因素决定偏好”这件事敏感——作者希望，这本书的读者也获得了这种敏感。</p>
+<p>章末几句：</p>
+<blockquote class=""><div class="q-line">“如果能把这个结果框成‘我们保住了多少钱’，而不是‘我们损失了多少钱’，他们会好受些。”</div><div class="q-line">“我们换个参照点重新框定：假设我们并不拥有它，我们会觉得它值多少？”</div><div class="q-line">“把这笔损失记到‘一般收入’账户上——你会好受些！”</div><div class="q-line">“他们让你勾选‘退订’邮件列表。如果改成勾选‘订阅’，名单会短得多！”</div></blockquote>
+</section>
+<section class="chapter chapter-end" id="conclusion">
+<div class="chapter-head"><h2 class="plain">结论</h2></div>
+<p>全书开头介绍了两个虚构人物，中间讨论了两个物种，最后落到两个自我。人物是快思考的 System 1 和慢思考、费力、尽力监控的 System 2；物种是理论世界里虚构的 <strong>Econs</strong> 和真实世界里行动的 <strong>Humans</strong>；自我是负责经历的<strong>体验自我</strong>和负责记账、做选择的<strong>记忆自我</strong>。结论章倒着讲这三组区分。</p>
+<h3 id="s-10-1">两个自我</h3>
+<p>记忆自我与体验自我的利益冲突，比他最初想的更难。</p>
+<p>早期的冷水实验里，<strong>时长忽视 + 峰终定律</strong>导致明显荒谬的选择：人们愿意重复更痛的那次，只因它留下的记忆更好。为什么会自愿多受罪？因为他们把选择交给了记忆自我。用记忆质量来做选择，在极端情况（比如可能留下创伤后应激）也许有道理，但冷水实验不是创伤。一个替别人做决定的客观观察者，一定会选短的，照顾受苦的体验自我。<strong>人们为自己做的选择，可以恰当地称为错误。</strong> 用最后一刻评价一生、或决定哪种人生更可取时完全不计时长，同样站不住。</p>
+<p>记忆自我是 System 2 的构造，但它评价片段与人生的特征来自记忆，来自 System 1。<strong>我们相信时长重要，记忆却告诉我们不重要。</strong> 支配“评价过去”的规则，是糟糕的决策指南，因为时间确实重要。我们存在的核心事实是：<strong>时间是终极的稀缺资源</strong>，而记忆自我忽略这一点。</p>
+<p>时长忽视加峰终定律，造成一种偏差：偏爱短暂而强烈的快乐，胜过长久而温和的幸福；它的镜像，让我们更怕短暂而可忍受的痛苦，而不是长久而轻微的疼痛。时长忽视还让我们接受长期轻微的不适，只为“结尾会好”；也让我们放弃长久的幸福机会，如果它可能结局不佳。再推一步会不舒服：那句常见劝告“别做，你会后悔的”——听起来明智，因为<strong>预期的后悔是记忆自我的裁决</strong>，我们倾向于把它当作终审。但记忆自我的视角并不总是对的。一个关心体验自我、看着“快乐计”曲线的客观观察者，可能给出完全不同的建议。</p>
+<p>与之相对，<strong>按时长加权的幸福观</strong>平等对待生命中的每一刻，不论是否难忘。有些时刻权重更高，或因为难忘，或因为重要。花在回味某个时刻上的时间，应计入它的时长，增加它的权重。一个时刻也可能因为改变后续体验而变得重要：练一小时琴，可能提升多年后演奏或听音乐的体验；一个短暂的可怕事件若造成创伤后应激，就应按它引起的长期痛苦的<strong>总时长</strong>加权。在时长加权的视角里，一个时刻是否难忘、是否有意义，只能事后确定。“我会永远记得”“这是有意义的时刻”，应当被当作承诺或预测——它们可能是假的，而且常常是假的，即使说的时候完全真诚。<strong>我们说要永远记得的许多事，十年后早已忘记，这是很稳的赌注。</strong></p>
+<p>时长加权的逻辑很有说服力，但它不能算完整的幸福理论，因为<strong>人认同自己的记忆自我，在乎自己的故事</strong>。忽略人们想要什么的理论站不住；只关心人怎么想自己的人生、忽略实际发生了什么的理论，也站不住。<strong>两个自我都必须考虑，因为它们的利益并不总是一致。</strong></p>
+<p>这不只是哲学家的问题，它影响医学和福利政策。 blindness、deafness、肾衰竭的治疗该投多少钱？按人们<strong>害怕</strong>这些状况的程度？按病人<strong>实际承受</strong>的痛苦？还是按病人愿意为摆脱它付出多大代价？用不同尺度，排序可能完全不同。没有简单答案，但问题太重要，不能忽略。</p>
+<p>用幸福指标指导政府政策，近年很受关注。也许有一天，社会的痛苦总量会像失业率、残疾率、收入一样，进入国家统计。这个项目已经走了很远。</p>
+<h3 id="s-10-2">Econs 与 Humans</h3>
+<p>日常语言里，我们称一个人“讲理”，是指能跟他讲道理、信念大体符合现实、偏好与利益和价值一致。“理性”听起来更冷静、更计算、更少温度，但日常意义上，理性的人一定讲理。</p>
+<p>对经济学家和决策理论家，这个词意思完全不同：<strong>检验理性的唯一标准，不是信念和偏好是否合理，而是它们是否内在一致。</strong> 一个理性的人可以相信鬼，只要其他信念与鬼的存在一致；可以宁愿被恨而不愿被爱，只要偏好自洽。<strong>理性是逻辑连贯，不是合理。</strong> Econs 按定义是理性的；但压倒性的证据表明，Humans 做不到。Econ 不会受启动效应、WYSIATI、窄框架、内部视角、偏好反转的影响；Humans 无法稳定地避免这些。</p>
+<p>把理性定义为连贯，限制严苛得不可能：它要求遵守有限心智无法执行的逻辑规则。<strong>讲理的人不可能按这个定义理性，但也不该因此被贴上“非理性”的标签。</strong>“非理性”是个重词，暗示冲动、情绪化、顽固拒绝讲理。Kahneman 常说，看到自己和 Amos 的研究被说成“证明人的选择是非理性的”，他会不舒服——<strong>他们的研究只表明，Humans 不能被理性主体模型很好地描述。</strong></p>
+<p>Humans 不是非理性，但他们常常需要帮助，才能做出更准确的判断和更好的决定；有时政策和机构能提供这种帮助。这话看似无害，其实很有争议。以芝加哥学派为代表的信念是：相信人的理性，与一种意识形态紧密相连——<strong>保护人们免受自己选择的伤害，是不必要的，甚至不道德的。</strong> 理性的人应当自由，应当为自己负责。Friedman 把这种观点写进书名：《自由选择》。</p>
+<p>“主体是理性的”这个假设，为自由至上的公共政策提供了基础：不要干涉个人选择权，除非伤害他人。这种政策还得到“市场配置效率”的支撑。芝加哥学派有个著名例子叫《理性成瘾理论》：一个强烈偏好即时满足的理性主体，可以理性地决定接受未来的成瘾后果。Kahneman 听 Becker 半开玩笑（但不全是玩笑）地说：也许肥胖流行可以用“人们相信糖尿病很快会有治愈方法”来解释。这话有价值：<strong>看到别人做看似奇怪的事，先想想他们有没有好理由；只有理由变得不可信时，才动用心理学解释。</strong></p>
+<p>在 Econs 的国度，政府该让开，让 Econs 自己选，只要不害人。摩托车手不戴头盔，自由至上者支持他的权利。公民知道自己在干什么——即使他们不存养老金，即使他们接触成瘾物质。这个立场有时很硬：老了没存够钱的人，得到的同情不比“吃完饭抱怨账单”的人多。</p>
+<p>所以芝加哥学派和行为经济学的争论，赌注很大。<strong>自由不是争议价值，所有人都支持自由。</strong> 但行为经济学家的处境更复杂：没有人主张国家强迫公民吃均衡饮食、只看有益灵魂的电视节目；但对行为经济学家，<strong>自由是有代价的</strong>，代价由做错选择的人承担，也由觉得有义务帮助他们的社会承担。要不要保护个人免于自己的错误，因此是个两难。芝加哥学派没有这个两难，因为理性主体不犯错——<strong>对他们，自由是免费的。</strong></p>
+<p>2008 年，Thaler 和 Sunstein 的《助推》成了国际畅销书，也成了行为经济学的“圣经”。书里引入了 Econs 和 Humans，也给出了一套“既帮人做好决定、又不限制自由”的方案：<strong>自由家长主义</strong>。国家和机构可以“助推”人做出符合自身长期利益的决定。把“加入养老金计划”设为默认选项就是一例：自动加入，想退出只需勾一个框，很难说自由被削减了。而<strong>选择架构</strong>对结果影响巨大。助推的心理学很扎实：默认选项自然被当成“正常选择”；偏离正常需要主动作为，要更多费力思考、承担更多责任，也更容易引发后悔——对本来拿不定主意的人，这些都是强大的力量。</p>
+<p>Humans 比 Econs 更需要保护，尤其需要免于<strong>故意利用 System 1 怪癖和 System 2 懒惰</strong>的人。理性主体被假定会仔细做重要决定、使用所有提供的信息；Econ 会读合同小字，Human 通常不读。一家不道德的公司在合同里把重要信息藏在明处，法律上仍有很大空间。理性主体模型的一个有害推论是：只要披露了相关信息，客户就不需要额外保护——字体多小、语言多复杂，都不重要，因为 Econ 需要时会读小字。相反，《助推》的建议要求公司提供<strong>足够简单、Human 能读懂</strong>的合同。这些建议遭到可能受损的公司反对，是个好迹象。<strong>一个公司靠更好的产品竞争的世界，好过一个赢家最擅长混淆视听的世界。</strong></p>
+<p>自由家长主义的一个惊人之处，是它在政治光谱两端的吸引力。“明天多存钱”计划在国会得到极保守派和自由派罕见的联合支持：员工加入后，每次加薪，雇主自动按固定比例提高其储蓄率，直到员工主动退出。这个由 Thaler 和 Benartzi 在 2003 年提出的创新，已改善数百万工人的储蓄率和未来。它的心理学很清晰：<strong>不要求立即牺牲</strong>，避免了对损失的抵抗；<strong>把加薪和储蓄绑定</strong>，把损失变成放弃的收益，后者容易承受得多；<strong>自动性</strong>让 System 2 的懒惰与工人的长期利益一致。全程不强迫任何人，也没有误导或诡计。</p>
+<p>这种思路在英国、韩国等多国得到认可，保守党和奥巴马政府都接受。英国政府还设了一个小机构，专门把行为科学用于政策，官方名叫“行为洞察团队”，圈内外都叫它“<strong>助推小组</strong>”。Thaler 是顾问。后来 Sunstein 又被奥巴马请去主管信息与监管事务办公室，推动“清晰、简单、醒目、有意义的披露”，并承认“<strong>表述很重要；比如，把可能的结果说成损失，比说成收益更有冲击力</strong>”。</p>
+<p>已实施的例子包括：自动加入医疗保险；用“餐盘图”取代看不懂的“食物金字塔”；要求肉类标签上写“90% 无脂肪”时，必须同时以同样字号、颜色、背景标出“10% 脂肪”。<strong>Humans 不像 Econs，需要帮助才能做好决定，而帮助可以是有依据、不侵扰的。</strong></p>
+<h3 id="s-10-3">两个系统</h3>
+<p>这本书把心智描述成两个虚构角色的不安互动：自动的 System 1 和费力的 System 2。你现在很熟悉他们的性格，能预判他们在不同情境下会怎么反应。当然，你也记得：<strong>这两个系统并不真的存在于大脑里，也不存在于任何地方。</strong>“System 1 做了 X”是“X 自动发生”的简称；“System 2 被调动来做 Y”是“唤醒提高、瞳孔放大、注意力集中、Y 被执行”的简称。希望这套语言对你有用，也希望你不会被“它们是否存在”这个问题困住。</p>
+<p><strong>我们以为的自己，是那个专注的 System 2。</strong> System 2 表达判断、做出选择，但它常常只是认可或合理化 System 1 生成的观念和感受。你可能不知道，你对一个项目乐观，是因为它的负责人让你想起亲爱的姐姐；你讨厌一个人，是因为他隐约像你的牙医。被问起原因，你会去记忆里找体面的理由，而且一定找得到；<strong>然后你会相信自己编的故事。</strong></p>
+<p>但 System 2 不只是 System 1 的辩护律师，它也阻止许多愚蠢的想法和不合适的冲动直接表达。投入注意力能提升很多活动的表现（想想在窄道里走神开车的风险），对比较、选择和有序推理更是必需。然而 <strong>System 2 不是理性的典范</strong>：能力有限，能接触到的知识也有限。我们推理时并不总是想得清楚，错误也不总来自错误直觉的干扰；<strong>我们（我们的 System 2）常常出错，是因为它也不知道更好的办法。</strong></p>
+<p>作者花了很多篇幅写 System 1，写直觉判断和选择的错误。但页数比例不能说明“奇迹”与“缺陷”的平衡。<strong>System 1 确实是我们做错许多事的源头，但它也是我们做对大多数事的源头——而做对的是大多数。</strong> 我们的思想和行动日常由 System 1 引导，通常都靠谱。</p>
+<p>奇迹之一是：联想记忆维护着一个丰富、详细的世界模型。它能在零点几秒内区分“惊讶”与“正常”，立刻生成“本该发生什么”的想法，并自动为惊讶和正在发生的事件寻找因果解释。记忆还保存着我们一生练就的庞大技能库，自动给出足够好的解决方案：绕过路上的一块大石头，或制止 customer 即将爆发的脾气。<strong>技能习得需要三个条件：规律的环境、足够的练习机会、快速而明确的反馈。</strong> 条件满足，技能终会出现，快速浮现的直觉判断大多准确。这一切都是 System 1 的工作，自动且快速。<strong>熟练表现的一个标志，是能迅速高效地处理大量信息。</strong></p>
+<p>遇到有熟练反应可用的挑战，反应就被唤起。没有技能时会怎样？有时像 17×24，你立刻知道必须叫 System 2。但 <strong>System 1 很少被难住</strong>。它不受容量限制，计算起来很挥霍；在寻找一个问题的答案时，它同时生成相关问题的答案，并可能用一个更容易浮现的答案，替换被要求的答案。在这个启发式概念里，<strong>启发式答案不一定比原问题更简单、更节省，只是更容易提取、算得更快</strong>。它们不是随机的，常常近似正确，有时错得很厉害。</p>
+<p><strong>System 1 记录加工的认知放松程度，但当它变得不可靠时，不会发出警告。</strong> 直觉答案来得又快又自信，无论它来自技能还是启发式。System 2 没有简单办法区分“熟练反应”和“启发式反应”；它唯一的办法是慢下来、自己构造答案——而它不愿这么做，因为它懒。许多 System 1 的建议只经最低限度检查就被随意批准，球拍与球的问题就是例子。这就是 System 1 背上“错误与偏差之源”名声的原因。它的运作特征——WYSIATI、强度匹配、联想连贯等——产生了可预测的偏差和认知错觉：锚定、非回归预测、过度自信，等等。</p>
+<p>那能怎么办？怎样改善判断和决定，自己的，以及我们服务的机构和为我们服务的机构的？<strong>简短回答：不投入相当努力，几乎什么也做不成。</strong></p>
+<p>作者以亲身经验说：<strong>System 1 不容易被教育。</strong> 除了某些他归因于年龄的变化，他的直觉思维在研究这些问题之前和之后一样容易过度自信、做极端预测、犯规划谬误。他唯一的进步，是<strong>更能认出容易出错的场景</strong>：“这个数字会变成锚”“换个框架，决定可能就变了”。而且他识别别人错误的能力，远高于识别自己的。</p>
+<p>从原则上说，阻断 System 1 错误的方法很简单：<strong>认出“这里是认知雷区”的迹象，慢下来，向 System 2 请求增援。</strong> 下次遇到缪勒-莱尔图，你就会这么做：看到带鳍的线，你知道不该信自己的长度印象。不幸的是，<strong>这套明智程序在最需要的时候最不可能被使用。</strong> 我们都想要一个在即将犯大错时大声响的警铃，但没有这种铃；而<strong>认知错觉通常比视觉错觉更难识别</strong>。理性的声音可能远弱于错误直觉那清晰响亮的声音；面对重大决定时，质疑自己的直觉令人不快——麻烦当头，你最不想要的就是更多怀疑。</p>
+<p>结果是：<strong>看别人走进雷区，比看自己即将走进去容易得多。</strong> 旁观者认知负荷更低，也更愿意接受信息。这就是他写一本面向“批评者和八卦者”、而不是面向“决策者”的书的原因。</p>
+<p><strong>组织比个人更善于避免错误</strong>，因为它们天然想得更慢，也有权强制推行有序程序。组织可以设立并执行有用的清单，也可以做更复杂的练习，比如参考类预测和事前验尸。至少部分通过提供一套独特词汇，组织还能培养一种文化：人们互相提醒，注意正在靠近的雷区。</p>
+<p>不管还产出什么，<strong>组织就是一座生产判断和决定的工厂</strong>。任何工厂都要在设计、制造、终检各环节保证产品质量。决策生产的对应阶段是：<strong>问题的框定、相关信息的收集、反思与复查</strong>。想改善决策产品的组织，应在这三个阶段常规地寻找效率改进。关键词是<strong>常规</strong>：持续的质量控制，是“灾难后大张旗鼓地重审流程”的替代方案。可做的事很多，一个例子是：<strong>对“如何高效开会”这项关键技能，几乎完全没有系统训练。</strong></p>
+<p>最终，<strong>更丰富的语言对建设性批评这项技能至关重要</strong>。像医学一样，识别判断错误是诊断任务，需要精确词汇。疾病的名字是一个钩子，把关于这种病的一切——易感性、环境因素、症状、预后、护理——都挂上去。同样，“锚定效应”“窄框架”“过度连贯”这些标签，会把我们知道的关于某个偏差的一切——原因、影响、应对——在记忆里聚到一起。</p>
+<p><strong>从饮水机旁更精确的八卦，到更好的决定，有一条直接的路。</strong> 决策者有时更容易想象当下八卦者和未来批评者的声音，而不是听见自己怀疑时那犹豫的声音。当他们相信批评者是老练而公正的，当他们期待自己的决定<strong>按“怎么做出的”而不只是“结果如何”来评判</strong>，他们就会做出更好的选择。</p>
+</section>
+<section class="chapter chapter-recap" id="review">
+<div class="chapter-head"><h2 class="plain">路线 A 一页回顾</h2></div>
+<div class="table-wrap recap"><table><thead><tr><th>章</th><th>一句话</th></tr></thead><tbody><tr><td>1</td><td>两个系统：System 1 不停提案，System 2 多半盖章，偶尔审查</td></tr><tr><td>7</td><td>信息越少故事越完整，信心来自连贯而非证据（WYSIATI、光环效应）</td></tr><tr><td>9</td><td>难题被悄悄换成容易题：目标问题 → 启发式问题 → 强度匹配</td></tr><tr><td>17</td><td>极端之后必然回落；回归有解释，没有原因</td></tr><tr><td>20</td><td>信心是感受不是判断；技能错觉与专家预测的惨败</td></tr><tr><td>22</td><td>直觉可信的两个条件：环境规律 + 快速明确反馈</td></tr><tr><td>23</td><td>内部视角讲个案，外部视角看同类；解药是参考类预测</td></tr><tr><td>24</td><td>乐观是资本主义的引擎，也是过度进入与超支的引擎；事前验尸</td></tr><tr><td>34</td><td>偏好是框架约束的，不是现实约束的；好框架更宽、更接近实际收支</td></tr><tr><td>结论</td><td>个人难纠偏，组织可设流程；两个自我都必须被考虑</td></tr></tbody></table></div>
+</section>
+    </article>
+
+    <div class="article-foot">
+      <span>《思考，快与慢》路线 A 章节译述 · 阅读模式</span>
+      <a href="./index.html">← 返回到页面索引</a>
+    </div>
+  </main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+  var toc = document.getElementById('toc');
+  var tocToggle = document.getElementById('tocToggle');
+  var tocMask = document.getElementById('tocMask');
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.chapter'));
+  var tocChapters = Array.prototype.slice.call(document.querySelectorAll('.toc-chapter'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+
+  function closeToc() {
+    toc.classList.remove('open');
+    document.body.classList.remove('toc-open');
+  }
+  tocToggle.addEventListener('click', function () {
+    var open = toc.classList.toggle('open');
+    document.body.classList.toggle('toc-open', open);
+  });
+  tocMask.addEventListener('click', closeToc);
+  toc.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeToc();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeToc();
+  });
+
+  var ticking = false;
+  function update() {
+    ticking = false;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset || doc.scrollTop;
+    progress.style.width = (max > 0 ? Math.min(100, Math.max(0, (y / max) * 100)) : 0) + '%';
+    toTop.classList.toggle('show', y > 600);
+
+    var probe = 130;
+    var curCh = chapters[0];
+    chapters.forEach(function (ch) {
+      if (ch.getBoundingClientRect().top <= probe) curCh = ch;
+    });
+    if (window.innerHeight + y >= doc.scrollHeight - 4) {
+      curCh = chapters[chapters.length - 1];
+    }
+    var curSub = null;
+    if (curCh) {
+      var hs = curCh.querySelectorAll('h3[id]');
+      Array.prototype.forEach.call(hs, function (h) {
+        if (h.getBoundingClientRect().top <= probe) curSub = h.id;
+      });
+    }
+    tocChapters.forEach(function (li) {
+      var on = curCh && li.getAttribute('data-ch') === curCh.id;
+      li.classList.toggle('current', !!on);
+    });
+    tocLinks.forEach(function (a) {
+      var href = a.getAttribute('href') || '';
+      var on = href === '#' + curSub;
+      a.classList.toggle('active', on);
+    });
+  }
+  function onScroll() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(update);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  toTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 字号调节
+  var fs = 17;
+  try {
+    var saved = parseInt(localStorage.getItem('thinkfast-fs'), 10);
+    if (saved >= 15 && saved <= 20) fs = saved;
+  } catch (e) {}
+  function applyFont() {
+    root.style.setProperty('--fs-base', fs + 'px');
+    try { localStorage.setItem('thinkfast-fs', String(fs)); } catch (e) {}
+  }
+  applyFont();
+  document.getElementById('fontMinus').addEventListener('click', function () {
+    if (fs > 15) { fs -= 1; applyFont(); }
+  });
+  document.getElementById('fontPlus').addEventListener('click', function () {
+    if (fs < 20) { fs += 1; applyFont(); }
+  });
+
+  update();
+})();
+</script>
+</body>
+</html>

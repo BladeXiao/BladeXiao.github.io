@@ -190,6 +190,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       border-top: 1px solid var(--line);
       padding-top: 12px;
       font-size: 12px;
@@ -217,6 +218,8 @@
       color: var(--primary);
       font-weight: 600;
       font-size: 13px;
+      white-space: nowrap;
+      flex: none;
     }
 
     .empty-state {
@@ -287,6 +290,37 @@
 
     <!-- 卡片列表网格 -->
     <div class="cards-grid" id="cardsGrid">
+      <!-- 《思考，快与慢》路线 A 章节译述 -->
+      <a class="card" href="./思考快与慢-路线A章节译述.html" data-title="《思考，快与慢》路线 A 章节译述" data-desc="十个核心单元的逐节译述：系统 1 与系统 2、WYSIATI、启发式与替换、回归均值、有效性错觉、专家直觉、外部视角与规划谬误、框架效应与两个自我" data-tags="思考快与慢,行为经济学,认知偏差,读书笔记,卡尼曼">
+        <div>
+          <div class="card-head">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+              </svg>
+            </div>
+            <div class="card-title">《思考，快与慢》路线 A 章节译述</div>
+          </div>
+          <div class="card-desc">按路线 A 顺序（1 → 7 → 9 → 17 → 20 → 22 → 23 → 24 → 34 → 结论）逐节译述，配章节目录、重点标注与一页回顾表。</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-tags">
+            <span class="tag">行为经济学</span>
+            <span class="tag">认知偏差</span>
+            <span class="tag">读书笔记</span>
+          </div>
+          <span class="card-action">
+            打开
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"></path>
+              <path d="M12 5l7 7-7 7"></path>
+            </svg>
+          </span>
+        </div>
+      </a>
+
       <!-- 《投资学》(第13版) 核心知识点精译与投资技能学习计划 -->
       <a class="card" href="./Investments-13th-核心知识点与学习计划.html" data-title="《投资学》第13版 核心知识点与学习计划" data-desc="7大篇28章核心知识点精译、16周投资技能进阶学习计划、核心公式速查宝典与落地自检清单" data-tags="投资学,学习计划,知识库,金融">
         <div>
